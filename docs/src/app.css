@@ -124,10 +124,76 @@
   }
 }
 
+/* Hero spike */
+.spike-caret {
+  animation: spike-blink 1s steps(1) infinite;
+}
+
+.spike-pulse {
+  animation: spike-pulse 6s ease-in-out infinite;
+}
+
+.spike-pick {
+  animation: spike-pick 6s ease-in-out infinite;
+}
+
+.spike-line {
+  opacity: 0;
+  animation: spike-show 8s infinite;
+}
+
+@keyframes spike-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes spike-pulse {
+  0%, 25%, 45%, 100% {
+    box-shadow: none;
+  }
+  35% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-fd-primary) 25%, transparent);
+  }
+}
+
+@keyframes spike-pick {
+  0%, 35%, 100% {
+    opacity: 0.45;
+    transform: none;
+  }
+  45%, 85% {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px color-mix(in oklab, var(--color-fd-primary) 35%, transparent);
+  }
+}
+
+@keyframes spike-show {
+  0%, 2% {
+    opacity: 0;
+  }
+  6%, 90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora::before,
   .flow-conn,
-  .flow-glow {
+  .flow-glow,
+  .spike-caret,
+  .spike-pulse,
+  .spike-pick,
+  .spike-line {
     animation: none;
+  }
+
+  .spike-line,
+  .spike-pick {
+    opacity: 1;
   }
 }
