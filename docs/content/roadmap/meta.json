@@ -1,0 +1,7 @@
+{
+  "title": "Roadmap",
+  "description": "Wat er nu, straks en later komt",
+  "icon": "Map",
+  "root": true,
+  "pages": ["index"]
+}

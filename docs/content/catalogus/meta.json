@@ -1,0 +1,7 @@
+{
+  "title": "Catalogus",
+  "description": "Welke producten en community skills er al zijn",
+  "icon": "Library",
+  "root": true,
+  "pages": ["repos", "community-skills"]
+}

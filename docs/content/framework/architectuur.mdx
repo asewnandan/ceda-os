@@ -1,0 +1,38 @@
+---
+title: Architectuur
+description: Hoe elk producttype is opgebouwd.
+icon: Blocks
+---
+
+<Callout title="Work in progress">
+  De architectuur van Developer Tools is nog niet uitgewerkt.
+</Callout>
+
+Elk producttype heeft een vaste opbouw. De orchestrator kiest die voor je.
+
+## Library
+
+Een Library werkt los van alles. Je gebruikt hem vanuit code of rechtstreeks in de CLI, zonder app eromheen.
+
+```text
+CLI  →  Library
+```
+
+## App
+
+Een App is een webapp met een FastAPI-backend en een React-frontend.
+
+```text
+React  ⇄  FastAPI
+```
+
+Is het een desktop-app, dan komt er een schil omheen, bijvoorbeeld Electron. De webapp zelf blijft hetzelfde.
+
+```text
+Electron
+└─ React  ⇄  FastAPI
+```
+
+## Developer Tool
+
+Nog te bepalen.

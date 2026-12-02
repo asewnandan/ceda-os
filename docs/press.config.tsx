@@ -1,7 +1,7 @@
 import { createPress } from "fumapress";
 import { metaSchema, pageSchema } from "fumapress/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { LayersIcon } from "lucide-react";
+import { BrainCircuitIcon } from "lucide-react";
 import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
 
 const docs = defineDocs({
@@ -33,13 +33,13 @@ export default createPress(docs.toFumadocsSource(), {
       nav: {
         title: (
           <>
-            <span className="grid size-6 place-items-center rounded-md bg-fd-primary text-fd-primary-foreground">
-              <LayersIcon className="size-3.5" />
+            <span className="grid size-7 place-items-center rounded-lg bg-fd-primary text-fd-primary-foreground">
+              <BrainCircuitIcon className="size-4" />
             </span>
-            CEDA OS
+            <span className="text-sm">CEDA OS</span>
           </>
         ),
-        url: "/framework",
+        url: "/",
       },
     },
   },
