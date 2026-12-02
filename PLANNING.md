@@ -5,11 +5,11 @@
 - [ ] **Orca uitzoeken** (aanbevolen IDE, niet verplicht): docs lezen over plugins en workers. Overlapt het met onze orchestrator-agent en met de plugin-first distributie
 - [ ] **Intro-pagina**: herschreven rond de orchestrator (Hoe het werkt, Wat zit erin, Eén bron van waarheid, Wat je ermee bouwt). Nog te doen: "Developer Fundamentals" (IDE e.d.) wel of niet in CEDA OS, kaarten linken naar `components/`-pagina's, hoort "Eén bron van waarheid" daar of in WIP
 - Stand docs-site: secties heten **Framework** (Introductie, Quickstart) en **WIP**. Layout is notebook op volle breedte, tabs in de sidebar. Light = blauw primair, dark = geel primair (Npuls-palet, `docs/src/app.css`). Open: afgeleide dark-waarden en pay-off ("Onderwijs bewegen." vs "Moving Education.") nog laten goedkeuren; fontlicenties (General Sans, Cooper Light BT)
-- Docs-site in 2 secties (Framework en WIP) is gebouwd. Primaire lezer: externe meekijker. Naam WIP is voorlopig
+- Docs-site in 3 secties (Framework, WIP en Roadmap) is gebouwd. Primaire lezer: externe meekijker. Naam WIP is voorlopig
 - [ ] Distributie: **Claude Code plugin eerst**, algemene npm package later (richting gekozen, nog valideren voor je commit). Check overlap met `cedanl/ceda-skills-library`
 - [ ] Docs-skelet (richting, alleen eerste stappen bouwen):
   - Aan de slag: `index`, `quickstart`, later `components/` (skills, mcp, hooks, agents), `stability`
-  - WIP: `index`, later `fundamentals/`, `decisions/` (eerste: plugin-first), `roadmap`, changelog
+  - WIP: `index`, later `fundamentals/`, `decisions/` (eerste: plugin-first), changelog
   - Fundamentals horen in WIP
 - Uitgangspunt: CEDA OS bouwt voort op software fundamentals, vervangt ze niet
 
