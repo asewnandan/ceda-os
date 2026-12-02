@@ -4,11 +4,14 @@ description: Eén installatie die je van idee naar product brengt.
 icon: BookOpen
 ---
 
-import { BookOpenIcon, BotIcon, LibraryIcon, MonitorIcon, PlugIcon, RocketIcon, SparklesIcon, UsersIcon, WebhookIcon, WrenchIcon } from "lucide-react";
+import { BookOpenIcon, BotIcon, TerminalIcon, LibraryIcon, MonitorIcon, PlugIcon, RocketIcon, SparklesIcon, UsersIcon, WebhookIcon, WrenchIcon } from "lucide-react";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { AgentInstructions } from "../../src/components/agent-instructions";
+import { IdeaFlow } from "../../src/components/idea-flow";
 
-CEDA OS is het framework waarmee CEDA-developers sneller van idee naar product gaan. Je installeert het één keer in je IDE. Een orchestrator-agent doet de rest.
+Van idee naar product, zonder zelf je tooling samen te stellen. Je installeert CEDA OS één keer in je IDE, beschrijf je idee en een orchestrator-agent doet de rest.
+
+<IdeaFlow />
 
 <AgentInstructions />
 
@@ -54,29 +57,34 @@ De bouwstenen die de orchestrator aanroept.
 
 ## Eén bron van waarheid
 
-Zonder CEDA OS stelt elke developer zijn eigen set samen. Die loopt uit de pas en wie nieuw begint, begint bij nul. Nu is er één actuele set, en verbeteringen bereiken iedereen automatisch.
+Zonder CEDA OS stelt elke Builder zijn eigen set samen. Die loopt uit de pas en wie nieuw begint, begint bij nul. Nu is er één actuele set, en verbeteringen bereiken iedereen automatisch.
 
 <Cards>
-  <Card icon={<WrenchIcon className="text-[#DD784B]" />} title="CEDA-engineers bepalen">
+  <Card icon={<WrenchIcon className="text-[#DD784B]" />} title="CEDA Engineers bepalen">
     Zij kiezen welke bouwstenen er zijn en wanneer de orchestrator ze aanroept.
   </Card>
-  <Card icon={<UsersIcon className="text-[#00AF81]" />} title="Developers gebruiken">
+  <Card icon={<UsersIcon className="text-[#00AF81]" />} title="CEDA Builders gebruiken">
     Zij bouwen hun product en krijgen de juiste hulp op het juiste moment.
   </Card>
 </Cards>
 
 ## Wat je ermee bouwt
 
+Elk idee wordt een van drie producten.
+
 <Cards>
-  <Card icon={<MonitorIcon className="text-[#3D68EC]" />} title="Apps">
-    Echte applicaties voor onderwijs, van idee tot productie.
+  <Card icon={<LibraryIcon className="text-[#3D68EC]" />} title="Library">
+    Herbruikbare bouwsteen voor andere CEDA-producten. Werkt los, ook in de CLI.
   </Card>
-  <Card icon={<LibraryIcon className="text-[#DD784B]" />} title="Libraries">
-    Herbruikbare bouwstenen voor andere CEDA-producten.
+  <Card icon={<MonitorIcon className="text-[#DD784B]" />} title="App">
+    Echte applicatie voor onderwijs, als webapp of desktop-app.
+  </Card>
+  <Card icon={<TerminalIcon className="text-[#00AF81]" />} title="Developer Tool">
+    Tooling waarmee CEDA-teams sneller en consistenter bouwen.
   </Card>
 </Cards>
 
-CEDA OS bouwt voort op software fundamentals en vervangt ze niet.
+Per product verschilt de opbouw: zie [Architectuur](/framework/architectuur). Hoe je erdoorheen werkt staat in de [Matrix](/framework/matrix). CEDA OS bouwt voort op software fundamentals en vervangt ze niet.
 
 ## Waar begin je
 
