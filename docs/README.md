@@ -1,4 +1,4 @@
-# docs
+# app
 
 This is a Fumapress app powered by Fumadocs.
 

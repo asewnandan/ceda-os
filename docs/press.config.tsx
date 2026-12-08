@@ -1,47 +1,23 @@
 import { createPress } from "fumapress";
 import { metaSchema, pageSchema } from "fumapress/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { BrainCircuitIcon } from "lucide-react";
-import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
 
 const docs = defineDocs({
-  dir: "content",
+  dir: "content/docs",
   docs: {
-    async: true,
     schema: pageSchema,
     lastModified: true,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
   },
   meta: {
     schema: metaSchema,
   },
 });
 
-export default createPress(docs.toFumadocsSource(), {
-  loaderPlugins: [lucideIconsPlugin()],
-}).config({
+export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
   site: {
     name: "CEDA OS",
     baseUrl: "https://asewnandan.github.io/ceda-os/",
     git: { user: "asewnandan", repo: "ceda-os", branch: "main" },
-  },
-  ui: {
-    renderPage: ({ renderDefault }) => renderDefault({ layout: "notebook" }),
-    layoutProps: {
-      nav: {
-        title: (
-          <>
-            <span className="grid size-7 place-items-center rounded-lg bg-fd-primary text-fd-primary-foreground">
-              <BrainCircuitIcon className="size-4" />
-            </span>
-            <span className="text-sm">CEDA OS</span>
-          </>
-        ),
-        url: "/",
-      },
-    },
   },
   head: [
     { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
