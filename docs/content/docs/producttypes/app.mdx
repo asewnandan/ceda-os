@@ -1,0 +1,23 @@
+---
+title: App
+description: Een webapp bovenop een Library.
+---
+
+<Callout title="Work in progress">
+  De stack voor dit producttype is nog niet gekozen.
+</Callout>
+
+Een App is een webapp met een FastAPI-backend en een React-frontend.
+
+```text
+React  ⇄  FastAPI
+```
+
+Is het een desktop-app, dan komt er een schil omheen, bijvoorbeeld Electron. De webapp zelf blijft hetzelfde.
+
+```text
+Electron
+└─ React  ⇄  FastAPI
+```
+
+Desktop en web delen zo één codebase.

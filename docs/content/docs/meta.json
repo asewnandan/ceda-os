@@ -1,3 +1,15 @@
 {
-  "pages": ["---Getting started---", "index", "quickstart"]
+  "pages": [
+    "---Getting started---",
+    "index",
+    "quickstart",
+    "---Hoe het werkt---",
+    "...hoe-het-werkt",
+    "---Producttypes---",
+    "...producttypes",
+    "---Catalogus---",
+    "...catalogus",
+    "---Method---",
+    "...method"
+  ]
 }

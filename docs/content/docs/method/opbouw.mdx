@@ -1,0 +1,16 @@
+---
+title: Opbouw
+description: Waar CEDA OS uit bestaat.
+---
+
+<Callout title="Work in progress">
+  Dit is het ontwerp. Er is nog niets van gebouwd.
+</Callout>
+
+CEDA OS is een Claude Code-plugin in een eigen marketplace, in deze repo.
+
+- **Skills** vormen de kern, samen met MCP-servers. Dit deel is neutraal, zodat het later ook voor andere coding agents kan.
+- **Hooks, agents en `plugin.json`** zijn Claude-specifiek en staan in een aparte, dunne laag.
+- **Een router-skill** kiest de juiste skills voor het producttype en de fase. Er is geen eigen orchestrator-agent.
+
+CEDA OS is de applicatielaag op de agent-runtime (Claude Code), niet de runtime zelf.
