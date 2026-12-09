@@ -1,5 +1,104 @@
 [
   {
+    "name": ".github",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Readme repository for CEDA main page",
+    "url": "https://github.com/cedanl/.github",
+    "homepage": "https://cedanl.github.io/.github/",
+    "zip": "https://github.com/cedanl/.github/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-09T17:52:27Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
+    "name": "1cho_ins_preparation_r",
+    "types": [
+      "community-tool"
+    ],
+    "summary": " This is a repo for the Institutional 1 Cijfer HO (1CHO) data. This repository is for preparation of this data with R.",
+    "url": "https://github.com/cedanl/1cho_ins_preparation_r",
+    "zip": "https://github.com/cedanl/1cho_ins_preparation_r/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-03-05T13:00:17Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  {
+    "name": "1cho_ins_visualisation_powerbi",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "A ready to use powerBI dashboard, which visualises the 1cHO_instellingsbestand as is.",
+    "url": "https://github.com/cedanl/1cho_ins_visualisation_powerbi",
+    "zip": "https://github.com/cedanl/1cho_ins_visualisation_powerbi/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": null,
+    "pushed": "2025-01-28T12:56:07Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "1cho_ins_visualisation_tableau",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "This is a repo for the Institutional 1 Cijfer HO (1CHO) data. This repository is for visualisation of this data with Tableau.",
+    "url": "https://github.com/cedanl/1cho_ins_visualisation_tableau",
+    "zip": "https://github.com/cedanl/1cho_ins_visualisation_tableau/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "Apache-2.0",
+    "pushed": "2023-11-21T17:06:24Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "1cho_nl_preparation_r",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "This is a repo for the Dutch (national) 1 Cijfer HO (1CHO) data. This data is only for internal use. This repository is for preparation of these files with R.",
+    "url": "https://github.com/cedanl/1cho_nl_preparation_r",
+    "zip": "https://github.com/cedanl/1cho_nl_preparation_r/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "Apache-2.0",
+    "pushed": "2023-11-21T15:54:00Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "1cho_nl_visualisation_tableau",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "This is a repo for the Dutch (national) 1 Cijfer HO (1CHO) data. This data is only for internal use. This repository is for visualisations of this data with Tableau",
+    "url": "https://github.com/cedanl/1cho_nl_visualisation_tableau",
+    "zip": "https://github.com/cedanl/1cho_nl_visualisation_tableau/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "Apache-2.0",
+    "pushed": "2023-11-21T15:42:43Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
     "name": "1cijferho",
     "types": [
       "app",
@@ -80,6 +179,46 @@
     }
   },
   {
+    "name": "arbeidsmarkt-mbo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Python project for labor market analysis and MBO enrollment forecasts",
+    "url": "https://github.com/cedanl/arbeidsmarkt-mbo",
+    "zip": "https://github.com/cedanl/arbeidsmarkt-mbo/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": "MIT",
+    "pushed": "2026-04-13T05:53:38Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python",
+      "duckdb"
+    ]
+  },
+  {
+    "name": "Assistentie",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Centrum Educatieve Digitale Assistentie",
+    "url": "https://github.com/cedanl/Assistentie",
+    "zip": "https://github.com/cedanl/Assistentie/archive/refs/heads/main.zip",
+    "stars": 2,
+    "license": "MIT",
+    "pushed": "2026-06-02T15:52:38Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit",
+      "anthropic"
+    ]
+  },
+  {
     "name": "cbs-onderwijsdata",
     "types": [
       "library"
@@ -107,6 +246,36 @@
     }
   },
   {
+    "name": "ceda-algemeen",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Project repository",
+    "url": "https://github.com/cedanl/ceda-algemeen",
+    "zip": "https://github.com/cedanl/ceda-algemeen/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-02-11T16:53:01Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "ceda-innovatiefunnel",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Ontwerp van de innovatiefunnel voor AI & Data. Kwartiermaker-opdracht, jul-dec 2026",
+    "url": "https://github.com/cedanl/ceda-innovatiefunnel",
+    "zip": "https://github.com/cedanl/ceda-innovatiefunnel/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-02T16:22:48Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
     "name": "ceda-store",
     "types": [
       "developer-tool"
@@ -123,6 +292,99 @@
     ],
     "stack": [
       "r"
+    ]
+  },
+  {
+    "name": "ceda-workshop-starter",
+    "types": [
+      "developer-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/ceda-workshop-starter",
+    "homepage": "https://cedanl.github.io/ceda-workshop-starter/",
+    "zip": "https://github.com/cedanl/ceda-workshop-starter/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-07-24T14:53:27Z",
+    "archived": false,
+    "runtime": [
+      "node"
+    ],
+    "stack": [
+      "react"
+    ]
+  },
+  {
+    "name": "centre_documentation",
+    "types": [
+      "community-content"
+    ],
+    "summary": "This is a repo for mostly Quarto documentation about the ways of working within CEDA",
+    "url": "https://github.com/cedanl/centre_documentation",
+    "zip": "https://github.com/cedanl/centre_documentation/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2024-12-10T20:41:45Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  {
+    "name": "clidev-presentaties",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Repository met alle slides van CEDA ontwikkelt met slidev",
+    "url": "https://github.com/cedanl/clidev-presentaties",
+    "zip": "https://github.com/cedanl/clidev-presentaties/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-09T17:53:01Z",
+    "archived": false,
+    "runtime": [
+      "node"
+    ],
+    "stack": [
+      "javascript"
+    ]
+  },
+  {
+    "name": "communicatie",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Repository voor projectcommunicatie",
+    "url": "https://github.com/cedanl/communicatie",
+    "zip": "https://github.com/cedanl/communicatie/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-03-25T11:54:41Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "dair-agentic-coding",
+    "types": [
+      "community-content"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/dair-agentic-coding",
+    "zip": "https://github.com/cedanl/dair-agentic-coding/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-10-28T15:06:21Z",
+    "archived": false,
+    "runtime": [
+      "node"
+    ],
+    "stack": [
+      "javascript",
+      "docker"
     ]
   },
   {
@@ -149,6 +411,21 @@
         "readme: streamlit run"
       ]
     }
+  },
+  {
+    "name": "demo-instroomprognose",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/demo-instroomprognose",
+    "zip": "https://github.com/cedanl/demo-instroomprognose/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2024-04-24T13:50:34Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
   },
   {
     "name": "dev-dots",
@@ -278,6 +555,21 @@
     }
   },
   {
+    "name": "evaluatietool-selectie",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Deze repository is tbv de evaluatietool van selectie",
+    "url": "https://github.com/cedanl/evaluatietool-selectie",
+    "zip": "https://github.com/cedanl/evaluatietool-selectie/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-03-20T08:47:36Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
     "name": "ho-bekostiging-bestanden",
     "types": [
       "library",
@@ -303,6 +595,60 @@
         "readme: streamlit run"
       ]
     }
+  },
+  {
+    "name": "instroomprognose-mbo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Inladen en bewerken van data uit CAMBO om prognose te maken ",
+    "url": "https://github.com/cedanl/instroomprognose-mbo",
+    "zip": "https://github.com/cedanl/instroomprognose-mbo/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": "Apache-2.0",
+    "pushed": "2026-01-23T12:45:38Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r",
+      "docker"
+    ]
+  },
+  {
+    "name": "maak_een_hex",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/maak_een_hex",
+    "zip": "https://github.com/cedanl/maak_een_hex/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2024-12-05T14:32:38Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  {
+    "name": "Markov-chain",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/Markov-chain",
+    "zip": "https://github.com/cedanl/Markov-chain/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-03T14:22:34Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
   },
   {
     "name": "mbo-bekostiging-bestanden",
@@ -333,6 +679,25 @@
         "readme: streamlit run"
       ]
     }
+  },
+  {
+    "name": "no-fairness-without-awareness",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Minimum Viable Product voor NFWA project",
+    "url": "https://github.com/cedanl/no-fairness-without-awareness",
+    "zip": "https://github.com/cedanl/no-fairness-without-awareness/archive/refs/heads/main.zip",
+    "stars": 2,
+    "license": null,
+    "pushed": "2026-11-12T15:55:02Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
   },
   {
     "name": "onderwijsdata-chat",
@@ -387,6 +752,90 @@
       "library": [],
       "app": []
     }
+  },
+  {
+    "name": "overzicht-landelijke-databronnen",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Een overzicht van beschikbare data in het onderwijs",
+    "url": "https://github.com/cedanl/overzicht-landelijke-databronnen",
+    "homepage": "https://cedanl.github.io/overzicht-landelijke-databronnen/",
+    "zip": "https://github.com/cedanl/overzicht-landelijke-databronnen/archive/refs/heads/main.zip",
+    "stars": 3,
+    "license": null,
+    "pushed": "2026-04-03T07:58:50Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
+    "name": "powerbi-vsv",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Powerbi dashboard voor voortijdig schoolverlaters MBO op basis van DUO data.",
+    "url": "https://github.com/cedanl/powerbi-vsv",
+    "zip": "https://github.com/cedanl/powerbi-vsv/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": "MIT",
+    "pushed": "2024-12-18T09:30:00Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "prep1cho",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Repository om de 1CHO data afkomstig uit project cedanl/1cijferho te verrijken in R",
+    "url": "https://github.com/cedanl/prep1cho",
+    "zip": "https://github.com/cedanl/prep1cho/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-03-23T13:46:07Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  {
+    "name": "project_algemeen",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Verzamelplek voor alle projectmatige issues die niet bij code, communicatie of een andere specifieke repositories horen",
+    "url": "https://github.com/cedanl/project_algemeen",
+    "zip": "https://github.com/cedanl/project_algemeen/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-02T12:48:18Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "public_activities",
+    "types": [
+      "community-content"
+    ],
+    "summary": "A repository for the presentations of CEDA",
+    "url": "https://github.com/cedanl/public_activities",
+    "zip": "https://github.com/cedanl/public_activities/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2024-09-30T14:31:16Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
   },
   {
     "name": "python-uv-devcontainer",
@@ -568,6 +1017,101 @@
     ]
   },
   {
+    "name": "sectorale-informatievoorziening",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Projectrepo: hoe CEDA de DUO-bestanden van mbo en ho bruikbaar maakt voor studiesucces en bekostiging. Verhaal, datasets, producten en richting.",
+    "url": "https://github.com/cedanl/sectorale-informatievoorziening",
+    "zip": "https://github.com/cedanl/sectorale-informatievoorziening/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-11-30T10:36:24Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
+    "name": "selectie-evaluatietool",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Evaluatietool: selectiedata koppelen aan 1CHO voor studiesucces analyse",
+    "url": "https://github.com/cedanl/selectie-evaluatietool",
+    "zip": "https://github.com/cedanl/selectie-evaluatietool/archive/refs/heads/master.zip",
+    "stars": 0,
+    "license": "EUPL-1.2",
+    "pushed": "2026-12-03T11:24:46Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
+    "name": "staat-van-onderwijsinstelling",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Repository voor preparatie code voor 'Staat van [Onderwijsinstelling]`",
+    "url": "https://github.com/cedanl/staat-van-onderwijsinstelling",
+    "zip": "https://github.com/cedanl/staat-van-onderwijsinstelling/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-01T13:32:58Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  {
+    "name": "staat-van-onderwijsinstelling-mbo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Staat van [Onderwijsinstelling] voor het MBO: studiesucces over 10 jaar uit gestapelde DUO-bekostigingsbestanden",
+    "url": "https://github.com/cedanl/staat-van-onderwijsinstelling-mbo",
+    "zip": "https://github.com/cedanl/staat-van-onderwijsinstelling-mbo/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": "MIT",
+    "pushed": "2026-11-30T10:42:42Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit"
+    ]
+  },
+  {
+    "name": "staat-van-opleiding",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Factsheet per opleiding op basis van 1CijferHO (prototype)",
+    "url": "https://github.com/cedanl/staat-van-opleiding",
+    "zip": "https://github.com/cedanl/staat-van-opleiding/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-12-02T17:02:38Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
     "name": "streamlit-app-template",
     "types": [
       "developer-tool"
@@ -578,6 +1122,25 @@
     "stars": 5,
     "license": "MIT",
     "pushed": "2025-06-19T10:59:31Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit"
+    ]
+  },
+  {
+    "name": "student-instroom-mbo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/student-instroom-mbo",
+    "zip": "https://github.com/cedanl/student-instroom-mbo/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-02-20T01:04:16Z",
     "archived": false,
     "runtime": [
       "python"
@@ -613,6 +1176,62 @@
       ],
       "app": []
     }
+  },
+  {
+    "name": "studentjourney-mbo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "A pipeline for analyzing student journey in the Netherlands",
+    "url": "https://github.com/cedanl/studentjourney-mbo",
+    "zip": "https://github.com/cedanl/studentjourney-mbo/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-01-09T15:02:10Z",
+    "archived": false,
+    "runtime": [],
+    "stack": []
+  },
+  {
+    "name": "studentprognose",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "",
+    "url": "https://github.com/cedanl/studentprognose",
+    "homepage": "https://cedanl.github.io/studentprognose/",
+    "zip": "https://github.com/cedanl/studentprognose/archive/refs/heads/main.zip",
+    "stars": 14,
+    "license": "MIT",
+    "pushed": "2026-12-07T12:25:49Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python",
+      "scikitlearn"
+    ]
+  },
+  {
+    "name": "synthese-pipeline",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Synthetische data maken als stap in een datapipeline, met behoud van structuur (metasyn)",
+    "url": "https://github.com/cedanl/synthese-pipeline",
+    "zip": "https://github.com/cedanl/synthese-pipeline/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-12-09T01:55:00Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python",
+      "docker"
+    ]
   },
   {
     "name": "synthetische-onderwijsdata",
@@ -669,6 +1288,85 @@
     }
   },
   {
+    "name": "Uitnodigingsregel",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Python project for predicting student dropout in the first year",
+    "url": "https://github.com/cedanl/Uitnodigingsregel",
+    "zip": "https://github.com/cedanl/Uitnodigingsregel/archive/refs/heads/main.zip",
+    "stars": 2,
+    "license": "MIT",
+    "pushed": "2026-12-01T13:38:09Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit",
+      "scikitlearn"
+    ]
+  },
+  {
+    "name": "uitnodigingsregel-benchmark",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Benchmarking harness for the uitnodigingsregel dropout prediction methodology",
+    "url": "https://github.com/cedanl/uitnodigingsregel-benchmark",
+    "zip": "https://github.com/cedanl/uitnodigingsregel-benchmark/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-12-02T11:28:30Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit",
+      "scikitlearn"
+    ]
+  },
+  {
+    "name": "uitnodigingsregel-overzicht",
+    "types": [
+      "community-content"
+    ],
+    "summary": "Projectrepo: alles over de Uitnodigingsregel. Wat het is, toolkit, tools en ondersteuning, en hoe je ermee aan de slag gaat.",
+    "url": "https://github.com/cedanl/uitnodigingsregel-overzicht",
+    "zip": "https://github.com/cedanl/uitnodigingsregel-overzicht/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "MIT",
+    "pushed": "2026-12-01T16:50:41Z",
+    "archived": false,
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "python"
+    ]
+  },
+  {
+    "name": "vsv_analysis",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Een repository voor het inladen en bewerken van de voortijdig school verlaters data van DUO",
+    "url": "https://github.com/cedanl/vsv_analysis",
+    "zip": "https://github.com/cedanl/vsv_analysis/archive/refs/heads/main.zip",
+    "stars": 1,
+    "license": "Apache-2.0",
+    "pushed": "2025-09-08T08:22:25Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r",
+      "docker"
+    ]
+  },
+  {
     "name": "wisselstroom",
     "types": [
       "library"
@@ -693,5 +1391,24 @@
       ],
       "app": []
     }
+  },
+  {
+    "name": "wisselstroom_demo",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "R project to demonstrate the use of  `wisselstroom` package with example script",
+    "url": "https://github.com/cedanl/wisselstroom_demo",
+    "zip": "https://github.com/cedanl/wisselstroom_demo/archive/refs/heads/main.zip",
+    "stars": 3,
+    "license": null,
+    "pushed": "2025-07-14T07:04:27Z",
+    "archived": false,
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
   }
 ]

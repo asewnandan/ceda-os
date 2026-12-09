@@ -116,5 +116,125 @@
   "docker_1cho": {
     "type": "developer-tool",
     "summary": "Docker-image die ruwe 1cho-bestanden voorbereidt"
+  },
+  "1cho_ins_preparation_r": {
+    "type": "community-tool"
+  },
+  "1cho_ins_visualisation_powerbi": {
+    "type": "community-tool"
+  },
+  "1cho_ins_visualisation_tableau": {
+    "type": "community-tool"
+  },
+  "1cho_nl_preparation_r": {
+    "type": "community-tool"
+  },
+  "1cho_nl_visualisation_tableau": {
+    "type": "community-tool"
+  },
+  "arbeidsmarkt-mbo": {
+    "type": "community-tool"
+  },
+  "demo-instroomprognose": {
+    "type": "community-tool"
+  },
+  "evaluatietool-selectie": {
+    "type": "community-tool"
+  },
+  "instroomprognose-mbo": {
+    "type": "community-tool"
+  },
+  "maak_een_hex": {
+    "type": "community-tool"
+  },
+  "Markov-chain": {
+    "type": "community-tool"
+  },
+  "no-fairness-without-awareness": {
+    "type": "community-tool"
+  },
+  "powerbi-vsv": {
+    "type": "community-tool"
+  },
+  "prep1cho": {
+    "type": "community-tool"
+  },
+  "selectie-evaluatietool": {
+    "type": "community-tool"
+  },
+  "staat-van-onderwijsinstelling": {
+    "type": "community-tool"
+  },
+  "staat-van-onderwijsinstelling-mbo": {
+    "type": "community-tool"
+  },
+  "staat-van-opleiding": {
+    "type": "community-tool"
+  },
+  "student-instroom-mbo": {
+    "type": "community-tool"
+  },
+  "studentjourney-mbo": {
+    "type": "community-tool"
+  },
+  "studentprognose": {
+    "type": "community-tool"
+  },
+  "synthese-pipeline": {
+    "type": "community-tool"
+  },
+  "Uitnodigingsregel": {
+    "type": "community-tool"
+  },
+  "uitnodigingsregel-benchmark": {
+    "type": "community-tool"
+  },
+  "vsv_analysis": {
+    "type": "community-tool"
+  },
+  "wisselstroom_demo": {
+    "type": "community-tool"
+  },
+  ".github": {
+    "type": "community-content"
+  },
+  "Assistentie": {
+    "type": "community-content"
+  },
+  "centre_documentation": {
+    "type": "community-content"
+  },
+  "ceda-algemeen": {
+    "type": "community-content"
+  },
+  "ceda-innovatiefunnel": {
+    "type": "community-content"
+  },
+  "clidev-presentaties": {
+    "type": "community-content"
+  },
+  "communicatie": {
+    "type": "community-content"
+  },
+  "dair-agentic-coding": {
+    "type": "community-content"
+  },
+  "overzicht-landelijke-databronnen": {
+    "type": "community-content"
+  },
+  "project_algemeen": {
+    "type": "community-content"
+  },
+  "public_activities": {
+    "type": "community-content"
+  },
+  "sectorale-informatievoorziening": {
+    "type": "community-content"
+  },
+  "uitnodigingsregel-overzicht": {
+    "type": "community-content"
+  },
+  "ceda-workshop-starter": {
+    "type": "developer-tool"
   }
 }

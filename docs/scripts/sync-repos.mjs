@@ -6,6 +6,8 @@
 //                               De opgeslagen indeling blijft staan; wijkt het bewijs af, dan volgt een waarschuwing.
 //
 // Overlay per repo: type (hoofdsoort), summary, label, en optioneel runtime, stack of types om het bewijs te overrulen.
+// Publieke, niet-gearchiveerde repo's van de organisatie die niet in de overlay staan (geen forks) komen vanzelf
+// onder "Nog te ordenen" op de pagina, tot iemand ze in de overlay indeelt.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFile, writeFile } from "node:fs/promises";
@@ -125,9 +127,11 @@ async function detect(name, language, primary) {
 }
 
 const overlay = JSON.parse(await readFile(OVERLAY, "utf8"));
+const orgRepos = JSON.parse((await run("gh", ["api", "--paginate", `orgs/${ORG}/repos?type=public&per_page=100`], { maxBuffer: 50e6 })).stdout.replace(/\]\s*\[/g, ","));
+const unsorted = orgRepos.filter((r) => !r.private && !r.fork && !r.archived && !overlay[r.name]).map((r) => r.name).sort();
 const previous = await readFile(OUT, "utf8").then(JSON.parse, () => []);
 const old = Object.fromEntries(previous.map((r) => [r.name, r]));
-const names = Object.keys(overlay).sort();
+const names = [...Object.keys(overlay), ...unsorted].sort();
 const out = [];
 const skipped = [];
 const notes = [];
@@ -146,7 +150,7 @@ async function one(name) {
     skipped.push(`${name} (privé)`);
     return;
   }
-  const o = overlay[name];
+  const o = overlay[name] ?? { type: "unsorted" };
   const found = await detect(name, r.language, o.type);
 
   // Hoofdsoort uit de overlay; het bewijs voegt hooguit de andere rol (library of app) toe.
@@ -184,6 +188,8 @@ async function one(name) {
     out.push(fresh);
   }
 }
+
+if (unsorted.length) notes.push(`${unsorted.length} nieuwe repo's zonder indeling, ze staan onder "Nog te ordenen": ${unsorted.join(", ")}. Deel ze in via src/data/repos.overlay.json.`);
 
 for (let i = 0; i < names.length; i += 4) await Promise.all(names.slice(i, i + 4).map(one));
 

@@ -15,6 +15,7 @@ import {
   siTypescript,
 } from "simple-icons";
 import data from "../data/repos.json";
+import { Heading } from "fumadocs-ui/components/heading";
 import { RepoActions } from "./repo-actions";
 
 const BRAND: Record<string, { title: string; hex: string; path: string }> = {
@@ -34,9 +35,9 @@ const BRAND: Record<string, { title: string; hex: string; path: string }> = {
   anthropic: siAnthropic,
 };
 
-type Type = "library" | "app" | "developer-tool";
+type Type = "library" | "app" | "developer-tool" | "community-tool" | "community-content" | "unsorted";
 
-const TYPE_LABEL: Record<Type, string> = { library: "Library", app: "App", "developer-tool": "Developer Tool" };
+const TYPE_LABEL: Record<Type, string> = { library: "Library", app: "Application", "developer-tool": "Developer Tool", "community-tool": "Community Tool", "community-content": "Community Content", unsorted: "Nog te ordenen" };
 
 type Repo = {
   name: string;
@@ -143,20 +144,35 @@ function RepoCard({ r, section, index }: { r: Repo; section: Type; index: number
           {ago(r.pushed)}
         </span>
       </div>
-      <RepoActions name={r.name} url={r.url} zip={r.zip} homepage={r.homepage} runtime={r.runtime} docker={docker} archived={r.archived} />
+      <RepoActions name={r.name} url={r.url} zip={r.zip} homepage={r.homepage} runtime={r.runtime} docker={docker} hideInstall={r.archived || r.types[0] === "community-content" || r.types[0] === "unsorted"} />
     </div>
   );
 }
 
-export function RepoCards({ type }: { type: Type }) {
+export function RepoCards({ type, blurb, title }: { type: Type; blurb: string; title?: string }) {
   const list = repos
     .filter((r) => r.types.includes(type))
     .sort((a, b) => Number(a.archived) - Number(b.archived) || b.stars - a.stars || b.pushed.localeCompare(a.pushed));
+  const active = list.filter((r) => !r.archived).length;
+  if (!list.length) return null;
   return (
-    <div className="not-prose my-6 grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
-      {list.map((r, i) => (
-        <RepoCard key={r.name} r={r} section={type} index={i} />
-      ))}
-    </div>
+    <>
+      {title && (
+        <Heading as="h2" id={title.toLowerCase().replace(/\s+/g, "-")}>
+          {title}
+        </Heading>
+      )}
+      <div className="not-prose -mt-4 mb-6">
+        <p className="font-mono text-xs text-fd-muted-foreground">
+          {active} {active === 1 ? "repository" : "repositories"}{list.length > active ? ` · ${list.length - active} archief` : ""}
+        </p>
+        <p className="mb-5 mt-1 max-w-3xl text-[0.95rem] text-fd-muted-foreground">{blurb}</p>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
+          {list.map((r, i) => (
+            <RepoCard key={r.name} r={r} section={type} index={i} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }

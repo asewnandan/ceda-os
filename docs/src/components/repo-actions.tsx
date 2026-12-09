@@ -119,9 +119,9 @@ const ghost = `${buttonVariants({ variant: "ghost", size: "sm" })} shrink-0 bord
 const seg = (active: boolean) =>
   `rounded-md px-2.5 py-1 text-xs font-medium press ${active ? "bg-fd-background text-fd-foreground shadow-sm" : "text-fd-muted-foreground hover:text-fd-foreground"}`;
 
-export type RepoActionsProps = { name: string; url: string; zip: string; homepage?: string; runtime: string[]; docker: boolean; archived: boolean };
+export type RepoActionsProps = { name: string; url: string; zip: string; homepage?: string; runtime: string[]; docker: boolean; hideInstall: boolean };
 
-export function RepoActions({ name, url, zip, homepage, runtime, docker, archived }: RepoActionsProps) {
+export function RepoActions({ name, url, zip, homepage, runtime, docker, hideInstall }: RepoActionsProps) {
   const [os, setOs] = useOs();
   const [have, setHave] = useHave();
   const pm = PM[os];
@@ -136,7 +136,7 @@ export function RepoActions({ name, url, zip, homepage, runtime, docker, archive
 
   return (
     <div className="flex flex-wrap gap-2 border-t border-fd-border pt-3">
-      {!archived && (
+      {!hideInstall && (
         <Popover>
           <PopoverTrigger className={btn("primary")}>Installeer</PopoverTrigger>
           <PopoverContent className="max-h-[75vh] w-[min(32rem,94vw)] bg-fd-popover p-4 shadow-xl backdrop-blur-none" align="start">
