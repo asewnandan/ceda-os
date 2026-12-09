@@ -1,0 +1,120 @@
+{
+  "1cijfermbo": {
+    "type": "library",
+    "summary": "ETL-tool voor DUO MBO-bestanden naar CSV/Parquet"
+  },
+  "eencijfer": {
+    "type": "library",
+    "summary": "ETL-tools voor eencijfer"
+  },
+  "ho-bekostiging-bestanden": {
+    "type": "library",
+    "summary": "DUO HO-bekostigingsbestanden naar schone data"
+  },
+  "mbo-bekostiging-bestanden": {
+    "type": "library",
+    "summary": "DUO MBO-bekostigingsbestanden naar schone data"
+  },
+  "duo-mbo-datafiles": {
+    "type": "library",
+    "summary": "Parsers en analyse voor DUO MBO-formaten"
+  },
+  "edusynth": {
+    "type": "library",
+    "summary": "Synthetische onderwijsdata via SDV"
+  },
+  "student-signal": {
+    "type": "library",
+    "summary": "Domeinlibrary voor uitvalvoorspelling"
+  },
+  "wisselstroom": {
+    "type": "library",
+    "summary": "R-package voor studiewissels uit bekostigingsbestanden"
+  },
+  "ed2c-python": {
+    "type": "library",
+    "summary": "Python-packages voor ed2c (2023)"
+  },
+  "cbs-onderwijsdata": {
+    "type": "library"
+  },
+  "rio-onderwijsdata": {
+    "type": "library"
+  },
+  "onderwijsdata-synthese": {
+    "type": "library"
+  },
+  "synthetische-onderwijsdata": {
+    "type": "library"
+  },
+  "samenwijzer": {
+    "type": "app",
+    "summary": "Studenten ondersteunen bij het leren met AI en data"
+  },
+  "onderwijsdata-chat": {
+    "type": "app",
+    "summary": "Chat met open onderwijsdata (CBS en RIO)"
+  },
+  "savvy": {
+    "type": "app",
+    "summary": "Lokale browser-UI om SPSS-bestanden naar CSV te zetten"
+  },
+  "textanalysis": {
+    "type": "app",
+    "summary": "Streamlit-dashboard voor tekstanalyse"
+  },
+  "dashboard-instroomprognose-mbo": {
+    "type": "app",
+    "summary": "Dashboard voor MBO-instroomprognose"
+  },
+  "regiobijeenkomst-tool": {
+    "type": "app",
+    "summary": "Interactieve workshoptool voor regiobijeenkomsten"
+  },
+  "AI-Alignment": {
+    "type": "app",
+    "summary": "Scorecard voor alignment van AI-modellen in het onderwijs"
+  },
+  "1cijferho": {
+    "type": "app",
+    "summary": "Aan de slag met 1cijferHO-data"
+  },
+  "ceda-store": {
+    "type": "developer-tool",
+    "summary": "Template voor een R-project met Scoop-installatie",
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
+    ]
+  },
+  "python-uv-devcontainer": {
+    "type": "developer-tool",
+    "summary": "Devcontainer voor Python met uv"
+  },
+  "r-devcontainer": {
+    "type": "developer-tool",
+    "summary": "Devcontainer voor R"
+  },
+  "r-p3-template": {
+    "type": "developer-tool",
+    "summary": "Template voor R-projecten"
+  },
+  "streamlit-app-template": {
+    "type": "developer-tool",
+    "summary": "Template voor Streamlit-apps"
+  },
+  "dev-dots": {
+    "type": "developer-tool",
+    "summary": "Dotfiles en ontwikkelomgeving"
+  },
+  "sdp-tools": {
+    "type": "developer-tool",
+    "summary": "Tools voor het SURF Developer Platform"
+  },
+  "docker_1cho": {
+    "type": "developer-tool",
+    "summary": "Docker-image die ruwe 1cho-bestanden voorbereidt"
+  }
+}
