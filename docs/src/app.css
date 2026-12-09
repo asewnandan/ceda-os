@@ -107,3 +107,8 @@
   .cv-dash, .cv-eye { animation: none; }
   .cv-pf, .cv-berg, .cv-sea, .cv-pill-g, .cv-pill-check { transition: none; }
 }
+
+/* Titel linksboven: zelfde plek op de home en in de docs-sidebar (desktop). Op mobiel gebruiken ze dezelfde navbar. */
+@media (min-width: 768px) {
+  #nd-sidebar a.me-auto { transform: translate(1px, -3px); }
+}
