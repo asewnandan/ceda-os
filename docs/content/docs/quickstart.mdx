@@ -3,107 +3,91 @@ title: Quickstart
 description: Van een lege machine naar een werkende plugin.
 ---
 
+import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
 <Callout title="Work in progress">
-  De plugin is er nog niet. Deze pagina laat zien wat je straks nodig hebt.
+  De plugin en de marketplace bestaan nog niet. De naam in stap 3 volgt zodra `marketplace.json` er is.
 </Callout>
 
-## Wat heb je nodig
+Je hebt een betaald Claude-abonnement of een [Claude Console](https://platform.claude.com/)-account nodig.
 
-- **[Orca](https://orca.dev)**, onze werkplek. De docs gaan ervan uit dat je Claude Code in Orca draait. De plugin zelf werkt ook in een terminal of een andere IDE, maar daar schrijven we de docs niet voor.
-- **[Claude Code](https://code.claude.com/docs/en/setup)**, met een betaald Claude-abonnement of een Claude Console-account.
-- **Git** en de **GitHub CLI** (`gh`).
-- **Node.js** via **fnm**, en **pnpm**.
-- **Python** via **uv**.
+<Steps>
+<Step>
 
-Werkt op macOS, Windows en Linux.
+### Prerequisites
 
-## Stappen
+- [Orca](https://orca.dev)
+- [Claude Code](https://code.claude.com/docs)
+- [Git](https://git-scm.com)
+- [GitHub CLI](https://cli.github.com)
+- [Node.js](https://nodejs.org)
+- [pnpm](https://pnpm.io)
+- [uv](https://docs.astral.sh/uv/)
 
-### 1. Installeer Orca
+Installeer alles in één keer:
 
-Volg de [installatie in de Orca-docs](https://orca.dev/docs/install) en open je project.
-
-### 2. Installeer de gereedschappen
-
-Gebruik een package manager: [Homebrew](https://brew.sh) op macOS en Linux, [Scoop](https://scoop.sh) op Windows.
-
-<Tabs items={["macOS en Linux", "Windows"]}>
+<Tabs groupId="os" items={["macOS en Linux", "Windows"]} persist>
   <Tab value="macOS en Linux">
 
-```bash
-brew install git gh fnm pnpm uv
-```
-
-Zet fnm aan in je shell. Voeg dit toe aan `~/.zshrc` (of `~/.bashrc`) en open een nieuwe terminal:
+Eerst [Homebrew](https://brew.sh), dan:
 
 ```bash
-eval "$(fnm env --use-on-cd --shell zsh)"
+brew install git gh node pnpm uv
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Installeer daarna Node.js en log in bij GitHub:
-
-```bash
-fnm install --lts
-gh auth login
-```
-
-Op Linux kun je Git ook installeren met `sudo apt install git` of `sudo dnf install git`.
+Orca: `brew install --cask stablyai/orca/orca` (macOS) of de [installer](https://orca.dev/docs/install) (Linux).
 
   </Tab>
   <Tab value="Windows">
 
-Installeer Scoop in een gewone PowerShell, zonder beheerder:
+**Scoop** ([scoop.sh](https://scoop.sh))
 
 ```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+scoop bucket add extras
+scoop install git gh nodejs-lts pnpm uv claude-code extras/orca-ide
 ```
 
-Installeer daarna de gereedschappen:
+**winget**
 
 ```powershell
-scoop install git gh fnm pnpm uv
+winget install Git.Git
+winget install GitHub.cli
+winget install OpenJS.NodeJS.LTS
+winget install pnpm.pnpm
+winget install astral-sh.uv
+winget install Anthropic.ClaudeCode
 ```
 
-Zet fnm aan door dit toe te voegen aan je PowerShell-profiel (`Invoke-Item $profile`, eerst aanmaken met `New-Item $profile -Force` als het nog niet bestaat) en open een nieuwe terminal:
-
-```powershell
-fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
-```
-
-Installeer daarna Node.js en log in bij GitHub:
-
-```powershell
-fnm install --lts
-gh auth login
-```
+Orca: [installer](https://orca.dev/docs/install).
 
   </Tab>
 </Tabs>
 
-### 3. Start Claude Code in Orca
+Open een nieuwe terminal en controleer het: `claude --version`. Lukt het niet? Zie de [Claude-docs](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation). Log daarna in bij GitHub: `gh auth login`.
 
-Open een terminal in Orca en start `claude`. Meer over deze combinatie staat in de [Orca-docs](https://orca.dev/docs/agents/claude-code).
+</Step>
+<Step>
 
-### 4. Installeer de plugin
+### Start Claude Code in Orca
 
-Voeg de CEDA OS-marketplace toe, in een Claude Code-sessie:
+Open je project in Orca, open een terminal en start `claude`. Log in via je browser.
+
+</Step>
+<Step>
+
+### Installeer de plugin
 
 ```
 /plugin marketplace add asewnandan/ceda-os
-```
-
-Installeer daarna de plugin:
-
-```
 /plugin install ceda-os@<marketplace-naam>
 ```
 
-<Callout type="warn" title="Placeholder">
-  De marketplace en de plugin bestaan nog niet in deze repo. De naam van de marketplace staat pas vast als `marketplace.json` er is.
-</Callout>
+Controleer het met `/plugin`.
+
+</Step>
+</Steps>
 
 ## Volgende stap
 
