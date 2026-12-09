@@ -1,0 +1,129 @@
+---
+title: Werkwijze
+description: Hoe je met CEDA OS van idee naar product komt.
+---
+
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+import { Step, Steps } from "fumadocs-ui/components/steps";
+
+<Callout title="Work in progress">
+  Dit is een voorstel en geen belofte. De plugin en de onderdelen bestaan nog niet, en de fases, de stabiliteitstags en de manier van filteren staan nog niet vast.
+</Callout>
+
+Jij beslist het product, CEDA OS de engineering. Klap open wat je wilt lezen.
+
+<Accordions defaultValue={["eerste-product"]}>
+<Accordion title="Je eerste product" id="eerste-product">
+
+Dit voorbeeld laat zien hoe je met CEDA OS werkt, van een idee tot een eerste werkende versie. Heb je de [Quickstart](/docs/quickstart) gedaan? Dan kun je beginnen.
+
+Log in bij GitHub:
+
+```bash
+gh auth login
+```
+
+<Steps>
+<Step>
+
+### Beschrijf je idee
+
+*Nog niet beschikbaar.*
+
+</Step>
+<Step>
+
+### Werk het uit met CEDA OS
+
+*Nog niet beschikbaar.*
+
+</Step>
+</Steps>
+
+Welke keuzes bij jou liggen en welke bij CEDA OS, lees je bij [Wat jij beslist](#wat-jij-beslist).
+
+</Accordion>
+<Accordion title="Zo werkt het" id="zo-werkt-het">
+
+Jij werkt met je coding agent zoals je gewend bent. CEDA OS kiest op het juiste moment de juiste onderdelen, op basis van je producttype en de fase waarin je zit.
+
+<Callout type="info" title="Visual: ingezoomde flow">
+  CEDA OS in het midden. Een opdracht komt binnen, de router kiest en per fase lichten andere onderdelen op: skills, hooks, agents en MCP-servers.
+</Callout>
+
+<Cards>
+  <Card title="Router-skill">
+    Je start een nieuw scherm. De router ziet dat je in de ontwerpfase zit en haalt de juiste skills erbij.
+  </Card>
+  <Card title="Skills">
+    Je ontwerpt een formulier. De UX-skill zorgt voor de keuzes die bij het design system horen.
+  </Card>
+  <Card title="Hooks">
+    Je gaat committen. Een controle draait automatisch en meldt wat nog mist.
+  </Card>
+  <Card title="Agents">
+    Je rondt een stap af. Een helper bekijkt de code los van jouw gesprek.
+  </Card>
+  <Card title="MCP-servers">
+    Je hebt data nodig uit een andere tool. Een koppeling haalt die op.
+  </Card>
+</Cards>
+
+Het hele pad van idee tot beheer staat bij [Fases](#fases). Skills van het team die niet in CEDA OS zitten, staan bij [Team Skills](/docs/catalogus/team-skills).
+
+</Accordion>
+<Accordion title="Wat jij beslist" id="wat-jij-beslist">
+
+**Jij beslist het product.** Wat je bouwt, voor wie, de scope, de flows en de schermen. Jij kent de gebruikers en het domein, dus CEDA OS vraagt je alleen om beslissingen waar jij de context voor hebt.
+
+**CEDA OS beslist de engineering.** Stack, design system, bouwblokken (zoals state management en linter) en fases. Elke keuze komt met één zin uitleg, zonder dat je er om bevestiging voor hoeft te geven.
+
+Waarom zo:
+
+- **Geen dark factory.** Jij blijft actief en beslist. CEDA OS is de expert die op het juiste moment meedenkt.
+- **Minder vragen.** Als CEDA OS alles liet bevestigen, ging het trager en kreeg je vragen waar je het antwoord niet op weet.
+- **Het vak zit erin.** Software engineering, architectuur en UX liggen vast als skelet, zodat je een product bouwt dat gebruikers kunnen vertrouwen.
+
+</Accordion>
+<Accordion title="Fases" id="fases">
+
+Elk product loopt door dezelfde fases van de SDLC. In elke fase hoort vakkennis die CEDA OS meebrengt.
+
+1. **Idee:** wat je wilt maken en voor wie.
+2. **Ontwerp:** hoe het eruit komt te zien en hoe het in elkaar zit.
+3. **Bouwen:** de eerste werkende versie.
+4. **Testen:** weten dat het werkt.
+5. **Release:** het bij gebruikers brengen.
+6. **Beheer:** het goed houden.
+
+Per product zie je in de [matrix](#matrix) wat er in elke fase is gebruikt.
+
+</Accordion>
+<Accordion title="Matrix" id="matrix">
+
+Elk product heeft een eigen matrix. De kolommen zijn de [fases](#fases) van de SDLC, de rijen zijn de stabiliteit van de software. Elke cel laat zien waar dat stuk van het product op rust.
+
+| Stabiliteit \ SDLC | Idee | Ontwerp | Bouwen | Testen | Release | Beheer |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Experimenteel** | · | · | · | · | · | · |
+| **Beta** | · | · | · | · | · | · |
+| **Stabiel** | · | · | · | · | · | · |
+
+Wat een cel laat zien:
+
+| Bron | Betekenis |
+| --- | --- |
+| **CEDA OS** | Een skill, MCP, hook of agent uit CEDA OS is gebruikt. |
+| **Team** | Een [team skill](/docs/catalogus/team-skills) is gebruikt, die niet in CEDA OS zit. |
+| **Niet gebruikt** | Er is hier niets voor gebruikt. Dat is een gat, of het hoefde niet. |
+
+Je filtert de matrix op bron: laat alleen de cellen met een team skill zien, of juist de cellen waar niets voor is gebruikt. Zo zie je per product waar CEDA OS nog skills mist.
+
+Waarom een matrix:
+
+- **Zichtbaar.** Iedereen ziet in welke cel een product staat en wat er daarna komt.
+- **Eerlijk.** Je ziet ook wat niet gebruikt is, niet alleen wat wel.
+- **Eén proces.** Builders en engineers volgen dezelfde route, per product.
+
+</Accordion>
+</Accordions>
