@@ -1,0 +1,10 @@
+{
+  "name": "ceda-os",
+  "version": "0.1.0",
+  "description": "Een Claude Code-plugin met het vak van een productteam voor het bouwen van CEDA-producten",
+  "author": {
+    "name": "cedanl"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/asewnandan/ceda-os"
+}

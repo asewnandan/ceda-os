@@ -1,0 +1,14 @@
+{
+  "name": "cedanl",
+  "description": "Claude Code plugins van CEDA",
+  "owner": {
+    "name": "cedanl"
+  },
+  "plugins": [
+    {
+      "name": "ceda-os",
+      "source": "./plugins/ceda-os",
+      "description": "Een Claude Code-plugin met het vak van een productteam voor het bouwen van CEDA-producten"
+    }
+  ]
+}
