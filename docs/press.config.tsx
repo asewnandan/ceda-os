@@ -19,6 +19,13 @@ export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
     baseUrl: "https://asewnandan.github.io/ceda-os/",
     git: { user: "asewnandan", repo: "ceda-os", branch: "main" },
   },
+  ui: {
+    layoutProps: {
+      nav: {
+        title: <span className="font-mono text-sm font-semibold uppercase tracking-[0.14em]">CEDA OS</span>,
+      },
+    },
+  },
   head: [
     { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
     { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" } },
