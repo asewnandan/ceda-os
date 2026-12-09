@@ -2,10 +2,9 @@
   "root": true,
   "pages": [
     "---Introductie---",
-    "index",
-    "---Installatie---",
+    "[Getting Started](/docs)",
     "quickstart",
-    "---Gebruik---",
+    "---Bouwen---",
     "...gebruik",
     "---Catalogus---",
     "...catalogus",
