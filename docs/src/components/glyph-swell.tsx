@@ -98,14 +98,6 @@ export function GlyphSwell({
       lastCell = -1;
     const swells: Swell[] = [];
     let reveal: Reveal | null = null;
-    // A faint glimpse of the word every few seconds, before it is clicked:
-    // fades in, holds, fades out (seconds).
-    const FLASH_IN = 1.2,
-      FLASH_HOLD = 1.2,
-      FLASH_OUT = 1.2,
-      FLASH_EVERY = 8;
-    let flash = -1,
-      lastFlash = FLASH_EVERY - 3;
     let mask = new Float32Array(0);
     const t0 = performance.now();
     const now = () => (performance.now() - t0) / 1000;
@@ -147,20 +139,6 @@ export function GlyphSwell({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       while (swells.length && t - swells[0]!.t > 6) swells.shift();
       if (reveal && t - reveal.t > 6) reveal = null;
-      let flashK = 0;
-      if (flash >= 0) {
-        const age = t - flash;
-        if (age > FLASH_IN + FLASH_HOLD + FLASH_OUT) flash = -1;
-        else {
-          const e =
-            age < FLASH_IN
-              ? age / FLASH_IN
-              : age < FLASH_IN + FLASH_HOLD
-                ? 1
-                : (FLASH_IN + FLASH_HOLD + FLASH_OUT - age) / FLASH_OUT;
-          flashK = 0.4 * e * e * (3 - 2 * e);
-        }
-      }
       const ox = ((W - (cols - 1) * size) / 2) * dpr,
         oy = ((H - (rows - 1) * size) / 2) * dpr;
       for (let j = 0; j < rows; j++) {
@@ -184,7 +162,6 @@ export function GlyphSwell({
             const k = Math.min(1, Math.max(0, age / 0.5)) * Math.min(1, Math.max(0, (4.2 - age) / 1.2));
             v = Math.max(v, cover * k * 0.95);
           }
-          if (flashK > 0 && mask[j * cols + i]! > 0.3) v = Math.max(v, flashK);
           if (v < 0.035) continue;
           const lv = Math.min(L - 1, Math.floor(v * L * 1.05));
           const crest = v > 0.8 ? 1 : 0;
@@ -224,7 +201,6 @@ export function GlyphSwell({
           a: 0.7,
         });
       }
-      if (word && !reveal && flash < 0 && t - lastFlash > FLASH_EVERY) flash = lastFlash = t;
       frame(t);
     };
     const wake = () => {
