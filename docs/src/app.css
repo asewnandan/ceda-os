@@ -128,3 +128,66 @@
 @media (min-width: 768px) {
   #nd-sidebar a.me-auto { transform: translate(1px, -3px); }
 }
+
+/* Repo-kaartjes: af en toe een zachte lichtstreep. Pure CSS; duur en fase verschillen per kaartje (zie repo-cards.tsx),
+   zodat er maar zelden een kaartje tegelijk in beeld glanst. Uit bij prefers-reduced-motion. */
+.repo-shine {
+  --shine: color-mix(in srgb, var(--glyph-ink) 11%, transparent);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dark .repo-shine { --shine: color-mix(in srgb, var(--glyph-crest) 13%, transparent); }
+.repo-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent 0%, var(--shine) 50%, transparent 100%);
+  transform: translateX(-125%) skewX(-20deg);
+  animation: repo-shine var(--shine-dur, 70s) linear var(--shine-delay, 0s) infinite;
+}
+@keyframes repo-shine {
+  0% { transform: translateX(-125%) skewX(-20deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  3% { transform: translateX(190%) skewX(-20deg); }
+  100% { transform: translateX(190%) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repo-shine::before { animation: none; }
+}
+
+/* Micro-animaties op de repo-kaartjes. Alleen transform en opacity, via transities zodat ze onderbreekbaar zijn.
+   Gedempt bij prefers-reduced-motion: geen beweging, wel dezelfde toestandswissel. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Indruk-feedback op knoppen, chips en de OS-schakelaar. Zet bewust de transition van Fumadocs-knoppen over. */
+.press { transition: transform 160ms var(--ease-out), color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* Hover-lift van het kaartje (transform, niet Tailwind's translate-eigenschap, zodat de transitie hem pakt). */
+.repo-card { transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .repo-card:hover { transform: translateY(-2px); }
+}
+
+/* Rooster dat één keer inschuift: de eerste zes kaartjes per sectie, 40 ms na elkaar. */
+@keyframes repo-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes repo-in-fade { from { opacity: 0; } }
+.repo-enter { animation: repo-in 300ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+
+/* Vinkje in de chips van het installatiepopover. */
+.chip-box { transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out); }
+.chip-check { opacity: 0; transform: scale(0.6); transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out); }
+.chip-check[data-on="true"] { opacity: 1; transform: scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active { transform: none; }
+  .repo-card:hover { transform: none; }
+  .repo-enter { animation-name: repo-in-fade; animation-duration: 200ms; animation-delay: 0s; }
+  .chip-check { transform: none; }
+}

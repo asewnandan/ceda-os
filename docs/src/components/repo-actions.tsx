@@ -106,18 +106,18 @@ function Chip({ label, checked, onChange }: { label: string; checked: boolean; o
   return (
     <label className="cursor-pointer">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-fd-border px-2 py-1 text-xs text-fd-muted-foreground transition-colors hover:border-fd-foreground/40 peer-checked:border-[var(--glyph-ink)] peer-checked:text-fd-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-fd-ring dark:peer-checked:border-[var(--glyph-crest)]">
-        <span className={`flex size-3.5 items-center justify-center rounded-sm border text-[9px] leading-none ${checked ? "border-[var(--glyph-ink)] bg-[var(--glyph-ink)] text-white dark:border-[var(--glyph-crest)] dark:bg-[var(--glyph-crest)] dark:text-black" : "border-fd-border"}`}>{checked ? "✓" : ""}</span>
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-fd-border px-2 py-1 text-xs text-fd-muted-foreground press hover:border-fd-foreground/40 peer-checked:border-[var(--glyph-ink)] peer-checked:text-fd-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-fd-ring dark:peer-checked:border-[var(--glyph-crest)]">
+        <span className={`chip-box flex size-3.5 items-center justify-center rounded-sm border text-[9px] leading-none ${checked ? "border-[var(--glyph-ink)] bg-[var(--glyph-ink)] text-white dark:border-[var(--glyph-crest)] dark:bg-[var(--glyph-crest)] dark:text-black" : "border-fd-border"}`}><span className="chip-check" data-on={checked}>✓</span></span>
         {label}
       </span>
     </label>
   );
 }
 
-const btn = (variant: "outline" | "primary") => `${buttonVariants({ variant, size: "sm" })} relative z-10 font-mono text-[11px]`;
-const ghost = `${buttonVariants({ variant: "ghost", size: "sm" })} shrink-0 border border-fd-border text-xs`;
+const btn = (variant: "outline" | "primary") => `${buttonVariants({ variant, size: "sm" })} relative z-10 font-mono text-[11px] press`;
+const ghost = `${buttonVariants({ variant: "ghost", size: "sm" })} shrink-0 border border-fd-border text-xs press`;
 const seg = (active: boolean) =>
-  `rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${active ? "bg-fd-background text-fd-foreground shadow-sm" : "text-fd-muted-foreground hover:text-fd-foreground"}`;
+  `rounded-md px-2.5 py-1 text-xs font-medium press ${active ? "bg-fd-background text-fd-foreground shadow-sm" : "text-fd-muted-foreground hover:text-fd-foreground"}`;
 
 export type RepoActionsProps = { name: string; url: string; zip: string; homepage?: string; runtime: string[]; docker: boolean; archived: boolean };
 
@@ -128,7 +128,7 @@ export function RepoActions({ name, url, zip, homepage, runtime, docker, archive
 
   const tools = [...new Set(["git", ...runtime.flatMap((r) => NEEDS[r] ?? [])])];
   const missing = tools.filter((t) => !have[t]);
-  const needPm = missing.length > 0 && !have[pm.id];
+  const needPm = !have[pm.id];
   const install = [needPm ? pm.setup : "", ...installLines(os, missing)].filter(Boolean).join("\n");
   const after = runtime.map((r) => AFTER[r]).find(Boolean);
   const get = [`git clone https://github.com/cedanl/${name}.git`, `cd ${name}`, after].filter(Boolean).join("\n");

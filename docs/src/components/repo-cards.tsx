@@ -101,10 +101,20 @@ function dot(iso: string) {
   return days < 30 ? "var(--npuls-groen)" : days < 180 ? "var(--npuls-oranje)" : "var(--color-fd-muted-foreground)";
 }
 
-function RepoCard({ r, section }: { r: Repo; section: Type }) {
+// Vaste pseudo-willekeur per kaartje (zelfde uitkomst bij elke build en render), zodat de shine rustig en verspreid loopt.
+const hash = (s: string) => {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h / 2 ** 32;
+};
+
+function RepoCard({ r, section, index }: { r: Repo; section: Type; index: number }) {
   const docker = r.stack.includes("docker");
+  const dur = 50 + hash(`${section}/${r.name}`) * 50;
+  const phase = hash(`${r.name}/${section}`) * dur;
   return (
-    <div className={`relative flex flex-col gap-4 rounded-xl border border-fd-border bg-gradient-to-b from-fd-background to-fd-card p-5 transition-all hover:-translate-y-0.5 hover:border-fd-foreground/40 hover:shadow-md ${r.archived ? "opacity-70" : ""}`}>
+    <div className={`relative row-span-4 grid grid-rows-subgrid gap-y-4 rounded-xl border border-fd-border bg-gradient-to-b from-fd-background to-fd-card p-5 repo-card hover:border-fd-foreground/40 hover:shadow-md ${index < 6 ? "repo-enter" : ""} ${r.archived ? "opacity-70" : ""}`} style={{ "--i": index } as React.CSSProperties}>
+      {!r.archived && <span aria-hidden className="repo-shine" style={{ "--shine-dur": `${dur.toFixed(1)}s`, "--shine-delay": `-${phase.toFixed(1)}s` } as React.CSSProperties} />}
       <div className="flex min-h-9 items-center justify-between gap-3">
         <span className="flex items-center gap-2.5">
           {r.stack.map((s) => (
@@ -125,7 +135,7 @@ function RepoCard({ r, section }: { r: Repo; section: Type }) {
         </a>
         <p className="mt-1.5 line-clamp-3 text-sm text-fd-muted-foreground">{r.summary}</p>
       </div>
-      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-fd-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 self-end font-mono text-[11px] text-fd-muted-foreground">
         <span className="w-20 whitespace-nowrap">{r.license ?? "geen licentie"}</span>
         <span>★ {r.stars}</span>
         <span className="inline-flex items-center gap-1.5">
@@ -141,11 +151,11 @@ function RepoCard({ r, section }: { r: Repo; section: Type }) {
 export function RepoCards({ type }: { type: Type }) {
   const list = repos
     .filter((r) => r.types.includes(type))
-    .sort((a, b) => Number(a.archived) - Number(b.archived) || b.pushed.localeCompare(a.pushed));
+    .sort((a, b) => Number(a.archived) - Number(b.archived) || b.stars - a.stars || b.pushed.localeCompare(a.pushed));
   return (
-    <div className="not-prose my-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {list.map((r) => (
-        <RepoCard key={r.name} r={r} section={type} />
+    <div className="not-prose my-6 grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
+      {list.map((r, i) => (
+        <RepoCard key={r.name} r={r} section={type} index={i} />
       ))}
     </div>
   );
