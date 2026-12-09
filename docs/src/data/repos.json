@@ -1,7 +1,10 @@
 [
   {
     "name": "1cijferho",
-    "type": "app",
+    "types": [
+      "app",
+      "library"
+    ],
     "summary": "Aan de slag met 1cijferHO-data",
     "url": "https://github.com/cedanl/1cijferho",
     "homepage": "https://cedanl.github.io/1cijferho/",
@@ -16,11 +19,24 @@
     "stack": [
       "streamlit",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "pypi: eencijferho",
+        "readme: install eencijferho"
+      ],
+      "app": [
+        "readme: streamlit run",
+        "docker: cmd [\"streamlit\", \"run\", \"src/main.py\", \"--server."
+      ]
+    }
   },
   {
     "name": "1cijfermbo",
-    "type": "library",
+    "types": [
+      "library",
+      "app"
+    ],
     "summary": "ETL-tool voor DUO MBO-bestanden naar CSV/Parquet",
     "url": "https://github.com/cedanl/1cijfermbo",
     "zip": "https://github.com/cedanl/1cijfermbo/archive/refs/heads/main.zip",
@@ -33,11 +49,22 @@
     ],
     "stack": [
       "streamlit"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import eencijfermbo",
+        "readme: install eencijfermbo"
+      ],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "AI-Alignment",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Scorecard voor alignment van AI-modellen in het onderwijs",
     "url": "https://github.com/cedanl/AI-Alignment",
     "zip": "https://github.com/cedanl/AI-Alignment/archive/refs/heads/main.zip",
@@ -46,11 +73,17 @@
     "pushed": "2026-11-23T11:42:43Z",
     "archived": false,
     "runtime": [],
-    "stack": []
+    "stack": [],
+    "evidence": {
+      "library": [],
+      "app": []
+    }
   },
   {
     "name": "cbs-onderwijsdata",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "CBS OData client en catalogus voor Nederlandse onderwijsdata",
     "url": "https://github.com/cedanl/cbs-onderwijsdata",
     "homepage": "https://cedanl.github.io/cbs-onderwijsdata/",
@@ -65,11 +98,19 @@
     "stack": [
       "python",
       "anthropic"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import onderwijsdata"
+      ],
+      "app": []
+    }
   },
   {
     "name": "ceda-store",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Template voor een R-project met Scoop-installatie",
     "url": "https://github.com/cedanl/ceda-store",
     "zip": "https://github.com/cedanl/ceda-store/archive/refs/heads/main.zip",
@@ -86,7 +127,9 @@
   },
   {
     "name": "dashboard-instroomprognose-mbo",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Dashboard voor MBO-instroomprognose",
     "url": "https://github.com/cedanl/dashboard-instroomprognose-mbo",
     "zip": "https://github.com/cedanl/dashboard-instroomprognose-mbo/archive/refs/heads/main.zip",
@@ -99,11 +142,19 @@
     ],
     "stack": [
       "streamlit"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "dev-dots",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Dotfiles en ontwikkelomgeving",
     "url": "https://github.com/cedanl/dev-dots",
     "homepage": "https://cedanl.github.io/dev-dots/",
@@ -119,7 +170,9 @@
   },
   {
     "name": "docker_1cho",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Docker-image die ruwe 1cho-bestanden voorbereidt",
     "url": "https://github.com/cedanl/docker_1cho",
     "zip": "https://github.com/cedanl/docker_1cho/archive/refs/heads/main.zip",
@@ -134,7 +187,9 @@
   },
   {
     "name": "duo-mbo-datafiles",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Parsers en analyse voor DUO MBO-formaten",
     "url": "https://github.com/cedanl/duo-mbo-datafiles",
     "zip": "https://github.com/cedanl/duo-mbo-datafiles/archive/refs/heads/main.zip",
@@ -147,11 +202,19 @@
     ],
     "stack": [
       "python"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import duo_mbo_datafiles"
+      ],
+      "app": []
+    }
   },
   {
     "name": "ed2c-python",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Python-packages voor ed2c (2023)",
     "url": "https://github.com/cedanl/ed2c-python",
     "zip": "https://github.com/cedanl/ed2c-python/archive/refs/heads/main.zip",
@@ -160,11 +223,17 @@
     "pushed": "2023-06-30T07:14:39Z",
     "archived": false,
     "runtime": [],
-    "stack": []
+    "stack": [],
+    "evidence": {
+      "library": [],
+      "app": []
+    }
   },
   {
     "name": "edusynth",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Synthetische onderwijsdata via SDV",
     "url": "https://github.com/cedanl/edusynth",
     "homepage": "https://cedanl.github.io/edusynth/",
@@ -178,11 +247,17 @@
     ],
     "stack": [
       "streamlit"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": []
+    }
   },
   {
     "name": "eencijfer",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "ETL-tools voor eencijfer",
     "url": "https://github.com/cedanl/eencijfer",
     "zip": "https://github.com/cedanl/eencijfer/archive/refs/heads/main.zip",
@@ -196,11 +271,18 @@
     "stack": [
       "python",
       "duckdb"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": []
+    }
   },
   {
     "name": "ho-bekostiging-bestanden",
-    "type": "library",
+    "types": [
+      "library",
+      "app"
+    ],
     "summary": "DUO HO-bekostigingsbestanden naar schone data",
     "url": "https://github.com/cedanl/ho-bekostiging-bestanden",
     "zip": "https://github.com/cedanl/ho-bekostiging-bestanden/archive/refs/heads/main.zip",
@@ -214,11 +296,20 @@
     "stack": [
       "streamlit",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "mbo-bekostiging-bestanden",
-    "type": "library",
+    "types": [
+      "library",
+      "app"
+    ],
     "summary": "DUO MBO-bekostigingsbestanden naar schone data",
     "url": "https://github.com/cedanl/mbo-bekostiging-bestanden",
     "homepage": "https://cedanl.github.io/mbo-bekostiging-bestanden/",
@@ -233,11 +324,22 @@
     "stack": [
       "streamlit",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import mbo_bekostiging_bestanden"
+      ],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "onderwijsdata-chat",
-    "type": "app",
+    "types": [
+      "app",
+      "library"
+    ],
     "summary": "Chat met open onderwijsdata (CBS en RIO)",
     "url": "https://github.com/cedanl/onderwijsdata-chat",
     "homepage": "https://cedanl.github.io/onderwijsdata-chat/",
@@ -253,11 +355,21 @@
     "stack": [
       "fastapi",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import onderwijsbronnen"
+      ],
+      "app": [
+        "docker: cmd [\".venv/bin/uvicorn\", \"server:app\", \"--host\", "
+      ]
+    }
   },
   {
     "name": "onderwijsdata-synthese",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Genereer privacyveilige synthetische onderwijsdata met behoud van statistische verbanden",
     "url": "https://github.com/cedanl/onderwijsdata-synthese",
     "zip": "https://github.com/cedanl/onderwijsdata-synthese/archive/refs/heads/main.zip",
@@ -270,11 +382,17 @@
     ],
     "stack": [
       "python"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": []
+    }
   },
   {
     "name": "python-uv-devcontainer",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Devcontainer voor Python met uv",
     "url": "https://github.com/cedanl/python-uv-devcontainer",
     "zip": "https://github.com/cedanl/python-uv-devcontainer/archive/refs/heads/main.zip",
@@ -292,7 +410,9 @@
   },
   {
     "name": "r-devcontainer",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Devcontainer voor R",
     "url": "https://github.com/cedanl/r-devcontainer",
     "zip": "https://github.com/cedanl/r-devcontainer/archive/refs/heads/main.zip",
@@ -307,7 +427,9 @@
   },
   {
     "name": "r-p3-template",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Template voor R-projecten",
     "url": "https://github.com/cedanl/r-p3-template",
     "zip": "https://github.com/cedanl/r-p3-template/archive/refs/heads/main.zip",
@@ -324,7 +446,9 @@
   },
   {
     "name": "regiobijeenkomst-tool",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Interactieve workshoptool voor regiobijeenkomsten",
     "url": "https://github.com/cedanl/regiobijeenkomst-tool",
     "zip": "https://github.com/cedanl/regiobijeenkomst-tool/archive/refs/heads/main.zip",
@@ -335,11 +459,20 @@
     "runtime": [],
     "stack": [
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: npm start",
+        "docker: cmd [\"node\", \"server.js\"]"
+      ]
+    }
   },
   {
     "name": "rio-onderwijsdata",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Python package en catalogussite voor de RIO LOD API v2 — het dagelijks bijgewerkte register van Nederlandse onderwijsinstellingen en opleidingen",
     "url": "https://github.com/cedanl/rio-onderwijsdata",
     "homepage": "https://cedanl.github.io/rio-onderwijsdata/",
@@ -354,11 +487,19 @@
     "stack": [
       "python",
       "anthropic"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import riodata"
+      ],
+      "app": []
+    }
   },
   {
     "name": "samenwijzer",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Studenten ondersteunen bij het leren met AI en data",
     "url": "https://github.com/cedanl/samenwijzer",
     "zip": "https://github.com/cedanl/samenwijzer/archive/refs/heads/main.zip",
@@ -373,11 +514,19 @@
       "streamlit",
       "fastapi",
       "anthropic"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "savvy",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Lokale browser-UI om SPSS-bestanden naar CSV te zetten",
     "url": "https://github.com/cedanl/savvy",
     "zip": "https://github.com/cedanl/savvy/archive/refs/heads/main.zip",
@@ -391,11 +540,19 @@
     "stack": [
       "fastapi",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: uvicorn"
+      ]
+    }
   },
   {
     "name": "sdp-tools",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Tools voor het SURF Developer Platform",
     "url": "https://github.com/cedanl/sdp-tools",
     "zip": "https://github.com/cedanl/sdp-tools/archive/refs/heads/main.zip",
@@ -412,7 +569,9 @@
   },
   {
     "name": "streamlit-app-template",
-    "type": "developer-tool",
+    "types": [
+      "developer-tool"
+    ],
     "summary": "Template voor Streamlit-apps",
     "url": "https://github.com/cedanl/streamlit-app-template",
     "zip": "https://github.com/cedanl/streamlit-app-template/archive/refs/heads/main.zip",
@@ -429,7 +588,9 @@
   },
   {
     "name": "student-signal",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Domeinlibrary voor uitvalvoorspelling",
     "url": "https://github.com/cedanl/student-signal",
     "homepage": "https://cedanl.github.io/student-signal/",
@@ -444,11 +605,20 @@
     "stack": [
       "python",
       "scikitlearn"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "pypi: student_signal",
+        "readme: import student_signal"
+      ],
+      "app": []
+    }
   },
   {
     "name": "synthetische-onderwijsdata",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "Modulair Python-package voor het genereren van synthetische relationele onderwijsdata (1cijferHO/CBS) met behoud van referentiële integriteit en longitudinale structuur",
     "url": "https://github.com/cedanl/synthetische-onderwijsdata",
     "homepage": "https://cedanl.github.io/synthetische-onderwijsdata/",
@@ -462,11 +632,20 @@
     ],
     "stack": [
       "python"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: import synthetische_onderwijsdata",
+        "readme: install synthetische_onderwijsdata"
+      ],
+      "app": []
+    }
   },
   {
     "name": "textanalysis",
-    "type": "app",
+    "types": [
+      "app"
+    ],
     "summary": "Streamlit-dashboard voor tekstanalyse",
     "url": "https://github.com/cedanl/textanalysis",
     "zip": "https://github.com/cedanl/textanalysis/archive/refs/heads/main.zip",
@@ -481,11 +660,19 @@
       "streamlit",
       "scikitlearn",
       "docker"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "readme: streamlit run"
+      ]
+    }
   },
   {
     "name": "wisselstroom",
-    "type": "library",
+    "types": [
+      "library"
+    ],
     "summary": "R-package voor studiewissels uit bekostigingsbestanden",
     "url": "https://github.com/cedanl/wisselstroom",
     "homepage": "https://cedanl.github.io/wisselstroom/",
@@ -499,6 +686,12 @@
     ],
     "stack": [
       "r"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "readme: R install_github(\"cedanl/wisselstroom\""
+      ],
+      "app": []
+    }
   }
 ]

@@ -34,9 +34,13 @@ const BRAND: Record<string, { title: string; hex: string; path: string }> = {
   anthropic: siAnthropic,
 };
 
+type Type = "library" | "app" | "developer-tool";
+
+const TYPE_LABEL: Record<Type, string> = { library: "Library", app: "App", "developer-tool": "Developer Tool" };
+
 type Repo = {
   name: string;
-  type: "library" | "app" | "developer-tool";
+  types: Type[];
   label?: string;
   summary: string;
   url: string;
@@ -97,7 +101,7 @@ function dot(iso: string) {
   return days < 30 ? "var(--npuls-groen)" : days < 180 ? "var(--npuls-oranje)" : "var(--color-fd-muted-foreground)";
 }
 
-function RepoCard({ r }: { r: Repo }) {
+function RepoCard({ r, section }: { r: Repo; section: Type }) {
   const docker = r.stack.includes("docker");
   return (
     <div className={`relative flex flex-col gap-4 rounded-xl border border-fd-border bg-gradient-to-b from-fd-background to-fd-card p-5 transition-all hover:-translate-y-0.5 hover:border-fd-foreground/40 hover:shadow-md ${r.archived ? "opacity-70" : ""}`}>
@@ -109,6 +113,9 @@ function RepoCard({ r }: { r: Repo }) {
         </span>
         <span className="flex flex-wrap justify-end gap-1.5">
           {r.archived && <Chip>archief</Chip>}
+          {r.types.filter((t) => t !== section).map((t) => (
+            <Chip key={t}>{`ook ${TYPE_LABEL[t]}`}</Chip>
+          ))}
           {r.label && <Chip accent={r.label === "CEDA OS"}>{r.label}</Chip>}
         </span>
       </div>
@@ -131,14 +138,14 @@ function RepoCard({ r }: { r: Repo }) {
   );
 }
 
-export function RepoCards({ type }: { type: "library" | "app" | "developer-tool" }) {
+export function RepoCards({ type }: { type: Type }) {
   const list = repos
-    .filter((r) => r.type === type)
+    .filter((r) => r.types.includes(type))
     .sort((a, b) => Number(a.archived) - Number(b.archived) || b.pushed.localeCompare(a.pushed));
   return (
     <div className="not-prose my-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {list.map((r) => (
-        <RepoCard key={r.name} r={r} />
+        <RepoCard key={r.name} r={r} section={type} />
       ))}
     </div>
   );
