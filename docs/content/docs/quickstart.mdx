@@ -7,7 +7,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
 <Callout title="Work in progress">
-  De plugin en de marketplace bestaan nog niet. De naam in stap 3 volgt zodra `marketplace.json` er is.
+  De plugin bevat nog alleen twee testskills.
 </Callout>
 
 Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https://platform.claude.com/)-account (API).
@@ -82,10 +82,12 @@ Open je project in Orca, open een terminal en start `claude`. Log in via je brow
 
 ```
 /plugin marketplace add asewnandan/ceda-os
-/plugin install ceda-os@<marketplace-naam>
+/plugin install ceda-os@cedanl
 ```
 
-Controleer het met `/plugin`.
+Het tweede commando opent een venster. Kies daar Install.
+
+Controleer het met `/ceda-os:setup`. Claude toont een tabel met je gereedschappen. De plugin staat ook in `/plugin`.
 
 </Step>
 </Steps>
