@@ -10,13 +10,12 @@ import { useEffect, useRef, type ReactNode } from "react";
  * spread over a whole surface. Left alone, slow swells start from random
  * cells.
  *
- * Source: 21st.dev/@ham7a311/components/glyph-swell. Local addition: `word`,
- * which is spelled out in glyphs, rippling from the click, on pointer down.
+ * Source: 21st.dev/@ham7a311/components/glyph-swell. Local additions: `word`,
+ * which is spelled out in glyphs, rippling from the click, on pointer down;
+ * and theme-aware colours via --glyph-ink and --glyph-crest.
  */
 
 type Props = {
-  /** Background, ink, crest accent (hex). */
-  colors?: [string, string, string];
   /** Glyphs from quiet to loud. */
   ramp?: string;
   /** Cell size in CSS px. */
@@ -33,7 +32,6 @@ type Reveal = { x: number; y: number; t: number };
 const MONO = '"Geist Mono", "JetBrains Mono", ui-monospace, monospace';
 
 export function GlyphSwell({
-  colors = ["#07090a", "#9fe6b0", "#e9fff0"],
   ramp = "·:-+=*#",
   cell = 15,
   word,
@@ -59,6 +57,16 @@ export function GlyphSwell({
     const size = coarse ? Math.round(cell * 0.85) : cell;
     const L = ramp.length;
 
+    // Ink and crest come from --glyph-ink / --glyph-crest, so they follow the theme.
+    let ink = "",
+      crest = "";
+    const readColors = () => {
+      const s = getComputedStyle(host);
+      ink = s.getPropertyValue("--glyph-ink").trim();
+      crest = s.getPropertyValue("--glyph-crest").trim();
+    };
+    readColors();
+
     // A glyph atlas: every mark pre-drawn once in ink and once in the crest colour.
     const atlas = document.createElement("canvas");
     const S = Math.ceil(size * dpr);
@@ -70,7 +78,7 @@ export function GlyphSwell({
       a.textAlign = "center";
       a.textBaseline = "middle";
       a.font = `500 ${Math.round(size * 0.82 * dpr)}px ${MONO}`;
-      [colors[1], colors[2]].forEach((c, row) => {
+      [ink, crest].forEach((c, row) => {
         a.fillStyle = c;
         for (let i = 0; i < L; i++)
           a.fillText(ramp[i]!, i * S + S / 2, row * S + S / 2 + dpr * 0.5);
@@ -90,6 +98,14 @@ export function GlyphSwell({
       lastCell = -1;
     const swells: Swell[] = [];
     let reveal: Reveal | null = null;
+    // A faint glimpse of the word every few seconds, before it is clicked:
+    // fades in, holds, fades out (seconds).
+    const FLASH_IN = 1.2,
+      FLASH_HOLD = 1.2,
+      FLASH_OUT = 1.2,
+      FLASH_EVERY = 8;
+    let flash = -1,
+      lastFlash = FLASH_EVERY - 3;
     let mask = new Float32Array(0);
     const t0 = performance.now();
     const now = () => (performance.now() - t0) / 1000;
@@ -131,6 +147,20 @@ export function GlyphSwell({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       while (swells.length && t - swells[0]!.t > 6) swells.shift();
       if (reveal && t - reveal.t > 6) reveal = null;
+      let flashK = 0;
+      if (flash >= 0) {
+        const age = t - flash;
+        if (age > FLASH_IN + FLASH_HOLD + FLASH_OUT) flash = -1;
+        else {
+          const e =
+            age < FLASH_IN
+              ? age / FLASH_IN
+              : age < FLASH_IN + FLASH_HOLD
+                ? 1
+                : (FLASH_IN + FLASH_HOLD + FLASH_OUT - age) / FLASH_OUT;
+          flashK = 0.4 * e * e * (3 - 2 * e);
+        }
+      }
       const ox = ((W - (cols - 1) * size) / 2) * dpr,
         oy = ((H - (rows - 1) * size) / 2) * dpr;
       for (let j = 0; j < rows; j++) {
@@ -154,6 +184,7 @@ export function GlyphSwell({
             const k = Math.min(1, Math.max(0, age / 0.5)) * Math.min(1, Math.max(0, (4.2 - age) / 1.2));
             v = Math.max(v, cover * k * 0.95);
           }
+          if (flashK > 0 && mask[j * cols + i]! > 0.3) v = Math.max(v, flashK);
           if (v < 0.035) continue;
           const lv = Math.min(L - 1, Math.floor(v * L * 1.05));
           const crest = v > 0.8 ? 1 : 0;
@@ -193,6 +224,7 @@ export function GlyphSwell({
           a: 0.7,
         });
       }
+      if (word && !reveal && flash < 0 && t - lastFlash > FLASH_EVERY) flash = lastFlash = t;
       frame(t);
     };
     const wake = () => {
@@ -225,7 +257,8 @@ export function GlyphSwell({
         const t = now();
         swells.push({ x: c.x, y: c.y, t, a: 1.6 });
         lastSpawn = t;
-        if (word) reveal = { x: c.x, y: c.y, t };
+        // A click while the word is still showing leaves it be, instead of restarting it.
+        if (word && (!reveal || t - reveal.t > 4.2)) reveal = { x: c.x, y: c.y, t };
       }
     };
 
@@ -260,6 +293,12 @@ export function GlyphSwell({
     });
     ro.observe(host);
     document.addEventListener("visibilitychange", wake);
+    const mo = new MutationObserver(() => {
+      readColors();
+      paintAtlas();
+      if (reduced) frame(1.4);
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
     if (!reduced) {
       wake();
       if (!coarse)
@@ -272,18 +311,19 @@ export function GlyphSwell({
       raf = 0;
       io.disconnect();
       ro.disconnect();
+      mo.disconnect();
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       canvas.remove();
     };
-  }, [colors, ramp, cell, word]);
+  }, [ramp, cell, word]);
 
   return (
     <div
       ref={hostRef}
       className={`relative isolate overflow-hidden ${className}`}
-      style={{ background: colors[0] }}
+      style={{ background: "var(--color-fd-background)" }}
     >
       {children && <div className="relative z-[1] h-full">{children}</div>}
     </div>

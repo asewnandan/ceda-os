@@ -7,3 +7,16 @@
   --font-mono: "JetBrains Mono", monospace;
   --default-font-family: "Geist", sans-serif;
 }
+
+/* Hero: Npuls-blauw (#3D68EC) en -oranje (#DD784B). Overige waarden zijn afgeleid. */
+:root {
+  --glyph-ink: #3d68ec;
+  --glyph-crest: #1b3fb0;
+  --hero-warn: #b4552d;
+}
+
+.dark {
+  --glyph-ink: #3d68ec;
+  --glyph-crest: #9db4ff;
+  --hero-warn: #dd784b;
+}
