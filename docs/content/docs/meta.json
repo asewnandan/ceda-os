@@ -1,15 +1,17 @@
 {
+  "title": "Introductie",
   "pages": [
-    "---Getting started---",
+    "---Introductie---",
     "index",
+    "wat-zit-erin",
+    "waarom",
+    "---Installatie---",
     "quickstart",
-    "---Hoe het werkt---",
-    "...hoe-het-werkt",
-    "---Producttypes---",
-    "...producttypes",
+    "---Gebruik---",
+    "...gebruik",
     "---Catalogus---",
     "...catalogus",
-    "---Method---",
-    "...method"
+    "---Achtergrond---",
+    "...achtergrond"
   ]
 }
