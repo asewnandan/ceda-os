@@ -45,6 +45,21 @@
 .cv-c-br { bottom: -6px; right: -6px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 .cv-card { border: 1px solid var(--cv-line); background: linear-gradient(180deg, var(--color-fd-background), var(--color-fd-card)); overflow: hidden; }
 .cv-lift { filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.08)); }
+/* Achtergrond: het stille raster van de hero (glyph "·"), in het accent en naar de randen uitlopend. */
+.cv-card { position: relative; }
+.cv-card > * { position: relative; }
+.dark .cv-card::before { opacity: 0.3; }
+.cv-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--cv-accent); opacity: 0.16;
+  --cv-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Ccircle cx='7.5' cy='7.5' r='1' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%), var(--cv-dots);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%), var(--cv-dots);
+  mask-composite: intersect;
+  mask-size: 100% 100%, 15px 15px;
+  -webkit-mask-size: 100% 100%, 15px 15px;
+}
 .cv-c { transition: border-color 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .cv-frame:hover .cv-c { border-color: var(--cv-ink); }
 .cv-frame:hover .cv-c-tl { transform: translate(-3px, -3px); }
