@@ -10,62 +10,63 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
   De plugin en de marketplace bestaan nog niet. De naam in stap 3 volgt zodra `marketplace.json` er is.
 </Callout>
 
-Je hebt een betaald Claude-abonnement of een [Claude Console](https://platform.claude.com/)-account nodig.
+Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https://platform.claude.com/)-account (API).
 
 <Steps>
 <Step>
 
 ### Prerequisites
 
-- [Orca](https://orca.dev)
-- [Claude Code](https://code.claude.com/docs)
-- [Git](https://git-scm.com)
-- [GitHub CLI](https://cli.github.com)
-- [Node.js](https://nodejs.org)
-- [pnpm](https://pnpm.io)
-- [uv](https://docs.astral.sh/uv/)
-
-Installeer alles in één keer:
+Open een terminal en voer de twee blokken voor jouw systeem uit.
 
 <Tabs groupId="os" items={["macOS en Linux", "Windows"]} persist>
   <Tab value="macOS en Linux">
 
-Eerst [Homebrew](https://brew.sh), dan:
+[Homebrew](https://brew.sh), sla over als je het al hebt:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Volg de "Next steps" van Homebrew en open een nieuwe terminal. Dan de rest:
 
 ```bash
 brew install git gh node pnpm uv
 curl -fsSL https://claude.ai/install.sh | bash
+brew install --cask stablyai/orca/orca
+# Werkt dit niet (Linux)? Download Orca via https://orca.dev/docs/install
 ```
-
-Orca: `brew install --cask stablyai/orca/orca` (macOS) of de [installer](https://orca.dev/docs/install) (Linux).
 
   </Tab>
   <Tab value="Windows">
 
-**Scoop** ([scoop.sh](https://scoop.sh))
+[Scoop](https://scoop.sh), sla over als je het al hebt:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+```
+
+Dan de rest:
 
 ```powershell
 scoop bucket add extras
 scoop install git gh nodejs-lts pnpm uv claude-code extras/orca-ide
 ```
 
-**winget**
-
-```powershell
-winget install Git.Git
-winget install GitHub.cli
-winget install OpenJS.NodeJS.LTS
-winget install pnpm.pnpm
-winget install astral-sh.uv
-winget install Anthropic.ClaudeCode
-```
-
-Orca: [installer](https://orca.dev/docs/install).
-
   </Tab>
 </Tabs>
 
-Open een nieuwe terminal en controleer het: `claude --version`. Lukt het niet? Zie de [Claude-docs](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation). Log daarna in bij GitHub: `gh auth login`.
+Open een nieuwe terminal en controleer het: `claude --version`. Lukt het niet? Zie de [Claude-docs](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation).
+Dit heb je dan:
+
+- [Orca](https://orca.dev): werkplek voor coding agents
+- [Claude Code](https://code.claude.com/docs): de coding agent zelf
+- [Git](https://git-scm.com): versiebeheer
+- [GitHub CLI](https://cli.github.com): GitHub vanuit je terminal
+- [Node.js](https://nodejs.org): JavaScript-runtime
+- [pnpm](https://pnpm.io): pakketbeheer voor Node.js
+- [uv](https://docs.astral.sh/uv/): pakketbeheer voor Python
 
 </Step>
 <Step>
