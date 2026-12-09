@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: docs/package-lock.json
       - run: npm ci
       - name: Repo-gegevens verversen
-        run: npm run sync-repos || echo "::warning::sync-repos mislukt, de opgeslagen repos.json wordt gebruikt"
+        run: npm run sync-repos:facts || echo "::warning::sync-repos mislukt, de opgeslagen repos.json wordt gebruikt"
         env:
           GH_TOKEN: ${{ github.token }}
       - run: npm run build
