@@ -8,10 +8,11 @@
   --default-font-family: "Geist", sans-serif;
 }
 
-/* Hero: Npuls-blauw (#3D68EC) en -oranje (#DD784B). Overige waarden zijn afgeleid. */
+/* Hero: Npuls-blauw (#3D68EC), -oranje (#DD784B) en -groen (#00AF81). Overige waarden zijn afgeleid. */
 :root {
   --npuls-blauw: #3d68ec;
   --npuls-oranje: #dd784b;
+  --npuls-groen: #00af81;
   --glyph-ink: #3d68ec;
   --glyph-crest: #1b3fb0;
   --hero-warn: #b4552d;
