@@ -21,6 +21,7 @@ export default createPress(docs.toFumadocsSource({ baseDir: "docs" })).config({
   },
   ui: {
     layoutProps: {
+      tabs: false,
       nav: {
         title: <span className="font-mono text-sm font-semibold uppercase tracking-[0.14em]">CEDA OS</span>,
       },
