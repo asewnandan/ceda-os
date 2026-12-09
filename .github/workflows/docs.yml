@@ -6,6 +6,8 @@ on:
     paths: [docs/**, .github/workflows/docs.yml]
   pull_request:
     paths: [docs/**, .github/workflows/docs.yml]
+  schedule:
+    - cron: "17 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -33,13 +35,17 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - run: npm ci
+      - name: Repo-gegevens verversen
+        run: npm run sync-repos || echo "::warning::sync-repos mislukt, de opgeslagen repos.json wordt gebruikt"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/dist/public
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
