@@ -1,0 +1,826 @@
+[
+  {
+    "name": "1-verkennen",
+    "description": "Gebruik wanneer iemand de workshopdata wil verkennen voor er een dashboard komt — drie keuzevragen (voor wie, welke vraag, waarop vergelijken), dan vier zichtbare stappen (kolommen, definities en privacy, datakwaliteit, ideeën en aannames) die samen het dataprofiel data-profiel.html in de hoofdmap maken, met een link om het met één klik te openen. Alles wat over de data gaat, staat in het casusbestand naast de data. LET OP — de views schetsen hoort bij `2-schetsen` en het dashboard bouwen bij `3-bouwen`.",
+    "repo": "dair-agentic-coding",
+    "path": ".claude/skills/1-verkennen/SKILL.md",
+    "url": "https://github.com/cedanl/dair-agentic-coding/blob/main/.claude/skills/1-verkennen/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "2-schetsen",
+    "description": "Gebruik wanneer iemand na het dataprofiel (data-profiel.html) het dashboard wil schetsen — één vraagronde (filter en volgorde), dan maakt één script schets.html in de hoofdmap: het dashboard in grijs, met de echte groepen en jaren maar zonder getallen, en krijgt de gebruiker een link om het met één klik te openen. Daarna past de gebruiker de schets aan (vergelijkingen, filters, wat bovenaan staat, titel) tot hij goed is: het dashboard volgt de schets. LET OP — de data verkennen hoort bij `1-verkennen` en het dashboard bouwen bij `3-bouwen`.",
+    "repo": "dair-agentic-coding",
+    "path": ".claude/skills/2-schetsen/SKILL.md",
+    "url": "https://github.com/cedanl/dair-agentic-coding/blob/main/.claude/skills/2-schetsen/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "3-bouwen",
+    "description": "Gebruik wanneer iemand na de schets (schets.html) het dashboard wil laten bouwen — zonder vragen vooraf maakt één script uit de keuzes in de schets het dashboard dashboard.html in de hoofdmap (kerncijfers, grafieken, filter, privacydrempel en uitleg, in de Npuls-huisstijl, zonder server), met een link om het met één klik te openen. Het dashboard volgt de schets precies; daarna één vraag (klopt het?), hooguit een kleine wens in tekst of kleur, en uitleg hoe je het meeneemt. Wil je iets anders zien, dan past deze skill eerst de schets en de keuzes aan en bouwt het dashboard opnieuw, zonder terug naar `2-schetsen`. LET OP — de data verkennen hoort bij `1-verkennen` en de views schetsen bij `2-schetsen`.",
+    "repo": "dair-agentic-coding",
+    "path": ".claude/skills/3-bouwen/SKILL.md",
+    "url": "https://github.com/cedanl/dair-agentic-coding/blob/main/.claude/skills/3-bouwen/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "4-review",
+    "description": "Geeft de link naar het review-formulier van de DAIR agentic-coding sessie (voxpop). Gebruik aan het einde van de sessie, of wanneer iemand \"review\", \"feedback geven\", \"reflectie\" of \"afronden\" zegt.",
+    "repo": "dair-agentic-coding",
+    "path": ".claude/skills/4-review/SKILL.md",
+    "url": "https://github.com/cedanl/dair-agentic-coding/blob/main/.claude/skills/4-review/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "accessibility",
+    "description": "Use when creating or modifying any UI element visible to the user, reviewing HTML markup, adding interactive elements, or when Lighthouse Accessibility drops below 90.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/accessibility/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/accessibility/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "actions-ci",
+    "description": "Author and debug GitHub Actions workflows, automated tests, and CI pipelines the CEDA way. Covers the reusable-workflow orchestration pattern, the uv + matrix test setup, object-store (MinIO/S3/SURF) integration jobs, security scanning (bandit/semgrep/codeql/sonarcloud), and release/publish. Use when adding or fixing a workflow, test job, object-store CI, or pipeline in a GitHub repo.",
+    "repo": ".github",
+    "path": ".claude/skills/actions-ci/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/actions-ci/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "add-institution",
+    "description": "Onboard a new MBO institution (\"instelling\") into samenwijzer end-to-end — discover the OER data source, scrape & split per-crebo docs, wire it into all guarded + unguarded code locations, ingest, run tests + browser smoke-test, open a PR, and verify the Fly deploy. Runs either as a guided checklist OR autonomously when given an institution name + study-guide source URL (subagent-orchestrated, stops at a verified PR for review). Use when adding/onboarding a new college/instelling (e.g. Graafschap, Deltion, ROC X) or asked to \"onboard an institution\" / \"/add-institution\" / \"onboard-institution\".",
+    "repo": "samenwijzer",
+    "path": ".claude/skills/add-institution/SKILL.md",
+    "url": "https://github.com/cedanl/samenwijzer/blob/main/.claude/skills/add-institution/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "astro",
+    "description": "Use when creating or modifying .astro/.tsx files, configuring astro.config.mjs, working with Content Collections, or when TypeScript or build errors occur.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/astro/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/astro/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "brainstorm",
+    "description": "Structureer een brainstorm van idee naar getoetst besluit vóór implementatie, met een beslis-samenvatting en aanbevelingen — geen code of bestanden. Wanneer iemand een idee wil uitwerken of een besluit wil voorbereiden voordat er code of een plan komt.",
+    "repo": ".github",
+    "path": ".claude/skills/brainstorm/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/brainstorm/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "branch-pr",
+    "description": "Open a new PR or finalize an existing one — assess the diff vs main, draft a real title and body, fill in the repo's PR template instead of leaving it blank, and handle the gh auth quirk. Use when creating a PR or turning a WIP/draft into a review-ready PR.",
+    "repo": ".github",
+    "path": ".claude/skills/branch-pr/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/branch-pr/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "browser-pseudonymize",
+    "description": "Encrypt or pseudonymize sensitive columns (BSN, PGN, onderwijsnummer) in the user's browser via Pyodide/WebAssembly in a CEDA Streamlit app, so plaintext identifiers never reach the server. Use whenever you build or debug in-browser encryption of personal data, a Pyodide/WASM Streamlit page, an st_js / st_js_blocking / streamlit-js component, or handle BSN/PGN/onderwijsnummer in a Streamlit upload — even if the user only pastes a stuck Pyodide page or asks \"how do we encrypt before upload?\".",
+    "repo": ".github",
+    "path": ".claude/skills/browser-pseudonymize/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/browser-pseudonymize/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "build-marp-deck",
+    "description": "Bouw of bewerk een Marp presentatie (.md → HTML/PDF) in de Npuls huisstijl, met live preview-server en visuele overflow-controle. Gebruik wanneer iemand \"maak een marp\", \"bouw een deck\", \"marp presentatie\", \"preview\", \"preview venster\", \"live preview\", \"open de marp\" vraagt, of /build-marp-deck aanroept. Bij een Marp-deck open je standaard de live preview-server (niet losse HTML in de browser). Voor Slidev gebruik je clidev; dit is puur Marp.",
+    "repo": ".github",
+    "path": ".claude/skills/build-marp-deck/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/build-marp-deck/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "caveman-cowork",
+    "description": "Token-besparende communicatiestijl. Snijdt ~50-65% van output tokens door bondig te schrijven zonder filler, hedging of overbodige beleefdheidsformules. Behoudt volledige technische accuraatheid en professionaliteit. Werkt in Nederlands en Engels. Gebruik wanneer de gebruiker zegt \"kort\", \"bondig\", \"minder tokens\", \"be brief\", \"wees kort\", \"token-efficiënt\", \"caveman\", of \"/caveman-cowork\" typt. Ook activeren bij \"less verbose\", \"to the point\", \"geen gelul\".",
+    "repo": ".github",
+    "path": ".claude/skills/caveman-cowork/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/caveman-cowork/SKILL.md",
+    "group": "persoonlijk"
+  },
+  {
+    "name": "ceda-concurrentieanalyse",
+    "description": "Voer een concurrentieanalyse uit voor een CEDA-product, -dienst of -initiatief binnen het onderwijsdatadomein (mbo/hbo/wo). Gebruik deze skill altijd wanneer de gebruiker wil weten hoe een CEDA-aanbod zich verhoudt tot alternatieven, wie de concurrenten zijn, waar een gat in de markt zit, of wat een onderscheidend verkoopargument (USP/niche) kan zijn. Trigger ook bij zinnen als \"concurrentieanalyse\", \"hoe verhoudt dit zich tot X\", \"wie doet dit nog meer\", \"waar zit onze niche\", \"wat maakt ons uniek\", \"vergelijk ons met de markt\", of wanneer de gebruiker concurrenten aanlevert en wil laten vergelijken. Werkt ook voor nieuwe productontwikkeling waarbij een landschapsscan nodig is.",
+    "repo": ".github",
+    "path": ".claude/skills/ceda-concurrentieanalyse/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ceda-concurrentieanalyse/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "ceda-trendanalyse",
+    "description": "Maak een DESTEP-trendanalyse voor CEDA: welke trends, uitdagingen en maatschappelijke opgaven de lerende, onderwijssector en arbeidsmarkt (mbo/hbo/wo) de komende jaren raken. Gebruik deze skill altijd wanneer de gebruiker vraagt om een trendanalyse, DESTEP-analyse, omgevingsanalyse, trendverkenning of toekomstscan voor het onderwijsdatadomein, of vraagt \"welke trends spelen er\", \"wat komt er op ons af\", \"wat verandert er in de buitenwereld\", \"welke ontwikkelingen moeten we volgen\". Ook triggeren bij zinnen als \"demografische/ technologische/economische trends\", \"maatschappelijke opgaven onderwijs\", \"hype of structurele verandering\", of wanneer de gebruiker trends wil ordenen en de betekenis ervan voor onderwijs en arbeidsmarkt wil duiden. Werkt met websearch én aangeleverde bronnen.",
+    "repo": ".github",
+    "path": ".claude/skills/ceda-trendanalyse/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ceda-trendanalyse/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "cedapress",
+    "description": "Gebruik wanneer iemand een presentatie, deck of slides wil in Npuls/CEDA-huisstijl — een HTML-deck, html-presentatie, show-deck, kick-off of keynote, een PowerPoint of pptx die collega's zelf aanpassen, een deck voor een opdrachtgever, of beide vormen uit één bron — of een bestaand deck wil bijwerken, of exporteren naar pdf/pptx. Ook bij \"/cedapress\" en de oude namen \"/clanna\" en \"/powerclaude\". LET OP — een Marp-deck is `build-marp-deck`; de oude Slidev-skill `clidev` is uitgefaseerd.",
+    "repo": ".github",
+    "path": ".claude/skills/cedapress/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/cedapress/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "centrale-inzichten-docent",
+    "description": "Genereer centrale inzichten (key insights) voor de docent en de onderwijsondersteuner volgens het WIE/WIL/WANT/MAAR-stramien, op basis van empathy map-input (ziet, hoort, gedrag, pijn, verlangen, motivatie). Gebruik deze skill altijd wanneer de gebruiker centrale inzichten, key insights, insight statements of kerninzichten wil voor docenten, opleiders, onderwijsontwikkelaars, ICTO-ondersteuners of onderwijskundigen in mbo/hbo/wo. Trigger ook bij zinnen als \"maak centrale inzichten voor de docent\", \"key insights ondersteuner\", \"kerninzichten onderwijsontwikkeling\", \"vertaal deze docentpersona naar inzichten\", \"WIE WIL WANT MAAR\", of wanneer iemand empathy map-onderdelen over onderwijsontwerp, lesmateriaal, betrokkenheid of onderwijskwaliteit aanlevert en daar spanningen uit wil destilleren. Werkt ook zonder input: dan gebruik je de ingebouwde persona's. Levert 3-5 inzichten in de chat plus een .md-bestand op, en verwijst door naar de hoe-kunnen-we skill.",
+    "repo": ".github",
+    "path": ".claude/skills/centrale-inzichten-docent/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/centrale-inzichten-docent/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "centrale-inzichten-lll",
+    "description": "Genereer centrale inzichten (key insights) voor de leven-lang-lerende en de leven-lang-lerende-begeleider volgens het WIE/WIL/WANT/MAAR-stramien, op basis van empathy map-input (ziet, hoort, gedrag, pijn, verlangen, motivatie). Gebruik deze skill altijd wanneer de gebruiker centrale inzichten, key insights, insight statements of kerninzichten wil voor lerenden, studenten, studentbegeleiders, studieloopbaanbegeleiders of praktijkopleiders in mbo/hbo/wo. Trigger ook bij zinnen als \"maak hier centrale inzichten van\", \"key insights\", \"kerninzichten\", \"wat zijn de inzichten uit deze empathy map\", \"vertaal deze persona naar inzichten\", \"WIE WIL WANT MAAR\", \"insight statement\", of wanneer iemand empathy map-onderdelen (ziet/hoort/denkt/voelt/doet/pijn/verlangen) aanlevert en daar spanningen uit wil destilleren. Werkt ook zonder input: dan gebruik je de ingebouwde persona's. Levert 3-5 inzichten in de chat plus een .md-bestand op, en verwijst door naar de hoe-kunnen-we skill.",
+    "repo": ".github",
+    "path": ".claude/skills/centrale-inzichten-lll/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/centrale-inzichten-lll/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "check-style",
+    "description": "Check code against CEDA R or Python style standards. Use when reviewing code, after writing code, or when the user asks to check style/conventions.",
+    "repo": ".github",
+    "path": ".claude/skills/check-style/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/check-style/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "compare",
+    "description": "Compare two datasets side-by-side using sweetviz. Creates HTML reports showing differences in distributions, statistics, and data quality between two CSV or Parquet files.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/compare/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/compare/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "content-seo",
+    "description": "Use when creating or editing pages, blog posts, or content files, adding meta tags, or when Lighthouse SEO drops below 90.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/content-seo/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/content-seo/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "create-skill",
+    "description": "Bouwt een nieuwe CEDA Claude skill — zoekt eerst of er al een generieke bestaat, toetst de herkomst, classificeert en valideert. Gebruik wanneer iemand een skill wil aanmaken voor cedanl, een proces wil codificeren als skill, of een bestaande wil herzien. LET OP — alleen classificeren zonder te schrijven hoort bij `skills-ontology`; alleen de PR openen bij `branch-pr`.",
+    "repo": ".github",
+    "path": ".claude/skills/create-skill/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/create-skill/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "de-hardcode",
+    "description": "Find hardcoded values in a cedanl repository and move them into config, package metadata, or function parameters following CEDA standards. Use when moving a project from POC to MVP, when values are baked into scripts or the app, or when the user asks to make code configurable, flexible, or \"not hardcoded\".",
+    "repo": ".github",
+    "path": ".claude/skills/de-hardcode/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/de-hardcode/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "dedup-skills",
+    "description": "Ruimt overlappende skills op in een collectie — draait de collectie-brede validator voor de detectie, beslist per paar tussen samenvoegen, deprecaten of houden-met-scherpere-descriptions, en voert het deprecatiepad uit inclusief de kopieën die via `npx skills add` in andere repo's staan. Gebruik wanneer iemand zegt dat twee skills hetzelfde doen, vraagt of een skill weg kan, \"dubbele skills\", \"overlappende skills\", \"skills opruimen\", \"dedup\", \"deprecaten\" of \"welke skills kunnen weg\" noemt, of wanneer de validator overlap-waarschuwingen geeft. LET OP — gaat het om één nieuwe skill in een PR, gebruik dan `review-skill`; om een skill schrijven of herzien, `create-skill`; om de vraag wat voor soort skill iets is, `skills-ontology`. Niet voor dubbele *code* — daarvoor zijn `simplify-ceda` en `de-hardcode`.",
+    "repo": ".github",
+    "path": ".claude/skills/dedup-skills/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/dedup-skills/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "demo-video",
+    "description": "Neemt autonoom een geannoteerde demo video op van de lokale app met headless Playwright, genereert neppe maar realistische mock data, schrijft narration script en genereert TTS audio via piper-tts (piper-gpl1), en samenvoegt alles met FFmpeg. Upload naar GitHub CDN voor inline README-weergave. Gebruik wanneer iemand een demo video, annotated walkthrough of narrated demo van de app wil maken.",
+    "repo": ".github",
+    "path": ".claude/skills/demo-video/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/demo-video/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "dependabot-triage",
+    "description": "Triage en ruim openstaande dependency-CVE-alerts op in een CEDA-repo (GitHub Dependabot óf GitLab Dependency Scanning). Dedupliceert het opgeblazen aantal alerts naar unieke packages, scheidt directe van transitieve deps, bumpt ze via de lockfile, verifieert de tests, en fixt de config-oorzaak (verkeerde ecosystem) zodat alerts niet blijven oplopen. Gebruik wanneer een repo een stapel open dependency-/CVE-alerts heeft, of wanneer iemand vraagt \"waarom staan er zoveel Dependabot-meldingen open\". Zusje van gate (die gaat over Sonar/CodeQL quality gates; deze over dependency-alerts).",
+    "repo": ".github",
+    "path": ".claude/skills/dependabot-triage/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/dependabot-triage/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "docker",
+    "description": "Containerize a CEDA app the house way — a uv-based Python image, non-root runtime user, pinned apt packages, and a docker-compose for local dev. Use when adding or editing a Dockerfile / docker-compose.yml in a CEDA repo, or debugging a container build.",
+    "repo": ".github",
+    "path": ".claude/skills/docker/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/docker/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "docs-setup",
+    "description": "Richt een Zensical-docssite (opvolger van MkDocs Material) in volgens het CEDA-handboekontwerp met Npuls-palet en GitHub Pages-workflow. Gebruik bij \"/docs-setup\", \"maak een docs-site\", \"voeg Zensical of MkDocs toe\". LET OP — alleen van MkDocs naar Zensical overstappen: `mkdocs-naar-zensical`; applicatie-UI: `vormgever-npuls-huisstijl`; presentaties: `clidev`.",
+    "repo": ".github",
+    "path": ".claude/skills/docs-setup/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/docs-setup/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "etl-pipeline",
+    "description": "Build or extend a CEDA instroom-style ETL pipeline — a containerized transport step that pulls source data (e.g. SurfDrive), processes it, and lands it in MinIO, wired via docker-compose env and deployed through the GitLab/SDP flow. Use when working on instroom-etl-* / instroom-ml or a similar ingest→store pipeline.",
+    "repo": ".github",
+    "path": ".claude/skills/etl-pipeline/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/etl-pipeline/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "externe-skill-audit",
+    "description": "Draagt het CEDA-model om te beoordelen of een van buiten overgenomen skill veilig in de collectie kan — wat `allowed-tools` wel en niet betekent, de vier oppervlakken (tools, netwerk, gebundelde scripts, chains), waarom een keten rechten kan optellen die geen losse skill heeft, en welke rechten je bij overname toekent. Gebruik wanneer iemand een skill van GitHub, skills.sh, een plugin of een marketplace wil overnemen, vraagt of een externe skill veilig is, `ceda-origin: external` of `extended` invult, of woorden gebruikt als \"skill overnemen\", \"externe skill\", \"is dit veilig\", \"wat mag deze skill\". LET OP — gaat het om het beoordelen van een skill-PR van een collega, gebruik dan `review-skill`, die laadt deze kennis zelf; om zelf een skill schrijven, `create-skill`. Niet voor het auditen van gewone applicatiecode of dependencies — dat is een andere discipline met andere gereedschappen.",
+    "repo": ".github",
+    "path": ".claude/skills/externe-skill-audit/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/externe-skill-audit/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "find-skills",
+    "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/find-skills/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/find-skills/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "future-backcasting",
+    "description": "Voer een Future Backcasting-analyse uit voor een CEDA-dataproduct, informatieproduct, dienst of initiatief in het onderwijsdatadomein (mbo/hbo/wo). Backcasting schetst één of meer toekomstscenario's en werkt terug naar het heden om de stappen, blockers, enablers en quick wins te vinden die nodig zijn om een gewenste toekomst te bereiken of een ongewenste te vermijden. Gebruik deze skill altijd wanneer de gebruiker een nieuw dataproduct of informatieproduct verkent, wil weten hoe iets zich richting de toekomst kan ontwikkelen, of vraagt om een backcasting, toekomstverkenning of scenario-analyse. Trigger ook bij zinnen als \"nieuw dataproduct\", \"nieuw informatieproduct\", \"waar gaat dit heen\", \"hoe ziet de toekomst van X eruit\", \"backcasting\", \"toekomstscenario\", \"waar moeten we nu op inzetten\", of wanneer de gebruiker een idee, dienst of initiatief aandraagt en wil weten welke stappen vandaag nodig zijn om daar te komen. Levert inzichten in de chat plus een .md-bestand op.",
+    "repo": ".github",
+    "path": ".claude/skills/future-backcasting/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/future-backcasting/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "gate",
+    "description": "Decode and fix a failing SonarCloud or CodeQL quality gate on a PR. Pulls the actual issues via API, separates real defects from metric artifacts, fixes the cheap and legitimate ones, and reports remaining items as an explicit judgment call. Use when a Sonar/CodeQL gate is red.",
+    "repo": ".github",
+    "path": ".claude/skills/gate/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/gate/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "generate-slides-retro",
+    "description": "Genereer een Slidev sprint review presentatie voor CEDA op basis van actuele GitHub data.",
+    "repo": ".github",
+    "path": ".claude/skills/generate-slides-retro/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/generate-slides-retro/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "generate-slides-retro-simple",
+    "description": "Genereer een compacte, inhoudelijke Slidev sprint review presentatie voor CEDA, georganiseerd per domein (instroom/uitval/tech/project) met substantiemetriek op basis van commits, functies en het CEDA Board. LET OP — gaat het om een persoonlijke terugblik op de eigen werkwijze in plaats van een presentatie over wat het team opleverde, gebruik dan `sessie-terugblik`.",
+    "repo": ".github",
+    "path": ".claude/skills/generate-slides-retro-simple/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/generate-slides-retro-simple/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "gitlab-ci",
+    "description": "Author and debug GitLab CI for the CEDA/SURF config repos (*-config) — the SDP shared components, the branch→cluster rules, Helm package/publish/promote, and kubernetes diff/dry-run/verify stages. Use when editing .gitlab-ci.yml, a .gitlab/*.yaml component, or debugging a GitLab pipeline in a config repo.",
+    "repo": ".github",
+    "path": ".claude/skills/gitlab-ci/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/gitlab-ci/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "grafiekkeuze",
+    "description": "Use when choosing/recommending a chart or graph type to present data, or generating chart code. Triggers like \"welke grafiek/diagram\", \"hoe visualiseer/presenteer ik deze data\", \"maak een grafiek/visualisatie voor\", \"is dit de juiste grafiek\", \"what chart should I use\", \"how to visualize this data\". NL + EN.",
+    "repo": ".github",
+    "path": ".claude/skills/grafiekkeuze/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/grafiekkeuze/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "hoe-kunnen-we",
+    "description": "Genereer 'Hoe kunnen we...'-vragen (How Might We) uit bestaande centrale inzichten binnen het onderwijsdomein (mbo/hbo/wo). Zet een centraal inzicht volgens het WIE/WIL/WANT/MAAR-stramien om in een set ontwerpvragen die breed genoeg zijn voor uiteenlopende oplossingen en smal genoeg om een brainstorm te starten, en toetst elke vraag expliciet op te breed/te smal. Gebruik deze skill altijd wanneer de gebruiker een centraal inzicht, insight statement, empathy map-uitkomst of jobs-to-be-done aanlevert en daar ontwerpvragen, ontwerpkansen of brainstormvragen uit wil halen. Trigger ook bij zinnen als \"How Might We\", \"HMW\", \"hoe kunnen we\", \"centraal inzicht\", \"centrale inzichten\", \"maak hier ontwerpvragen van\", \"vertaal dit inzicht naar een designvraag\", \"waar moeten we op brainstormen\", \"herformuleer dit inzicht als vraag\", of wanneer iemand een inzicht in de vorm 'X wil Y want Z maar W' deelt. Levert de HMW-set in de chat plus een .md-bestand op.",
+    "repo": ".github",
+    "path": ".claude/skills/hoe-kunnen-we/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/hoe-kunnen-we/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "ideeen-ontwikkelen",
+    "description": "Genereer en ontwikkel nieuwe ideeën vanuit een 'Hoe kunnen we...'-vraag (HMW) of probleemstelling binnen het onderwijsdomein (mbo/hbo/wo), via een divergeer-fase (zoveel mogelijk ideeën, geen kritiek) gevolgd door een convergeer-fase (clusteren, prioriteren, concepten uitwerken). Gebruik deze skill altijd wanneer de gebruiker wil brainstormen, ideeën wil genereren of ontwikkelen, een ideation-sessie wil simuleren, of een HMW-vraag (uit de hoe-kunnen-we-skill of zelf aangeleverd) wil laten uitwerken tot concrete richtingen. Trigger ook bij zinnen als \"brainstorm hierover\", \"welke ideeën zijn er voor...\", \"laten we ideeën ontwikkelen\", \"denk mee over oplossingen voor\", \"divergeren en convergeren\", \"kom met zoveel mogelijk opties\", of wanneer iemand een probleem of ontwerpvraag deelt en om concrete richtingen of concepten vraagt in plaats van een enkel antwoord. Levert de volledige ideeënlijst, clusters en uitgewerkte concepten in de chat plus een .md-bestand op.",
+    "repo": ".github",
+    "path": ".claude/skills/ideeen-ontwikkelen/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ideeen-ontwikkelen/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "identifier-mapping",
+    "description": "Split a record with a sensitive identifier (BSN, PGN, onderwijsnummer) into a derived UUID plus a dual PostgreSQL table + MinIO object store in a CEDA app, so the sensitive value and the analysis data live apart. Use when building or debugging the personal-data upload/store/read/delete flow, the secret_sensitive / secret_regular tables, UUID derivation from a BSN, or the init.sql schema for personal data in 1cijferho / 1cijfer-config.",
+    "repo": ".github",
+    "path": ".claude/skills/identifier-mapping/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/identifier-mapping/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "init-repo",
+    "description": "Initialize a new cedanl repository with the correct CEDA project structure. Use when starting a new project, creating a new repo, or scaffolding a repository.",
+    "repo": ".github",
+    "path": ".claude/skills/init-repo/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/init-repo/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "lighthouse-audit-worktrees",
+    "description": "Audits worktrees, local and remote branches, PR state and sessions of this repo in one table with a verdict per row. Use at \"which worktrees can go\", \"clean up the worktrees\", \"which branches on origin are merged\", \"was a session still open on a worktree\", \"where did I leave off on X\", \"how many worktrees are there\", or /lighthouse-audit-worktrees. Reports and delivers commands; changes nothing itself. NOTE — for milestones, labels or the board status this is the wrong skill; for creating a new worktree instead of cleaning one up, use the skill using-git-worktrees.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-audit-worktrees/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-audit-worktrees/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-close-issue",
+    "description": "Close GitHub issues with proper verification of Acceptance Criteria and Definition of Done. Links commits correctly with full URLs. After the merge of a `Closes` PR — check the evidence afterwards, and reopen if it does not hold (entry C).",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-close-issue/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-close-issue/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-fix-pr",
+    "description": "Use when an existing pull request in this repo is red or has merge conflicts, or when a green PR carries an unprocessed roborev review comment (findings without a `roborev-verwerkt` marker) — \"fix pr 596\", \"fix 595\", \"612 has conflicts, fix it\", \"627 pr has errors\", \"PR 585 is red\". Opens with one fixed diagnosis (status, checks, failure log, worktree) and works in the worktree of the head branch. NOTE — this skill stops as soon as the PR is green (and a roborev review is processed): closing the issue is lighthouse-close-issue, a review of the diff on content is caveman-review, and starting new work on an issue is lighthouse-start-issue. Not for a PR that only needs merging.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-fix-pr/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-fix-pr/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-place-instruction",
+    "description": "Decides on which layer a new instruction belongs — CLAUDE.md or AGENTS.md, a path-scoped .claude/rules/ rule, a skill or a hook — and enforces the pairing rule (no hook without a counterpart). Call with /lighthouse-place-instruction. NOTE — not for the craft of writing a skill itself (frontmatter syntax, examples, structure): use superpowers:writing-skills instead.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-place-instruction/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-place-instruction/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "lighthouse-python-standard",
+    "description": "Use when writing or changing Python in this repository's source or test directories — modules, pytest tests, and the ruff/ty checks on them — and when planning a refactor, merging modules or choosing a test strategy, before a file is open. Carries a KPI table whose every row is a command that runs in this repository, plus the measurement rules (a ty zero without its extras is not a zero). NOT for shell that guards something (use lighthouse-shell-standard if present), workflow YAML, or files outside the repository.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-python-standard/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-python-standard/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-review-plan",
+    "description": "Has an implementation plan reviewed adversarially by an agent from a different model family (Codex, read-only, clean context) against the spec and the repo — round 1 an executability review, after that only scoped verification of the fixes. Use after committing a plan and before subagent-driven-development. Triggers - /lighthouse-review-plan, \"review this plan\", \"second pair of eyes on the plan\". NOTE — not for a spec (use lighthouse-review-spec instead) or a diff (code-review).",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-review-plan/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-review-plan/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-review-spec",
+    "description": "Has a spec reviewed adversarially by an agent from a different model family (Codex, read-only, clean context) against the repo — round 1 a review, after that only scoped verification of the fixes. Use after writing a spec and before writing-plans. Triggers - /lighthouse-review-spec, \"review this spec\", \"second pair of eyes on the spec\", \"adversarial review\". NOTE — not for a plan (use lighthouse-review-plan instead) or a diff (code-review).",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-review-spec/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-review-spec/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-route-issue",
+    "description": "Read-only triage of one or more issues in this repo — five gates (blocker, known recipe, bug, instruction layer, design depth), first hit wins, and per issue exactly one line with the route. Use for \"which route for #610\", \"how would you pick this up\", and when lighthouse-start-issue calls it. Never runs the route. NOTE — actually starting on an issue (worktree, board, execution) is lighthouse-start-issue.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-route-issue/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-route-issue/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-shell-standard",
+    "description": "Use when writing or changing shell that guards something — hooks in .claude/hooks/, pre-commit, pre-push or CI gate scripts, and the tests that assert on them. Carries the norm \"the absence of a signal is treated as a negative result\" plus a KPI table with commands that run in this repo. NOTE — for plain Python or pytest this is not the skill; for workflow YAML neither.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-shell-standard/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-shell-standard/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-start-issue",
+    "description": "Use when starting work on a GitHub issue in this repo — \"pick up 610\", \"start on issue 526\", \"look at 623\". NOTE — for writing an issue, use lighthouse-write-issue; for closing an issue, lighthouse-close-issue; when a number is only mentioned without the intent to pick it up, do not use this skill.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-start-issue/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-start-issue/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-test-standard",
+    "description": "Use when writing, changing, fixing or reviewing a test, a mock, a fake or an assert; when adjusting a test after a red run; and when planning a test strategy, before any file is open. Carries what a good test is: the production change that should make it fail, the classification sentence before the first edit, and the mutation check before reporting done. Triggers on the work, not on the language. Use it alongside superpowers:test-driven-development, which carries when to write the test. NOTE — not for the tooling of one language: that is lighthouse-python-standard, lighthouse-go-standard or lighthouse-shell-standard, if present.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-test-standard/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-test-standard/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-write-handoff",
+    "description": "Write the start command for the next session. Use at the end of a phase, or when the user asks for \"a command for a new session\", \"how do I start this in a new window\", \"give me the command\", \"hand-off\", or /lighthouse-write-handoff. With an absolute path ending in `.handoff.md` (`/lighthouse-write-handoff <path>`) it writes the block to that file as a pause, as the usage gate asks. Produces one copy-paste-ready block with worktree, branch, goal, relevant background information (or a reference to it) and the first step with the slash command that session starts with.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-write-handoff/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-write-handoff/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-write-issue",
+    "description": "Writing and maintaining GitHub issues and milestones of this repo. Use when creating new issues, editing issue titles or bodies, setting a block between issues, or cleaning up issue metadata. NOTE — not for a PR body: that follows .github/pull_request_template.md and lighthouse-write-pr.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-write-issue/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-write-issue/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "lighthouse-write-pr",
+    "description": "Use before every `gh pr create` in this repo — \"make a PR\", the push + PR choice in finishing-a-development-branch, or when pr-create-gate.sh blocks. Verifies each acceptance criterion of the issue on the branch and writes the PR body itself — `Closes #N` with an Evidence table (one row per AC), `Refs #N — <reason>`, or `No issue: <reason>` — without asking a question, interactive and headless alike. NOTE — not for closing an issue or checking after the merge: use lighthouse-close-issue instead; repairing a red PR is lighthouse-fix-pr.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/lighthouse-write-pr/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/lighthouse-write-pr/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "migrate-cookiecutter",
+    "description": "Migrate a Python repository from cookiecutter data science layout to the CEDA package standard. Use when converting existing repos like Uitnodigingsregel or studentprognose.",
+    "repo": ".github",
+    "path": ".claude/skills/migrate-cookiecutter/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/migrate-cookiecutter/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "mindmapping",
+    "description": "Maak een volledige mindmap volgens de Buzan-methode op basis van één enkel woord of kort begrip dat de gebruiker aanlevert, gericht op de onderwijssector (mbo/hbo/wo). Gebruik deze skill altijd wanneer de gebruiker een mindmap, gedachtekaart, brainstormkaart, spindiagram, concept map of associatiekaart vraagt — ook wanneer ze alleen een woord noemen met \"mindmap dit\", \"maak hier een mindmap van\", \"brainstorm rond X\", \"wat komt hier allemaal bij kijken\", \"breng X in kaart\" of \"geef me overzicht van het thema X\". Trigger ook bij het voorbereiden van een les, workshop, presentatie, scriptie, samenvatting, projectplan of vergadering waarbij de gebruiker eerst het onderwerp wil verkennen of structureren. Levert een mindmap in het gekozen formaat (markdown-outline, Mermaid-diagram of visuele SVG) plus een korte toelichting.",
+    "repo": ".github",
+    "path": ".claude/skills/mindmapping/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/mindmapping/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "mkdocs-naar-zensical",
+    "description": "Zet een bestaande MkDocs- of Material for MkDocs-site van een cedanl-repo over op Zensical zonder dat de site anders werkt: eerst controleren, dan bouwen en vergelijken, daarna pas CI en publicatie omzetten. Gebruik bij \"migreer naar Zensical\", \"MkDocs vervangen door Zensical\", \"overstappen op Zensical\". LET OP — nieuwe site of Npuls-huisstijl: `docs-setup`.",
+    "repo": ".github",
+    "path": ".claude/skills/mkdocs-naar-zensical/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/mkdocs-naar-zensical/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "notebooklm",
+    "description": "Complete API for Google NotebookLM - full programmatic access including features not in the web UI. Create notebooks, add sources, generate all artifact types, download in multiple formats. Activates on explicit /notebooklm or intent like \"create a podcast about X\"",
+    "repo": ".github",
+    "path": ".claude/skills/notebooklm/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/notebooklm/SKILL.md",
+    "group": "persoonlijk"
+  },
+  {
+    "name": "npuls-schrijfwijzer",
+    "description": "Gebruik wanneer een tekst moet worden gecontroleerd of herschreven volgens de Npuls-schrijfwijzer (14 april 2025) — teksten van Aslam of collega's, of door AI geschreven tekst voor slides, README's, pitches, issues, nieuwsbrieven, webteksten of LinkedIn. Ook bij \"/npuls-schrijfwijzer\", \"check op de schrijfwijzer\", \"Npuls-proof\", \"klopt de toon\".",
+    "repo": ".github",
+    "path": ".claude/skills/npuls-schrijfwijzer/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/npuls-schrijfwijzer/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "objectstore-experiments",
+    "description": "Exercise and verify S3 features against the SURF Object Store (Ceph RGW) with boto3 (versioning, lifecycle policies, multipart upload, SSE-C encryption, presigned URLs) plus known Ceph-vs-AWS quirks. Use when testing Object Store functionality, writing boto3 against objectstore.surf.nl, or checking whether an S3 feature behaves as on AWS. LET OP — MinIO on SDP is `surf-sdp-operations`.",
+    "repo": ".github",
+    "path": ".claude/skills/objectstore-experiments/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/objectstore-experiments/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "objectstore-onboarding",
+    "description": "Take a user from \"granted access\" to a least-privilege setup on the SURF Object Store (Ceph RGW, S3 at objectstore.surf.nl); detect account type, configure aws-cli, split root and non-root profiles, verify S3 access. Use when onboarding to Object Store, setting up aws profiles for objectstore.surf.nl, or debugging a login 401/AccessDenied. LET OP — MinIO on SDP is `surf-sdp-operations`.",
+    "repo": ".github",
+    "path": ".claude/skills/objectstore-onboarding/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/objectstore-onboarding/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "ontwerper-digitaal-product",
+    "description": "Gebruik deze skill wanneer de gebruiker hulp nodig heeft bij het ontwerpen of verbeteren van software of webapplicaties — van probleemdefiniëring tot interactieontwerp en visuele uitwerking. Activeer bij verzoeken zoals 'ontwerp een nieuwe pagina of flow', 'hoe moet dit werken voor de gebruiker', 'maak dit component of scherm beter', 'ik heb een formulier/dashboard/checkout nodig voor X', 'deze interface voelt niet goed', 'kun je dit herontwerpen', 'help me met de UX hiervan', of 'welke schermen heb ik nodig voor dit proces'. Gebruik ook wanneer de gebruiker code, een screenshot of een beschrijving deelt en vraagt om UX- of UI-verbeteringen — zelfs als ze het woord 'ontwerp' niet gebruiken. Twijfel je? Als het verzoek gaat over hoe een gebruiker iets ervaart, begrijpt of afrondt, gebruik dan deze skill.",
+    "repo": ".github",
+    "path": ".claude/skills/ontwerper-digitaal-product/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ontwerper-digitaal-product/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "ontwerper-powerpoint",
+    "description": "Ontwerpregels voor PowerPoint-decks van CEDA/Npuls — tekst per slide, verhaallijn, notes, leesbaarheid, toegankelijkheid, bewerkbaarheid, fancy-schaal A/B/C. Gebruik bij het ontwerpen of beoordelen van een pptx-deck. Niet voor het bouwen zelf (dat doet `cedapress`) en niet voor kleuren of de template (dat is `vormgever-npuls-huisstijl`).",
+    "repo": ".github",
+    "path": ".claude/skills/ontwerper-powerpoint/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ontwerper-powerpoint/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "ontwerper-slides-html",
+    "description": "Ontwerpregels voor HTML-presentaties van CEDA/Npuls — tekst per slide, verhaallijn, animatie en interactie, leesbaarheid, toegankelijkheid, fancy-schaal A/B/C. Gebruik bij het ontwerpen of beoordelen van een HTML-deck of show-deck. Niet voor het bouwen zelf (dat doet `cedapress`) en niet voor kleuren of logo's (dat is `vormgever-npuls-huisstijl`).",
+    "repo": ".github",
+    "path": ".claude/skills/ontwerper-slides-html/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ontwerper-slides-html/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "pr-reply",
+    "description": "Fetch a PR's review comments, assess each on its merits, and post threaded replies (in Dutch) plus a summary comment citing the fixing commit, then re-request review. Use when a reviewer has left comments on a PR and you want to respond to all of them.",
+    "repo": ".github",
+    "path": ".claude/skills/pr-reply/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/pr-reply/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "profile",
+    "description": "Generate a data profiling report for CSV or Parquet files using ydata-profiling. Creates HTML reports with statistics, missing values, correlations, and data quality insights.",
+    "repo": "1cijferho",
+    "path": ".claude/skills/profile/SKILL.md",
+    "url": "https://github.com/cedanl/1cijferho/blob/main/.claude/skills/profile/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "projectrepo",
+    "description": "Zet een CEDA-projectrepo op, een documentatierepo die meerdere tools rond één opgave samenbrengt als productpagina met figuur in Npuls-huisstijl. Gebruik bij \"nieuwe projectrepo\", \"zet een projectrepo op\" of \"maak een projectpagina\". LET OP — een coderepo opzetten hoort bij `init-repo`; een docs-site bij `docs-setup`.",
+    "repo": ".github",
+    "path": ".claude/skills/projectrepo/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/projectrepo/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "pypi-project",
+    "description": "Set up or publish a CEDA Python package to PyPI the house way — src-layout + setuptools + uv, PEP 621 pyproject metadata, and GitHub Actions Trusted Publishing (OIDC) on v* tags with a TestPyPI preview. Use when making a repo pip-installable, adding a release workflow, or cutting a PyPI release.",
+    "repo": ".github",
+    "path": ".claude/skills/pypi-project/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/pypi-project/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "qa",
+    "description": "Use when completing any task (final validation step), running audits, preparing for deployment, or when ESLint/TypeScript/build errors occur.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/qa/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/qa/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "r-package-refactor",
+    "description": "Transform R projects into proper R packages with namespaces, documentation, and best practices. Use when converting scripts to packages or improving package structure.",
+    "repo": ".github",
+    "path": ".claude/skills/r-package-refactor/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/r-package-refactor/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "readme",
+    "description": "Use when starting work on an AstroDeck project, needing to understand the project structure, or looking up available components, sections, and layouts.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/readme/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/readme/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "release-notes",
+    "description": "Draft release notes in Dutch from merged PRs and closed issues since the last tag, then create a GitHub Release. Use before publishing a new version or when preparing a release.",
+    "repo": ".github",
+    "path": ".claude/skills/release-notes/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/release-notes/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "review-skill",
+    "description": "Beoordeelt een pull request die een skill toevoegt of wijzigt — bewaakt eerst of de PR één skill is en of de inhoud niet allang op main staat, draait de validator en neemt die uitkomst als vaststaand over, en oordeelt daarna alleen over wat een mens moet wegen: scope, overlap met bestaande skills, herkomst van de inhoud en type-classificatie. Gebruik wanneer iemand vraagt om een skill-PR te reviewen, \"kijk even naar deze skill\", \"kan deze skill erin\", \"beoordeel deze skill\", \"review deze skill\" zegt, of een PR-nummer noemt waarin een `SKILL.md` zit. LET OP — gaat het om overlap opruimen in de hele collectie, gebruik dan `dedup-skills`; om zelf een skill schrijven of herzien, `create-skill`; om de vraag wat voor soort skill iets is, `skills-ontology`. Niet voor gewone code-PR's zonder `SKILL.md` — gebruik daar `code-review` of `simplify-ceda`.",
+    "repo": ".github",
+    "path": ".claude/skills/review-skill/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/review-skill/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "sam-uren-cowork-mac",
+    "description": "Voer wekelijks uren in SAM in voor de ingelogde gebruiker. Opent SAM via Control Chrome MCP, leest projecten dynamisch uit de weekstaat, en vraagt login + uren in één bericht.",
+    "repo": ".github",
+    "path": ".claude/skills/sam-uren-cowork-mac/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sam-uren-cowork-mac/SKILL.md",
+    "group": "persoonlijk"
+  },
+  {
+    "name": "screenshot-pr",
+    "description": "Maak een screenshot van de draaiende app en embed het correct in een GitHub PR-beschrijving. Gebruik wanneer iemand een voor/na-screenshot wil toevoegen aan een PR, visuele bewijs wil leveren van een UI-wijziging, of vraagt om de app te fotograferen voor een pull request.",
+    "repo": ".github",
+    "path": ".claude/skills/screenshot-pr/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/screenshot-pr/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "sdp-onboard",
+    "description": "Take a CEDA app from code to a running Kubernetes deployment on SURF's SDP — obtain access, create the GitLab repo (Terraform in gitlab-config), request a tenant, copy the GitLab scaffolding from a template repo, and wire up per-env manifests/URLs. Use when standing up a NEW CEDA/SDP service or onboarding a repo to the SURF Developer Platform.",
+    "repo": ".github",
+    "path": ".claude/skills/sdp-onboard/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sdp-onboard/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "sdp-secrets-management",
+    "description": "Manage SOPS + AGE encrypted Kubernetes secrets for SURF SDP projects (instroom-config style): .sops.yaml creation rules, key management for teams, GitLab CI integration, and the decision tree for when to use Ansible Vault, SOPS+AGE, or a secret server (OpenBao/Infisical). Use this skill whenever the user encrypts or decrypts secrets, edits a *.secret.yaml or secret_orig.yaml file, hits SOPS errors (\"no identity matched\", \"sops metadata not found\", \"no matching creation rules\"), rotates or adds AGE keys, asks where to store a credential, or mentions sops, age, .sops.yaml, ansible-vault vs alternatives — even if they only paste a SOPS error without a question.",
+    "repo": ".github",
+    "path": ".claude/skills/sdp-secrets-management/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sdp-secrets-management/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "sessie-reflectie",
+    "description": "Reflecteert op het proces (niet het concept zelf) — werkwijze/interactie met Claude Code, wat gebruikt, wat ging goed, blinde vlekken, optioneel kosten. Kan op elk moment aangeroepen worden, niet alleen aan het eind.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/sessie-reflectie/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/sessie-reflectie/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "sessie-terugblik",
+    "description": "Legt vast hoe een sessie ging — vaste vragenset over de werkwijze, antwoorden in de woorden van de deelnemer. Gebruik bij \"reflectie\", \"terugblik\", \"hoe ging dit\", \"wat ging goed\", \"blinde vlekken\" — ook halverwege, niet alleen aan het eind. LET OP — een sprint review met slides hoort bij `generate-slides-retro-simple`; niet voor een automatische samenvatting van wat er gebeurde.",
+    "repo": ".github",
+    "path": ".claude/skills/sessie-terugblik/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sessie-terugblik/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "ship",
+    "description": "Land a code change safely — review, fix, commit, push — with guardrails that verify the change actually works first. Use when finishing a piece of work that needs to land on a branch.",
+    "repo": ".github",
+    "path": ".claude/skills/ship/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/ship/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "simplify-ceda",
+    "description": "Review changed code for reuse, quality, and efficiency against CEDA standards. Fix any issues found. Use after writing or editing code in cedanl repositories.",
+    "repo": ".github",
+    "path": ".claude/skills/simplify-ceda/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/simplify-ceda/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "skills-ontology",
+    "description": "Draagt het CEDA-model om skills, commands, hooks en connectors te classificeren — drie lagen (workflow, reference, connector), vijf assen (activation, binding, scope, execution, tools), het frontmatter-schema en de regels voor descriptions, progressive disclosure en verificatie. Gebruik wanneer iemand vraagt wat voor soort skill iets is, of iets een skill/hook/connector/command moet zijn, wat een veld in de frontmatter betekent, of een skill gesplitst moet worden, waarom een skill niet triggert, of \"skills ontologie\", \"skill type\", \"skill classificeren\", \"skill taxonomy\" noemt. LET OP — moet er daadwerkelijk een skill geschreven, herzien of gevalideerd worden, gebruik dan `create-skill`; die laadt deze kennis zelf.",
+    "repo": ".github",
+    "path": ".claude/skills/skills-ontology/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/skills-ontology/SKILL.md",
+    "group": "skills-werkafspraken"
+  },
+  {
+    "name": "sparren",
+    "description": "Spar mee als gesprekspartner vóór er gebouwd wordt — elk antwoord één aanbeveling, nooit code of bestanden. Gebruik wanneer je wil overleggen, aftasten of samen denken over een aanpak zonder al te bouwen.",
+    "repo": ".github",
+    "path": ".claude/skills/sparren/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sparren/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "sram-oidc",
+    "description": "Add SURF SRAM login (OIDC via the SRAM proxy) to a CEDA app — the authlib OAuth2 flow, the OIDC_* config, and the auth-disabled-by-default fallback used in the CEDA Streamlit apps. Use when wiring SRAM authentication, editing OIDC config, or debugging an SRAM login flow.",
+    "repo": ".github",
+    "path": ".claude/skills/sram-oidc/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/sram-oidc/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "streamlit",
+    "description": "Build a CEDA Streamlit app the house way — src/ layout with a frontend/ page tree, st.navigation multipage wiring, npuls logo/branding, and uv+Docker packaging. Use when creating a new Streamlit app, adding a page, or structuring the frontend of a CEDA tool.",
+    "repo": ".github",
+    "path": ".claude/skills/streamlit/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/streamlit/SKILL.md",
+    "group": "code-git-ci"
+  },
+  {
+    "name": "stroomschema",
+    "description": "Tekent een stroomschema of datastroom (bron, verwerking, product) als SVG in Npuls-huisstijl voor een README, en houdt het bij via een eigen skill in de repo. Gebruik bij \"maak een stroomschema\", \"teken de datastroom\" of \"update het stroomschema\". LET OP — een grafiek van cijfers hoort bij `grafiekkeuze`; een interface of pagina in Npuls-stijl bij `vormgever-npuls-huisstijl`.",
+    "repo": ".github",
+    "path": ".claude/skills/stroomschema/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/stroomschema/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "surf-ingress-migration",
+    "description": "Migrate a tenant's ingress from Kong to Traefik-external with cert-manager TLS and per-environment values. Use when planning or executing a Kong→Traefik ingress upgrade on SDP, or when the user mentions ingress migration, Kong deprecation, Traefik external LoadBalancer, or references a tenants's ingress configuration.",
+    "repo": ".github",
+    "path": ".claude/skills/surf-ingress-migration/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surf-ingress-migration/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "surf-kubectl-troubleshoot",
+    "description": "Diagnose Kubernetes issues on SURF SDP — Flux reconciliation hangs, HelmRelease won't deploy, SOPS secrets won't decrypt, ingress has no IP, pods crash with ImagePullBackOff. Interactive troubleshooting menu. Use when debugging cluster state, Flux errors, HelmRelease conditions, SOPS decryption failures, or any kubectl output showing an error.",
+    "repo": ".github",
+    "path": ".claude/skills/surf-kubectl-troubleshoot/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surf-kubectl-troubleshoot/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "surf-sdp-helm-flux",
+    "description": "Deploy and troubleshoot Helm/Flux workloads on the SURF SDP platform (GitLab CI → OCI chart in Harbor cr.surf.nl → FluxCD HelmRelease). Use this skill whenever the user works on GitLab CI pipelines that package or deploy Helm charts, debugs a failing or stuck HelmRelease, sees Flux reconciliation problems, hits 401/404 errors pulling charts from an OCI registry, encounters chart version mismatches in deploy verification, sets up cross-pipeline triggers, works on a Kubernetes CronJob or on-demand Job Helm template for scheduled/triggered batch runs, or mentions SDP, Harbor, cr.surf.nl, FluxCD, HelmRepository, or HelmRelease — even if they only paste a pipeline log or kubectl output without an explicit question.",
+    "repo": ".github",
+    "path": ".claude/skills/surf-sdp-helm-flux/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surf-sdp-helm-flux/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "surf-sdp-operations",
+    "description": "Reference guide for SURF SDP operations — tenant lifecycle, multi-environment patterns, kubectl access via kubelogin + OIDC, glab CLI for GitLab, database access via kubectl exec, and common workflows. Use when working on SDP tenants, asking about kubectl setup, glab authentication, database access, OIDC login, or referencing docs/scripts from glab-surf.",
+    "repo": ".github",
+    "path": ".claude/skills/surf-sdp-operations/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surf-sdp-operations/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "surf-tenant-rename",
+    "description": "Rename a SURF SDP tenant across all Git repos, Kubernetes namespaces, CI/CD pipelines, and secrets vaults with a coordinated multi-repo checklist. Use when a tenant changes its name (e.g., project codename → product name), or the user mentions refactoring tenant identifiers across repos.",
+    "repo": ".github",
+    "path": ".claude/skills/surf-tenant-rename/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surf-tenant-rename/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "surfdrive",
+    "description": "Integrate SurfDrive into a CEDA data pipeline — download a CSV from a SurfDrive public share (share token + password) and hand it onward (typically to MinIO). Use when wiring SurfDrive ingest, setting SURFDRIVE_* config, or debugging a SurfDrive download step.",
+    "repo": ".github",
+    "path": ".claude/skills/surfdrive/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/surfdrive/SKILL.md",
+    "group": "surf-platform"
+  },
+  {
+    "name": "tailwind",
+    "description": "Use when writing or reviewing any CSS class, changing colors, modifying globals.css, or when hardcoded colors or inline styles are detected.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/tailwind/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/tailwind/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "ui-design",
+    "description": "Use when creating or modifying any visible UI element, adjusting spacing or typography, reviewing visual consistency, or when Lighthouse Performance drops below 90.",
+    "repo": "ceda-workshop-starter",
+    "path": ".claude/skills/ui-design/SKILL.md",
+    "url": "https://github.com/cedanl/ceda-workshop-starter/blob/main/.claude/skills/ui-design/SKILL.md",
+    "group": "frontend"
+  },
+  {
+    "name": "update-datastroom",
+    "description": "Werk de twee plaatjes van deze projectrepo bij, de datastroom (assets/datastroom.svg) en het overzicht \"Wat er inmiddels ligt\" (assets/aanbod.svg). Gebruik bij \"update de datastroom\", \"update het overzicht\", \"update de infographic\", \"pas het plaatje aan\", of wanneer de app andere invoer of uitvoer krijgt, of het aanbod (toolkit, pilots, ondersteuning) verandert.",
+    "repo": "uitnodigingsregel-overzicht",
+    "path": ".claude/skills/update-datastroom/SKILL.md",
+    "url": "https://github.com/cedanl/uitnodigingsregel-overzicht/blob/main/.claude/skills/update-datastroom/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "update-stroomschema",
+    "description": "Werk het stroomschema (assets/informatiestroom.svg) van deze projectrepo bij. Gebruik bij \"update het stroomschema\", \"update de infographic\", \"pas het plaatje aan\", of wanneer een product andere DUO-bestanden gebruikt, een nieuw product bijkomt of de tabel in de README verandert.",
+    "repo": "sectorale-informatievoorziening",
+    "path": ".claude/skills/update-stroomschema/SKILL.md",
+    "url": "https://github.com/cedanl/sectorale-informatievoorziening/blob/main/.claude/skills/update-stroomschema/SKILL.md",
+    "group": "per-product"
+  },
+  {
+    "name": "voorspellen-classificatie",
+    "description": "Bouw voorspelmodellen voor categorische uitkomsten (ja/nee of meerdere klassen) waar per individu een correcte voorspelling telt — bijv. \"voorspel of een student uitvalt\", \"classificeer aanvragen als goedgekeurd/afgekeurd\", \"predict churn yes/no\". Gebruik deze skill bij elke classificatietaak. LET OP — als het doel is een lijst te sorteren op risico en de top-N te selecteren (beperkte capaciteit, uitnodigingslijst, prioritering), gebruik dan de skill voorspellen-ranking in plaats van deze.",
+    "repo": ".github",
+    "path": ".claude/skills/voorspellen-classificatie/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/voorspellen-classificatie/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "voorspellen-continu",
+    "description": "Bouw voorspelmodellen voor continue (numerieke) doelvariabelen zoals cijfers, studiepunten, aantallen of bedragen. Gebruik deze skill altijd wanneer de gebruiker een getal wil voorspellen op basis van data (regressie), ook als het woord \"regressie\" niet valt — bijv. \"voorspel het eindcijfer\", \"schat het aantal EC\", \"predict grade/score/amount\". NIET gebruiken voor ja/nee-uitkomsten (classificatie) of het rangschikken op risico (ranking).",
+    "repo": ".github",
+    "path": ".claude/skills/voorspellen-continu/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/voorspellen-continu/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "voorspellen-dataprep",
+    "description": "Bereid een dataset voor op voorspelmodellen (regressie, classificatie of risicoranking). Gebruik deze skill altijd als eerste stap wanneer de gebruiker data wil klaarmaken, opschonen of controleren voor een voorspelling — bijv. \"maak mijn CSV klaar voor het model\", \"check of deze data bruikbaar is\", \"voorspel X op basis van dit bestand\" — en ook wanneer een van de skills voorspellen-continu, voorspellen-classificatie of voorspellen-ranking wordt gebruikt en de data nog niet is voorbereid.",
+    "repo": ".github",
+    "path": ".claude/skills/voorspellen-dataprep/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/voorspellen-dataprep/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "voorspellen-ranking",
+    "description": "Bouw risicoscore-modellen (bipartite ranking) die individuen sorteren van hoog naar laag risico, voor situaties met beperkte capaciteit waarin je de top-N selecteert — bijv. een uitnodigingsregel voor studenten met uitvalrisico, prioriteringslijsten, triage, \"wie moeten we als eerste benaderen\". Gebruik deze skill altijd bij woorden als uitnodigingsregel, risicoscore, risicoprioritering, top-N, ranking op uitval/churn/risico, learning to rank met binaire labels — óók als de gebruiker het \"classificatie\" noemt maar het doel een gesorteerde lijst is. De ranking-benadering is methodologisch onderbouwd in Eegdeman et al. (2022) en wordt in de praktijk toegepast in de uitnodigingsregel van cedanl; daar blijkt dat sorteren op risicoscore bij beperkte capaciteit betere selecties oplevert dan classificatie met een vaste beslisgrens.",
+    "repo": ".github",
+    "path": ".claude/skills/voorspellen-ranking/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/voorspellen-ranking/SKILL.md",
+    "group": "data-science"
+  },
+  {
+    "name": "vormgever-npuls-huisstijl",
+    "description": "Pas de volledige Npuls huisstijl toe op digitale uitingen zoals webapps, dashboards, componenten, landingspagina's, software-interfaces, documenten, posters, social posts of andere visuele assets. Gebruik deze skill altijd wanneer iemand iets wil ontwerpen, bouwen of restylen in Npuls-stijl — ook als ze het woord 'huisstijl' niet noemen. Triggers zijn onder andere: \"maak dit Npuls\", \"ontwerp een Npuls-pagina\", \"stijl dit als Npuls\", \"maak een component/dashboard/app/interface\", of wanneer iemand code aanlevert die Npuls-uitstraling moet krijgen. Levert werkende HTML/CSS/React code op, of een restyled versie van bestaande code — afhankelijk van de vraag.",
+    "repo": ".github",
+    "path": ".claude/skills/vormgever-npuls-huisstijl/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/vormgever-npuls-huisstijl/SKILL.md",
+    "group": "ideeen-huisstijl-schrijven"
+  },
+  {
+    "name": "write-issue",
+    "description": "Maakt en onderhoudt GitHub issues in cedanl-repos via een interview — vraagt de gebruiker per templateveld om de inhoud en vult zelf niets in. Gebruik bij \"maak een issue\", \"schrijf hier een issue van\", een bug, task of pitch opvoeren, of het bijwerken van een titel, body of labels. LET OP — gaat het om een pull request, gebruik dan `branch-pr`; om code- of stijlcontrole vooraf, `check-style`.",
+    "repo": ".github",
+    "path": ".claude/skills/write-issue/SKILL.md",
+    "url": "https://github.com/cedanl/.github/blob/main/.claude/skills/write-issue/SKILL.md",
+    "group": "code-git-ci"
+  }
+]
