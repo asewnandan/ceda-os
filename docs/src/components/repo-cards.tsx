@@ -147,7 +147,7 @@ function RepoCard({ r, section, index }: { r: Repo; section: Type | null; index:
         </span>
       </div>
       <div>
-        <a href={r.url} className="font-mono text-base font-semibold after:absolute after:inset-0 after:content-['']">
+        <a href={r.homepage ?? r.url} className="font-mono text-base font-semibold after:absolute after:inset-0 after:content-['']">
           {r.name}
         </a>
         <p className="mt-1.5 line-clamp-3 text-sm text-fd-muted-foreground">{r.summary}</p>
