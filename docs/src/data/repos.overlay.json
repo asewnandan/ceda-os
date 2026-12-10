@@ -20,7 +20,7 @@
     "summary": "Parsers en analyse voor DUO MBO-formaten"
   },
   "edusynth": {
-    "type": "library",
+    "type": "app",
     "summary": "Synthetische onderwijsdata via SDV"
   },
   "student-signal": {
@@ -199,7 +199,7 @@
     "type": "community-content"
   },
   "Assistentie": {
-    "type": "community-content"
+    "type": "app"
   },
   "centre_documentation": {
     "type": "community-content"

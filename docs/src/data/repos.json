@@ -227,7 +227,7 @@
   {
     "name": "Assistentie",
     "types": [
-      "community-content"
+      "app"
     ],
     "summary": "Centrum Educatieve Digitale Assistentie",
     "url": "https://github.com/cedanl/Assistentie",
@@ -242,7 +242,13 @@
     "stack": [
       "streamlit",
       "anthropic"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "ui: streamlit + .streamlit/"
+      ]
+    }
   },
   {
     "name": "cbs-onderwijsdata",
@@ -538,7 +544,6 @@
   {
     "name": "edusynth",
     "types": [
-      "library",
       "app"
     ],
     "summary": "Synthetische onderwijsdata via SDV",

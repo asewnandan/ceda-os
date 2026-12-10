@@ -13,6 +13,8 @@
   --npuls-blauw: #3d68ec;
   --npuls-oranje: #dd784b;
   --npuls-groen: #00af81;
+  /* Waarschuwings-callouts: Npuls-oranje in plaats van het gele Fumadocs-amber (geen geel op light). */
+  --color-fd-warning: var(--npuls-oranje);
   --glyph-ink: #3d68ec;
   --glyph-crest: #1b3fb0;
   --hero-warn: #b4552d;

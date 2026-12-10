@@ -160,7 +160,7 @@ function RepoCard({ r, section, index }: { r: Repo; section: Type | null; index:
           {ago(r.pushed)}
         </span>
       </div>
-      <RepoActions name={r.name} url={r.url} zip={r.zip} homepage={r.homepage} runtime={r.runtime} docker={docker} hideInstall={r.archived || r.types[0] === "community-content" || r.types[0] === "unsorted"} />
+      <RepoActions name={r.name} url={r.url} zip={r.zip} homepage={r.homepage} runtime={r.runtime} docker={docker} hideInstall={r.archived || r.types[0] === "community-content" || r.types[0] === "unsorted"} directZip={r.types[0] === "community-content"} />
     </div>
   );
 }

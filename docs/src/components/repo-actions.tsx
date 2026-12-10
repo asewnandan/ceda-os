@@ -119,9 +119,9 @@ const ghost = `${buttonVariants({ variant: "ghost", size: "sm" })} shrink-0 bord
 const seg = (active: boolean) =>
   `rounded-md px-2.5 py-1 text-xs font-medium press ${active ? "bg-fd-background text-fd-foreground shadow-sm" : "text-fd-muted-foreground hover:text-fd-foreground"}`;
 
-export type RepoActionsProps = { name: string; url: string; zip: string; homepage?: string; runtime: string[]; docker: boolean; hideInstall: boolean };
+export type RepoActionsProps = { name: string; url: string; zip: string; homepage?: string; runtime: string[]; docker: boolean; hideInstall: boolean; directZip?: boolean };
 
-export function RepoActions({ name, url, zip, homepage, runtime, docker, hideInstall }: RepoActionsProps) {
+export function RepoActions({ name, url, zip, homepage, runtime, docker, hideInstall, directZip }: RepoActionsProps) {
   const [os, setOs] = useOs();
   const [have, setHave] = useHave();
   const pm = PM[os];
@@ -210,6 +210,11 @@ export function RepoActions({ name, url, zip, homepage, runtime, docker, hideIns
             </div>
           </PopoverContent>
         </Popover>
+      )}
+      {directZip && (
+        <a href={zip} className={btn("primary")} title="Download als .zip (momentopname van de hoofdbranch)">
+          Download ↓
+        </a>
       )}
       <a href={url} className={btn("outline")}>
         GitHub ↗
