@@ -5,12 +5,16 @@
 //   npm run sync-repos:facts    alleen de snelle feiten (sterren, licentie, wijzigingsdatum, homepage, archief).
 //                               De opgeslagen indeling blijft staan; wijkt het bewijs af, dan volgt een waarschuwing.
 //
+//   npm run inventory           alleen lokaal: schrijft docs/.inventory.md met alles wat NIET op de pagina staat, ook privé-repo's.
+//                               Dat bestand staat in .gitignore en mag nooit worden gecommit of gedeeld.
+//
 // Overlay per repo: type (hoofdsoort), summary, label, en optioneel runtime, stack of types om het bewijs te overrulen.
 // Publieke, niet-gearchiveerde repo's van de organisatie (forks inbegrepen) die niet in de overlay staan komen vanzelf
 // onder "Nog te ordenen" op de pagina, tot iemand ze in de overlay indeelt.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const run = promisify(execFile);
 const ORG = "cedanl";
@@ -133,6 +137,50 @@ async function detect(name, language, primary) {
 }
 
 const overlay = JSON.parse(await readFile(OVERLAY, "utf8"));
+
+// Overzicht van wat niet op de pagina staat. Privé-namen horen niet in deze publieke repo, dus dit schrijft alleen naar een
+// bestand dat in .gitignore staat, en weigert in CI (daar zijn privé-repo's niet zichtbaar en wordt niets bewaard).
+async function inventory() {
+  if (process.env.GITHUB_ACTIONS) throw new Error("--inventory draait alleen lokaal.");
+  const out = fileURLToPath(new URL("../.inventory.md", import.meta.url));
+  try {
+    await run("git", ["check-ignore", "-q", out]);
+  } catch {
+    throw new Error(`${out} staat niet in .gitignore. Voeg het eerst toe, anders kunnen privé-namen in git terechtkomen.`);
+  }
+  const all = JSON.parse((await run("gh", ["api", "--paginate", `orgs/${ORG}/repos?type=all&per_page=100`], { maxBuffer: 80e6 })).stdout.replace(/\]\s*\[/g, ","));
+  const shown = new Set(Object.keys(overlay));
+  const rest = all.filter((r) => r.private || !shown.has(r.name)).sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
+  const priv = rest.filter((r) => r.private);
+  const pub = rest.filter((r) => !r.private);
+  const gone = [...shown].filter((n) => !all.some((r) => r.name === n && !r.private));
+  const row = (r) => `| ${r.name} | ${r.archived ? "ja" : ""} | ${r.fork ? "ja" : ""} | ${r.pushed_at.slice(0, 10)} | ${(r.description ?? "").replace(/\|/g, "/").replace(/\s+/g, " ").slice(0, 100)} |`;
+  const table = (list) => (list.length ? ["| Repo | Archief | Fork | Laatste wijziging | Beschrijving |", "| --- | --- | --- | --- | --- |", ...list.map(row)].join("\n") : "Geen.");
+  const md = `# Niet op de pagina
+
+Gegenereerd op ${new Date().toISOString().slice(0, 10)} met \`npm run inventory\`. **Alleen lokaal, staat in .gitignore. Bevat privé-namen: niet committen, niet delen.**
+
+Organisatie ${ORG}: ${all.length} repo's. Op de pagina: ${all.length - rest.length}. Niet op de pagina: ${rest.length} (privé ${priv.length}, publiek ${pub.length}).
+
+## Privé (${priv.length})
+
+${table(priv)}
+
+## Publiek, maar niet op de pagina (${pub.length})
+
+${table(pub)}
+
+## In de overlay, maar niet (meer) publiek in de organisatie (${gone.length})
+
+${gone.length ? gone.map((n) => `- ${n}`).join("\n") : "Geen."}
+`;
+  await writeFile(out, md);
+  console.log(`Overzicht geschreven naar docs/.inventory.md: ${rest.length} niet op de pagina (privé ${priv.length}, publiek ${pub.length}), ${gone.length} in de overlay maar niet publiek.`);
+}
+if (process.argv.includes("--inventory")) {
+  await inventory();
+  process.exit(0);
+}
 const orgRepos = JSON.parse((await run("gh", ["api", "--paginate", `orgs/${ORG}/repos?type=public&per_page=100`], { maxBuffer: 50e6 })).stdout.replace(/\]\s*\[/g, ","));
 const unsorted = orgRepos.filter((r) => !r.private && !r.archived && !overlay[r.name]).map((r) => r.name).sort();
 const previous = await readFile(OUT, "utf8").then(JSON.parse, () => []);

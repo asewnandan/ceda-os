@@ -9,7 +9,8 @@
     "start": "fumapress start",
     "types:check": "tsc --noEmit",
     "sync-repos": "node scripts/sync-repos.mjs",
-    "sync-repos:facts": "node scripts/sync-repos.mjs --facts"
+    "sync-repos:facts": "node scripts/sync-repos.mjs --facts",
+    "inventory": "node scripts/sync-repos.mjs --inventory"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
