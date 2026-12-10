@@ -1,21 +1,50 @@
 ---
 title: Team Skills
-description: Skills van het CEDA-team die buiten CEDA OS bestaan.
+description: Skills van het CEDA-team per domein. Zoek er een en open hem op GitHub.
 ---
 
+import { SkillCards, SkillSearch } from "../../../src/components/skill-cards";
+
 <Callout title="Work in progress">
-  Stand 23 november 2026: 70 skills in [cedanl/.github](https://github.com/cedanl/.github/tree/main/.claude/skills). Ze zitten niet in CEDA OS. Welke we overnemen is nog open.
+  Naam, beschrijving en herkomst komen van de publieke repositories van [github.com/cedanl](https://github.com/cedanl) en worden met `npm run sync-skills` ververst. De indeling is handwerk. Skills in privé-repositories staan hier niet.
 </Callout>
 
-De skills staan in [cedanl/.github](https://github.com/cedanl/.github/tree/main/.claude/skills). In de [matrix](/docs/gebruik/werkwijze#matrix) heten ze **Team**.
+Skills van het team die niet in CEDA OS zitten, op één plek. Een kaartje opent het `SKILL.md` in de repository waar de skill vandaan komt. In de [matrix](/docs/gebruik/werkwijze#matrix) heten ze **Team**.
 
-Ze vallen in deze groepen:
+<SkillSearch />
 
-- Git, CI en release
-- Code en projecten
-- SURF-platform
-- Data science
-- Huisstijl en presentaties
-- Ideeën en productdenken
-- Skills beheren
-- Overig
+## Code, Git & CI
+
+<SkillCards group="code-git-ci" />
+
+## SURF-Platform
+
+<SkillCards group="surf-platform" />
+
+## Data Science
+
+<SkillCards group="data-science" />
+
+## Ideeën, Huisstijl & Schrijven
+
+<SkillCards group="ideeen-huisstijl-schrijven" />
+
+## Skills & Werkafspraken
+
+<SkillCards group="skills-werkafspraken" />
+
+## Specifiek
+
+Skills die bij één product, één workshop of één persoon horen. Niet bedoeld voor algemeen gebruik.
+
+### Per Product
+
+<SkillCards group="per-product" />
+
+### Frontend
+
+<SkillCards group="frontend" blurb="Uit ceda-workshop-starter. Of we ze overnemen is nog niet besloten." />
+
+### Persoonlijk
+
+<SkillCards group="persoonlijk" />
