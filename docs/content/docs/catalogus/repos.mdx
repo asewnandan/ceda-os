@@ -3,15 +3,17 @@ title: Repositories
 description: Alle publieke cedanl-repositories per soort. Kies er een en zet hem op je computer.
 ---
 
-import { RepoCards } from "../../../src/components/repo-cards";
+import { RepoCards, RepoSearch } from "../../../src/components/repo-cards";
 
 <Callout title="Work in progress">
-  Sterren, licentie, laatste wijziging en technologie komen van [github.com/cedanl](https://github.com/cedanl) en worden met `npm run sync-repos` ververst. De indeling en de beschrijvingen zijn handwerk. Corrigeer waar het niet klopt. Forks, GitLab-mirrors en privé-repositories staan hier niet.
+  Sterren, licentie, laatste wijziging en technologie komen van [github.com/cedanl](https://github.com/cedanl) en worden met `npm run sync-repos` ververst. De indeling en de beschrijvingen zijn handwerk. Corrigeer waar het niet klopt. GitLab-mirrors en privé-repositories staan hier niet.
 </Callout>
+
+<RepoSearch />
 
 ## Gemaakt met CEDA OS
 
-Nog geen enkele repo. Zodra er een is, staat hij hier, met zijn [matrix](/docs/gebruik/werkwijze#matrix).
+<RepoCards label="CEDA OS" empty="Nog geen enkele repo. Zodra er een is, staat hij hier." />
 
 ## Libraries
 

@@ -112,6 +112,8 @@
     "license": "EUPL-1.2",
     "pushed": "2026-12-09T14:24:32Z",
     "archived": false,
+    "fork": true,
+    "forkOf": "asewnandan/1cijferho",
     "runtime": [
       "python"
     ],
@@ -129,6 +131,29 @@
         "docker: cmd [\"streamlit\", \"run\", \"src/main.py\", \"--server."
       ]
     }
+  },
+  {
+    "name": "1cijferho-evaluatietool",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Snel en zorgvuldig aan de slag met 1cijferHO-data voor onderwijsanalyses en onderzoek.",
+    "url": "https://github.com/cedanl/1cijferho-evaluatietool",
+    "homepage": "https://cedanl.github.io/1cijferho/",
+    "zip": "https://github.com/cedanl/1cijferho-evaluatietool/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": "EUPL-1.2",
+    "pushed": "2026-06-08T12:15:27Z",
+    "archived": false,
+    "fork": true,
+    "forkOf": "cedanl/1cijferho",
+    "runtime": [
+      "python"
+    ],
+    "stack": [
+      "streamlit",
+      "docker"
+    ]
   },
   {
     "name": "1cijfermbo",
@@ -155,7 +180,8 @@
         "readme: install eencijfermbo"
       ],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + .streamlit/"
       ]
     }
   },
@@ -408,7 +434,8 @@
     "evidence": {
       "library": [],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + frontend/"
       ]
     }
   },
@@ -440,6 +467,8 @@
     "license": null,
     "pushed": "2026-11-30T14:30:11Z",
     "archived": false,
+    "fork": true,
+    "forkOf": "Tomeriko96/dev-dots",
     "runtime": [],
     "stack": [
       "docker"
@@ -509,7 +538,8 @@
   {
     "name": "edusynth",
     "types": [
-      "library"
+      "library",
+      "app"
     ],
     "summary": "Synthetische onderwijsdata via SDV",
     "url": "https://github.com/cedanl/edusynth",
@@ -527,7 +557,9 @@
     ],
     "evidence": {
       "library": [],
-      "app": []
+      "app": [
+        "ui: streamlit + .streamlit/"
+      ]
     }
   },
   {
@@ -542,6 +574,8 @@
     "license": "MIT",
     "pushed": "2025-01-31T15:44:20Z",
     "archived": false,
+    "fork": true,
+    "forkOf": "enningb/eencijfer",
     "runtime": [
       "python"
     ],
@@ -572,7 +606,6 @@
   {
     "name": "ho-bekostiging-bestanden",
     "types": [
-      "library",
       "app"
     ],
     "summary": "DUO HO-bekostigingsbestanden naar schone data",
@@ -592,7 +625,8 @@
     "evidence": {
       "library": [],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + .streamlit/"
       ]
     }
   },
@@ -614,6 +648,27 @@
     "stack": [
       "r",
       "docker"
+    ]
+  },
+  {
+    "name": "lta-hhs-fairnessawareness",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Repo voor het maken van fairness analyses",
+    "url": "https://github.com/cedanl/lta-hhs-fairnessawareness",
+    "zip": "https://github.com/cedanl/lta-hhs-fairnessawareness/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2025-03-10T14:23:27Z",
+    "archived": false,
+    "fork": true,
+    "forkOf": "LTA-HHs/lta-hhs-fairnessawareness",
+    "runtime": [
+      "r"
+    ],
+    "stack": [
+      "r"
     ]
   },
   {
@@ -676,7 +731,8 @@
         "readme: import mbo_bekostiging_bestanden"
       ],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + .streamlit/"
       ]
     }
   },
@@ -726,7 +782,8 @@
         "readme: import onderwijsbronnen"
       ],
       "app": [
-        "docker: cmd [\".venv/bin/uvicorn\", \"server:app\", \"--host\", "
+        "docker: cmd [\".venv/bin/uvicorn\", \"server:app\", \"--host\", ",
+        "ui: fastapi + frontend/"
       ]
     }
   },
@@ -967,7 +1024,8 @@
     "evidence": {
       "library": [],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + .streamlit/"
       ]
     }
   },
@@ -993,7 +1051,8 @@
     "evidence": {
       "library": [],
       "app": [
-        "readme: uvicorn"
+        "readme: uvicorn",
+        "ui: fastapi + app/"
       ]
     }
   },
@@ -1195,7 +1254,8 @@
   {
     "name": "studentprognose",
     "types": [
-      "community-tool"
+      "app",
+      "library"
     ],
     "summary": "",
     "url": "https://github.com/cedanl/studentprognose",
@@ -1211,7 +1271,15 @@
     "stack": [
       "python",
       "scikitlearn"
-    ]
+    ],
+    "evidence": {
+      "library": [
+        "pypi: studentprognose"
+      ],
+      "app": [
+        "ui: nicegui + gui/"
+      ]
+    }
   },
   {
     "name": "synthese-pipeline",
@@ -1272,6 +1340,8 @@
     "license": "EUPL-1.2",
     "pushed": "2026-04-24T08:59:47Z",
     "archived": false,
+    "fork": true,
+    "forkOf": "radboudir/textanalysis",
     "runtime": [
       "python"
     ],
@@ -1283,14 +1353,15 @@
     "evidence": {
       "library": [],
       "app": [
-        "readme: streamlit run"
+        "readme: streamlit run",
+        "ui: streamlit + .streamlit/"
       ]
     }
   },
   {
     "name": "Uitnodigingsregel",
     "types": [
-      "community-tool"
+      "app"
     ],
     "summary": "Python project for predicting student dropout in the first year",
     "url": "https://github.com/cedanl/Uitnodigingsregel",
@@ -1305,7 +1376,30 @@
     "stack": [
       "streamlit",
       "scikitlearn"
-    ]
+    ],
+    "evidence": {
+      "library": [],
+      "app": [
+        "ui: streamlit + .streamlit/"
+      ]
+    }
+  },
+  {
+    "name": "Uitnodigingsregel_datapreparatie",
+    "types": [
+      "community-tool"
+    ],
+    "summary": "Data preparatie scripts voor de Uitnodigingsregel",
+    "url": "https://github.com/cedanl/Uitnodigingsregel_datapreparatie",
+    "zip": "https://github.com/cedanl/Uitnodigingsregel_datapreparatie/archive/refs/heads/main.zip",
+    "stars": 0,
+    "license": null,
+    "pushed": "2026-11-27T18:05:18Z",
+    "archived": false,
+    "fork": true,
+    "forkOf": "StevenRamondt/Uitnodigingsregel_datapreparatie",
+    "runtime": [],
+    "stack": []
   },
   {
     "name": "uitnodigingsregel-benchmark",

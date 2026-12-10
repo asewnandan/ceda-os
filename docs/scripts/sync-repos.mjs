@@ -6,7 +6,7 @@
 //                               De opgeslagen indeling blijft staan; wijkt het bewijs af, dan volgt een waarschuwing.
 //
 // Overlay per repo: type (hoofdsoort), summary, label, en optioneel runtime, stack of types om het bewijs te overrulen.
-// Publieke, niet-gearchiveerde repo's van de organisatie die niet in de overlay staan (geen forks) komen vanzelf
+// Publieke, niet-gearchiveerde repo's van de organisatie (forks inbegrepen) die niet in de overlay staan komen vanzelf
 // onder "Nog te ordenen" op de pagina, tot iemand ze in de overlay indeelt.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -58,6 +58,9 @@ const norm = (n) => n.toLowerCase().replace(/[-.]/g, "_");
 const RUN_CMD = /\b(streamlit run|uvicorn|fastapi (?:dev|run)|flask run|docker (?:run|compose)|runApp|npm (?:run dev|start)|python app\.py)\b/i;
 const SERVER_CMD = /streamlit|uvicorn|gunicorn|shiny|fastapi|flask|npm|node/;
 const NOT_A_PACKAGE = new Set(["app", "tests", "test", "docs", "scripts", "examples"]);
+// Een UI- of server-framework als dependency, samen met een UI-map of -bestand in de repo, is bewijs voor "ook app".
+const UI_DEPS = ["streamlit", "nicegui", "fastapi", "flask", "django", "dash", "gradio", "shiny", "panel"];
+const UI_ENTRY = /(^|\/)(gui|app|pages|frontend)\/|(^|\/)\.streamlit\/|(^|\/)(streamlit_app|app)\.py$/;
 
 async function evidenceFor(name, tree, pyprojects, desc) {
   const text = await readme(name);
@@ -92,6 +95,9 @@ async function evidenceFor(name, tree, pyprojects, desc) {
     const line = (await file(name, p)).split("\n").map((l) => l.trim()).find((l) => /^(cmd|entrypoint)\b/.test(l) && SERVER_CMD.test(l));
     if (line) app.push(`docker: ${line.slice(0, 50)}`);
   }
+  const uiDep = UI_DEPS.find((k) => pyprojects.some((t) => mentions(t, k)));
+  const uiPath = tree.find((p) => UI_ENTRY.test(p));
+  if (uiDep && uiPath) app.push(`ui: ${uiDep} + ${uiPath.match(UI_ENTRY)[0].replace(/^\//, "")}`);
   return { library: [...new Set(library)].slice(0, 2), app: [...new Set(app)].slice(0, 2) };
 }
 
@@ -128,7 +134,7 @@ async function detect(name, language, primary) {
 
 const overlay = JSON.parse(await readFile(OVERLAY, "utf8"));
 const orgRepos = JSON.parse((await run("gh", ["api", "--paginate", `orgs/${ORG}/repos?type=public&per_page=100`], { maxBuffer: 50e6 })).stdout.replace(/\]\s*\[/g, ","));
-const unsorted = orgRepos.filter((r) => !r.private && !r.fork && !r.archived && !overlay[r.name]).map((r) => r.name).sort();
+const unsorted = orgRepos.filter((r) => !r.private && !r.archived && !overlay[r.name]).map((r) => r.name).sort();
 const previous = await readFile(OUT, "utf8").then(JSON.parse, () => []);
 const old = Object.fromEntries(previous.map((r) => [r.name, r]));
 const names = [...Object.keys(overlay), ...unsorted].sort();
@@ -174,6 +180,7 @@ async function one(name) {
     license: r.license?.spdx_id && r.license.spdx_id !== "NOASSERTION" ? r.license.spdx_id : null,
     pushed: r.pushed_at,
     archived: r.archived,
+    ...(r.fork && { fork: true, forkOf: r.parent?.full_name }),
     runtime: o.runtime ?? found.runtime,
     stack: o.stack ?? found.stack,
     ...(found.evidence && { evidence: found.evidence }),

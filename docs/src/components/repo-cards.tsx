@@ -17,6 +17,7 @@ import {
 import data from "../data/repos.json";
 import { Heading } from "fumadocs-ui/components/heading";
 import { RepoActions } from "./repo-actions";
+import { RepoGrid, RepoSearchBox } from "./repo-search";
 
 const BRAND: Record<string, { title: string; hex: string; path: string }> = {
   python: siPython,
@@ -51,6 +52,8 @@ type Repo = {
   license: string | null;
   pushed: string;
   archived: boolean;
+  fork?: boolean;
+  forkOf?: string;
   runtime: string[];
   stack: string[];
 };
@@ -76,9 +79,10 @@ function Brand({ slug }: { slug: string }) {
   );
 }
 
-function Chip({ children, accent }: { children: React.ReactNode; accent?: boolean }) {
+function Chip({ children, accent, title }: { children: React.ReactNode; accent?: boolean; title?: string }) {
   return (
     <span
+      title={title}
       className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
         accent ? "border-[var(--glyph-ink)] text-[var(--glyph-ink)] dark:border-[var(--glyph-crest)] dark:text-[var(--glyph-crest)]" : "border-fd-border text-fd-muted-foreground"
       }`}
@@ -97,10 +101,21 @@ function ago(iso: string) {
   return `${Math.round(days / 365)} jr`;
 }
 
+// Eén grens voor "actief": de oranje dot loopt tot hier, en wat binnen deze grens bewoog staat in de sortering vooraan.
+const ACTIVE_DAYS = 180;
+const daysSince = (iso: string) => (Date.now() - new Date(iso).getTime()) / 86400000;
+
 function dot(iso: string) {
-  const days = (Date.now() - new Date(iso).getTime()) / 86400000;
-  return days < 30 ? "var(--npuls-groen)" : days < 180 ? "var(--npuls-oranje)" : "var(--color-fd-muted-foreground)";
+  const days = daysSince(iso);
+  return days < 30 ? "var(--npuls-groen)" : days <= ACTIVE_DAYS ? "var(--npuls-oranje)" : "var(--color-fd-muted-foreground)";
 }
+
+// Eerst wat bewoog in het afgelopen halfjaar, dan sterren, dan laatste wijziging. Gearchiveerd altijd onderaan.
+const rank = (a: Repo, b: Repo) =>
+  Number(a.archived) - Number(b.archived) ||
+  Number(daysSince(a.pushed) > ACTIVE_DAYS) - Number(daysSince(b.pushed) > ACTIVE_DAYS) ||
+  b.stars - a.stars ||
+  b.pushed.localeCompare(a.pushed);
 
 // Vaste pseudo-willekeur per kaartje (zelfde uitkomst bij elke build en render), zodat de shine rustig en verspreid loopt.
 const hash = (s: string) => {
@@ -109,10 +124,10 @@ const hash = (s: string) => {
   return h / 2 ** 32;
 };
 
-function RepoCard({ r, section, index }: { r: Repo; section: Type; index: number }) {
+function RepoCard({ r, section, index }: { r: Repo; section: Type | null; index: number }) {
   const docker = r.stack.includes("docker");
-  const dur = 50 + hash(`${section}/${r.name}`) * 50;
-  const phase = hash(`${r.name}/${section}`) * dur;
+  const dur = 50 + hash(`${section ?? "label"}/${r.name}`) * 50;
+  const phase = hash(`${r.name}/${section ?? "label"}`) * dur;
   return (
     <div className={`relative row-span-4 grid grid-rows-subgrid gap-y-4 rounded-xl border border-fd-border bg-gradient-to-b from-fd-background to-fd-card p-5 repo-card hover:border-fd-foreground/40 hover:shadow-md ${index < 6 ? "repo-enter" : ""} ${r.archived ? "opacity-70" : ""}`} style={{ "--i": index } as React.CSSProperties}>
       {!r.archived && <span aria-hidden className="repo-shine" style={{ "--shine-dur": `${dur.toFixed(1)}s`, "--shine-delay": `-${phase.toFixed(1)}s` } as React.CSSProperties} />}
@@ -124,8 +139,9 @@ function RepoCard({ r, section, index }: { r: Repo; section: Type; index: number
         </span>
         <span className="flex flex-wrap justify-end gap-1.5">
           {r.archived && <Chip>archief</Chip>}
+          {r.fork && <Chip title={r.forkOf ? `Fork van ${r.forkOf}` : "Fork"}>fork</Chip>}
           {r.types.filter((t) => t !== section).map((t) => (
-            <Chip key={t}>{`ook ${TYPE_LABEL[t]}`}</Chip>
+            <Chip key={t}>{section ? `ook ${TYPE_LABEL[t]}` : TYPE_LABEL[t]}</Chip>
           ))}
           {r.label && <Chip accent={r.label === "CEDA OS"}>{r.label}</Chip>}
         </span>
@@ -149,12 +165,19 @@ function RepoCard({ r, section, index }: { r: Repo; section: Type; index: number
   );
 }
 
-export function RepoCards({ type, blurb, title }: { type: Type; blurb: string; title?: string }) {
-  const list = repos
-    .filter((r) => r.types.includes(type))
-    .sort((a, b) => Number(a.archived) - Number(b.archived) || b.stars - a.stars || b.pushed.localeCompare(a.pushed));
-  const active = list.filter((r) => !r.archived).length;
-  if (!list.length) return null;
+// Per soort (type) of, met label="CEDA OS", de repo's die met CEDA OS zijn gemaakt. `empty` staat er zolang er geen kaartjes zijn.
+// Alles waarop gezocht kan worden, in kleine letters: naam, beschrijving, technologie, soort, licentie en labels.
+const searchText = (r: Repo) =>
+  [r.name, r.summary, ...r.stack.map((x) => BRAND[x]?.title ?? x), ...r.runtime, ...r.types.map((t) => TYPE_LABEL[t]), r.license ?? "", r.label ?? "", r.fork ? "fork" : "", r.archived ? "archief" : ""].join(" ").toLowerCase();
+
+export function RepoSearch() {
+  return <RepoSearchBox index={repos.map((r) => ({ name: r.name, text: searchText(r) }))} />;
+}
+
+export function RepoCards({ type, label, blurb, title, empty }: { type?: Type; label?: string; blurb?: string; title?: string; empty?: string }) {
+  const list = repos.filter((r) => (label ? r.label === label : type ? r.types.includes(type) : false)).sort(rank);
+  if (!list.length) return empty ? <p>{empty}</p> : null;
+  const section = label ? null : (type ?? null);
   return (
     <>
       {title && (
@@ -162,17 +185,10 @@ export function RepoCards({ type, blurb, title }: { type: Type; blurb: string; t
           {title}
         </Heading>
       )}
-      <div className="not-prose -mt-4 mb-6">
-        <p className="font-mono text-xs text-fd-muted-foreground">
-          {active} {active === 1 ? "repository" : "repositories"}{list.length > active ? ` · ${list.length - active} archief` : ""}
-        </p>
-        <p className="mb-5 mt-1 max-w-3xl text-[0.95rem] text-fd-muted-foreground">{blurb}</p>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
-          {list.map((r, i) => (
-            <RepoCard key={r.name} r={r} section={type} index={i} />
-          ))}
-        </div>
-      </div>
+      <RepoGrid
+        blurb={blurb}
+        items={list.map((r, i) => ({ key: r.name, text: searchText(r), archived: r.archived, node: <RepoCard r={r} section={section} index={i} /> }))}
+      />
     </>
   );
 }
