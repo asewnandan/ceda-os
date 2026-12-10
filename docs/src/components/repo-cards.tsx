@@ -79,7 +79,7 @@ function Brand({ slug }: { slug: string }) {
   );
 }
 
-function Chip({ children, accent, title }: { children: React.ReactNode; accent?: boolean; title?: string }) {
+export function Chip({ children, accent, title }: { children: React.ReactNode; accent?: boolean; title?: string }) {
   return (
     <span
       title={title}
@@ -118,7 +118,7 @@ const rank = (a: Repo, b: Repo) =>
   b.pushed.localeCompare(a.pushed);
 
 // Vaste pseudo-willekeur per kaartje (zelfde uitkomst bij elke build en render), zodat de shine rustig en verspreid loopt.
-const hash = (s: string) => {
+export const hash = (s: string) => {
   let h = 0;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h / 2 ** 32;
