@@ -39,7 +39,13 @@ jobs:
         run: npm run sync-repos:facts || echo "::warning::sync-repos mislukt, de opgeslagen repos.json wordt gebruikt"
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Team skills verversen
+        run: npm run sync-skills || echo "::warning::sync-skills mislukt, de opgeslagen skills.json wordt gebruikt"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run types:check
       - run: npm run build
+      - run: npm run check-links
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/dist/public

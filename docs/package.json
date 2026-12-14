@@ -8,6 +8,7 @@
     "build": "fumapress build",
     "start": "fumapress start",
     "types:check": "tsc --noEmit",
+    "check-links": "node scripts/check-links.mjs",
     "sync-repos": "node scripts/sync-repos.mjs",
     "sync-repos:facts": "node scripts/sync-repos.mjs --facts",
     "inventory": "node scripts/sync-repos.mjs --inventory",
