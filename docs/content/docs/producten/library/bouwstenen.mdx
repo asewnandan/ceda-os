@@ -1,9 +1,52 @@
 ---
 title: Bouwstenen
-description: Waarmee een Library wordt gebouwd, van techniek tot design system.
+description: Waarmee een Library wordt gebouwd, van techniek tot release.
 icon: Layers
 ---
 
 <Callout type="warning" title="Work in progress">
-  De bouwstenen voor dit producttype zijn nog niet gekozen.
+  Dit is een voorstel voor Python. Vast staan de versieregels en de scheiding van logica en framework. Wat nog niet gekozen is, staat als "nog te kiezen".
 </Callout>
+
+CEDA OS kiest de engineering en legt elke keuze uit in één zin.
+
+## Bouwen en kwaliteit
+
+| Bouwblok | Keuze | Waarom |
+| --- | --- | --- |
+| Omgeving | `uv` | Eén tool voor Python-versie, omgeving, lock en build. |
+| Lint en format | `ruff` | Eén tool en één configuratie in `pyproject.toml`. |
+| Typechecker | Nog te kiezen (`ty` of Pyright) | Vangt fouten vroeg en helpt je editor. |
+| Tests | `pytest` | Duidelijke fixtures en dekking meten. |
+| Controle | Eén `check`-commando, tool nog te kiezen | Dezelfde controle lokaal en in CI. |
+| Structuur | `src/`-layout met `pyproject.toml` | Tests importeren het pakket en niet per ongeluk de losse bron. |
+
+## Ontwerp van de API
+
+| Bouwblok | Keuze | Waarom |
+| --- | --- | --- |
+| Logica | Los van elk framework | Verplaatsen naar een Library is dan geen herschrijven. |
+| Publiek oppervlak | Nog te bepalen | Functies, CLI-opties, bestandsformaten en schema's tellen mee. |
+| Fouten | Eigen basisexception met subklassen en een hint | Gebruikers vangen breed of gericht af en zien hoe ze het oplossen. |
+| Config en secrets | Argumenten, dan omgevingsvariabelen, dan standaardwaarden | Voorspelbaar, en secrets verschijnen niet in logs. |
+
+## Data en veiligheid
+
+| Bouwblok | Keuze | Waarom |
+| --- | --- | --- |
+| Data | Geen echte data in repo, tests of logs | Eén fout deelt anders persoonsgegevens. |
+| Testdata | Synthetisch | Veilig te delen en te herhalen. |
+
+## Uitbrengen
+
+| Bouwblok | Keuze | Waarom |
+| --- | --- | --- |
+| Versies | SemVer, `0.y.z` tot Stabiel | Het nummer zegt wat er veranderd is. Zie [versienummers](/docs/werkwijze#versienummers). |
+| Changelog | `CHANGELOG.md` | Gebruikers zien wat een update voor hen betekent. |
+
+## Documentatie
+
+| Bouwblok | Keuze | Waarom |
+| --- | --- | --- |
+| README | Pitch, installatie en één werkend voorbeeld | Een eerste resultaat binnen vijf minuten. |
+| Docstrings | Op elke publieke functie | Je editor en je agent lezen mee. |

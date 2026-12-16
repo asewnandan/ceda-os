@@ -1,24 +1,27 @@
 ---
 title: App
-description: Een webapp bovenop een Library.
+description: Iets met een scherm voor eindgebruikers.
 icon: AppWindow
 ---
 
 <Callout type="warning" title="Work in progress">
-  De stack voor dit producttype is nog niet gekozen.
+  Na de Library het volgende producttype. De stack en de bouwstenen zijn nog niet gekozen.
 </Callout>
 
-Een App is een webapp met een FastAPI-backend en een React-frontend.
+Een App is een product met een scherm voor eindgebruikers, in de browser of als desktop-app.
+
+## Scherm en logica los van elkaar
+
+Het scherm toont en vraagt. De logica zit erachter en is bereikbaar via een endpoint.
 
 ```text
-React  ⇄  FastAPI
+Scherm  →  Endpoint  →  Logica
 ```
 
-Is het een desktop-app, dan komt er een schil omheen, bijvoorbeeld Electron. De webapp zelf blijft hetzelfde.
+- **Wat erachter zit, mag wisselen:** een mock, een eigen backend of een [Library](/docs/producten/library). Het scherm merkt dat niet.
+- **De logica hoeft geen Library te zijn,** maar hij zit wel los van het framework. Zo kun je hem later verplaatsen zonder herschrijven.
 
-```text
-Electron
-└─ React  ⇄  FastAPI
-```
+## Kies je dit?
 
-Desktop en web delen zo één codebase.
+- **Een App** als mensen er zelf mee moeten werken.
+- **Een [Library](/docs/producten/library)** als je eerst de logica zonder scherm wilt bouwen.

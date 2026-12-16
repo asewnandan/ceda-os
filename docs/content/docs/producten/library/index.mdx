@@ -1,19 +1,18 @@
 ---
 title: Library
-description: Een kern die los van alles werkt.
+description: Logica die los van een scherm werkt.
 icon: Package
 ---
 
 <Callout type="warning" title="Work in progress">
-  De stack voor dit producttype is nog niet gekozen.
+  De Library is het eerste producttype dat we uitwerken, voorlopig alleen in Python. De skills ervoor bestaan nog niet.
 </Callout>
 
-Een Library werkt los van alles. Je gebruikt hem vanuit code of rechtstreeks in de CLI, zonder app eromheen.
+Een Library is logica zonder scherm. Je gebruikt hem vanuit andere code.
 
-```text
-CLI  →  Library
-```
+Hij zit los van elk framework. Daardoor kan een [App](/docs/producten/app) of een ander product hem later hergebruiken, zonder dat je iets herschrijft.
 
-De Library is de kern: een App gebruikt hem later via een API.
+## Kies je dit?
 
-Welke fases en bronnen bij dit type horen, staat in de [matrix](/docs/werkwijze#matrix).
+- **Een Library** als anderen of andere producten de logica hergebruiken, of als je eerst de kern wilt bouwen zonder scherm.
+- **Een [App](/docs/producten/app)** als mensen er zelf mee moeten werken.
