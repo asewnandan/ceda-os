@@ -4,6 +4,8 @@ description: Waarmee een Library wordt gebouwd, van techniek tot release.
 icon: Layers
 ---
 
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
 <Callout type="warning" title="Work in progress">
   Dit is een voorstel voor Python. Vast staan de versieregels en de scheiding van logica en framework. Wat nog niet gekozen is, staat als "nog te kiezen".
 </Callout>
@@ -50,3 +52,88 @@ CEDA OS kiest de engineering en legt elke keuze uit in één zin.
 | --- | --- | --- |
 | README | Pitch, installatie en één werkend voorbeeld | Een eerste resultaat binnen vijf minuten. |
 | Docstrings | Op elke publieke functie | Je editor en je agent lezen mee. |
+
+## Alle bouwblokken in volgorde
+
+<Callout type="warning" title="Concept">
+  Dit is een eerste indeling van 56 blokken en nog geen besluit. De volgorde, de formulering en de plek per blok moeten nog worden bekeken en besloten. De nummers verwijzen naar de bronlijst en blijven gelijk.
+</Callout>
+
+De volgorde is die waarin CEDA OS de blokken oplevert: wat is nu het handigst om eerst te doen. Dit staat los van het niveau (Prototype tot Stabiel) van wat je met CEDA OS bouwt.
+
+<Accordions defaultValue={["fase-1"]}>
+<Accordion title="Eerst (22 blokken)" id="fase-1">
+
+| # | Blok | Inhoud |
+| --- | --- | --- |
+| 1 | Package en omgeving | `uv`, `pyproject.toml`, `uv.lock` |
+| 2 | Lint en format | Ruff, basisregels |
+| 3 | Typechecker | `py.typed` en `ty` (versie vast in `uv.lock`) |
+| 4 | Tests | pytest en doctests |
+| 5 | Taskrunner | `just check`, `test`, `lint` |
+| 6 | Repo-structuur | `src/`-layout |
+| 7 | CI | GitHub Actions, lint en test op Linux, Python 3.12 |
+| 9 | Template | `pyproject`, `just`, `AGENTS.md` |
+| 10 | Publiek oppervlak | `__init__.py` en `__all__` |
+| 11 | Datamodellen | `dataclasses` voor de kern |
+| 13 | Fouten | Eigen basisexception |
+| 15 | Logging | `getLogger(__name__)` |
+| 17 | Privacy en testdata | Alleen synthetisch, regel in `AGENTS.md` |
+| 18 | Secrets | Gitleaks in pre-commit |
+| 19 | Supply chain | `uv.lock` en `uv lock --check` |
+| 20 | Licentie | `LICENSE` (MIT of Apache-2.0, nog te kiezen) |
+| 21 | Versies en changelog | SemVer en handmatige `CHANGELOG.md` |
+| 25 | README | Pitch, installatie, één werkend voorbeeld |
+| 31 | Agent-instructies | Korte `AGENTS.md` |
+| 37 | Stabiliteitsbelofte | 0.x-beleid vastleggen |
+| 39 | Taal | Engels overal |
+| 45 | Telemetrie | Geen |
+
+</Accordion>
+<Accordion title="Daarna (24 blokken)" id="fase-2">
+
+| # | Blok | Inhoud |
+| --- | --- | --- |
+| 8 | Dev-omgeving | `requires-python` en `pathlib`, setup in README |
+| 12 | Naamgeving | Werkwoordenlijst, eenheden in parameters |
+| 14 | Configuratie | Omgevingsvariabelen `LIB_*` |
+| 22 | Deprecation-beleid | `stacklevel=2`, migratiehint, verwijdertermijn |
+| 23 | Distributie | Publiceren via CI, Trusted Publishing |
+| 24 | Eigenaarschap | CODEOWNERS, issue-templates |
+| 26 | Docs-inhoud | Core Concepts en API-referentie |
+| 27 | Docstrings | Ruff pydocstyle (Google-stijl) |
+| 32 | Guardrails en hooks | PostToolUse met ruff, `just check` bij afronden, `.env` geweigerd |
+| 33 | Gedeelde skills | CEDA OS-plugin via `.claude/settings.json` |
+| 34 | Doel en doelgroep | Brief van één pagina |
+| 35 | Distributiemodel | Licentie, geen secrets of interne paden |
+| 38 | ADR | Template en skill |
+| 40 | Testdiepte | Coverage-drempel, Hypothesis bij parsers |
+| 42 | Resilience | Timeouts en retries met backoff (bij externe I/O) |
+| 44 | Security-hardening | `SECURITY.md`, Ruff S-regels |
+| 46 | Contributie-flow | CONTRIBUTING, PR-template, groene CI als merge-eis |
+| 47 | Release-automatisering | release-please |
+| 48 | Support-beleid | Matrix Python 3.12 tot 3.15, Windows |
+| 50 | Voorbeelddata | `lib.datasets.sample()` |
+| 51 | Notebook-vriendelijk | Leesbare `__repr__`, tabelweergave |
+| 52 | Zichtbare deprecations | `FutureWarning` met migratiehint |
+| 53 | Diagnose | `--version`, `show_versions()` |
+| 55 | Plek voor vragen | Link in README, verwachte reactietijd |
+
+</Accordion>
+<Accordion title="Later (10 blokken)" id="fase-3">
+
+| # | Blok | Inhoud |
+| --- | --- | --- |
+| 16 | CLI | Dunne CLI, `--json`, framework nog te kiezen |
+| 28 | Docs-engine | Zensical en mkdocstrings, versioned docs |
+| 29 | AI-readiness | `llms.txt`, gebruikersskill |
+| 30 | Analytics | Feedbackknop, Plausible |
+| 36 | Succesmetrics | Time-to-first-success-test, kwartaalreview |
+| 41 | Performance | Benchmarks met regressie-signaal, async |
+| 43 | Extensibiliteit | Protocols, hooks, entry-points |
+| 49 | Einde van leven | Aankondigingsroute, archiefstatus |
+| 54 | Voortgang | Callback, voortgangsbalk |
+| 56 | Tabellen | pandas, Polars of Narwhals |
+
+</Accordion>
+</Accordions>
