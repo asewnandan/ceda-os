@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "cedanl": {
+      "source": {
+        "source": "github",
+        "repo": "asewnandan/ceda-os"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ceda-os@cedanl": true
+  }
+}
