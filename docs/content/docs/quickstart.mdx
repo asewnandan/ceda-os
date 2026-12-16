@@ -4,13 +4,12 @@ description: Van een lege machine naar een werkende plugin.
 icon: Rocket
 ---
 
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
 <Callout title="Work in progress">
   De plugin bevat nog alleen twee testskills. Het adres van de marketplace kan nog veranderen.
-
-  Werk je met een fork? Vervang in stap 3 `asewnandan/ceda-os` door het adres van je eigen fork.
 </Callout>
 
 Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https://platform.claude.com/)-account (API).
@@ -18,9 +17,9 @@ Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https
 <Steps>
 <Step>
 
-### Prerequisites
+### Installeer de gereedschappen
 
-Open een terminal en voer de twee blokken voor jouw systeem uit.
+Voer in een terminal de twee blokken voor jouw systeem uit.
 
 <Tabs groupId="os" items={["macOS en Linux", "Windows"]} persist>
   <Tab value="macOS en Linux">
@@ -60,21 +59,29 @@ scoop install git gh nodejs-lts pnpm uv claude-code extras/orca-ide
   </Tab>
 </Tabs>
 
-Open een nieuwe terminal en controleer het: `claude --version`. Lukt het niet? Zie de [Claude-docs](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation).
-Dit heb je dan:
+Open een nieuwe terminal en check `claude --version`. Lukt het niet? Zie de [Claude-docs](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation).
+
+<Accordions>
+<Accordion title="Wat is dit allemaal?">
 
 - [Orca](https://orca.dev): werkplek voor coding agents
 - [Claude Code](https://code.claude.com/docs): de coding agent zelf
 - [Git](https://git-scm.com): versiebeheer
 - [GitHub CLI](https://cli.github.com): GitHub vanuit je terminal
-- [Node.js](https://nodejs.org): JavaScript-runtime
-- [pnpm](https://pnpm.io): pakketbeheer voor Node.js
+- [Node.js](https://nodejs.org) en [pnpm](https://pnpm.io): JavaScript-runtime en pakketbeheer
 - [uv](https://docs.astral.sh/uv/): pakketbeheer voor Python
+
+</Accordion>
+</Accordions>
 
 </Step>
 <Step>
 
-### Start Claude Code in Orca
+### Log in en start Claude Code
+
+```bash
+gh auth login
+```
 
 Open je project in Orca, open een terminal en start `claude`. Log in via je browser.
 
@@ -88,9 +95,9 @@ Open je project in Orca, open een terminal en start `claude`. Log in via je brow
 /plugin install ceda-os@cedanl
 ```
 
-Het tweede commando opent een venster. Kies daar Install.
+Het tweede commando opent een venster: kies Install. Controleer het met `/ceda-os:setup`, Claude toont dan een tabel met je gereedschappen.
 
-Controleer het met `/ceda-os:setup`. Claude toont een tabel met je gereedschappen. De plugin staat ook in `/plugin`.
+Werk je met een fork? Vervang `asewnandan/ceda-os` door het adres van je fork.
 
 </Step>
 </Steps>
