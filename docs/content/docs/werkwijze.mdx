@@ -1,0 +1,146 @@
+---
+title: Werkwijze
+description: Hoe je met CEDA OS van idee naar product komt.
+icon: Workflow
+---
+
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+<Callout type="warning" title="Work in progress">
+  Dit is een voorstel en geen belofte. De plugin bevat alleen twee testskills. De fases en niveaus hieronder zijn het plan, de matrix laat zien wat er al is en wat nog mist.
+  Note to self: een persoonlijk voorwoord niet vergeten.
+</Callout>
+
+Een productteam in een doos: CEDA OS brengt het vak van product, UX, engineering en QA mee. Jij beslist het product. Klap open wat je wilt lezen.
+
+<Accordions defaultValue={["het-team"]}>
+<Accordion title="Het team" id="het-team">
+
+CEDA OS brengt het vak van vier rollen mee. Bij het product denkt het mee en kies jij. Bij de engineering beslist het en legt het elke keuze uit in één zin, zonder dat je om bevestiging hoeft te geven.
+
+<Cards>
+  <Card title="Product">
+    Denkt mee, jij beslist. In Idee en Leren: het probleem scherp stellen, gebruikers en aannames checken, de scope afbakenen en meten of het werkt.
+  </Card>
+  <Card title="UX en design">
+    Gedeeld. In Ontwerp: flows en schermen in het design system, zodat alles er hetzelfde uitziet en werkt.
+  </Card>
+  <Card title="Engineering">
+    Beslist en legt uit. In Ontwerp, Bouwen, Release en Beheer: architectuur, stack, bouwstenen, releases en updates.
+  </Card>
+  <Card title="QA">
+    Beslist en legt uit. In Testen: tests en een controle bij het committen die meldt wat nog mist.
+  </Card>
+</Cards>
+
+Jij beslist het product: wat je bouwt, voor wie, de scope, de flows en de schermen. Jij kent de gebruikers en het domein, dus CEDA OS vraagt je alleen om beslissingen waar jij de context voor hebt. Het vervangt geen mensen en geen verantwoordelijkheid.
+
+Dit zijn de vakken die CEDA OS gaat meebrengen. De skills bestaan nog niet; in de [matrix](#matrix) zie je wat er is.
+
+Waarom zo:
+
+- **Geen dark factory.** Jij blijft actief en beslist. CEDA OS is de expert die op het juiste moment meedenkt.
+- **Minder vragen.** Als CEDA OS alles liet bevestigen, ging het trager en kreeg je vragen waar je het antwoord niet op weet.
+- **Het vak zit erin.** Software engineering, architectuur en UX liggen vast als skelet, zodat je een product bouwt dat gebruikers kunnen vertrouwen.
+
+</Accordion>
+<Accordion title="Fases" id="fases">
+
+Elk product loopt door dezelfde zeven fases. In elke fase brengt CEDA OS vakkennis mee, op een van twee manieren: ze **beslist en legt uit** (engineering), of ze **denkt mee** terwijl jij beslist (product).
+
+| Fase | Wat het is | Vak | Modus | Wat je oplevert | Wat CEDA OS brengt |
+| --- | --- | --- | --- | --- | --- |
+| **Idee** | Wat je wilt maken en voor wie. | Product | Denkt mee | Probleemomschrijving, scope en planning | Het probleem scherp stellen, gebruikers en aannames checken, scope afbakenen. |
+| **Ontwerp** | Hoe het eruit komt te zien en in elkaar zit. | UX en design, Engineering | Gedeeld | UX-flow, schermen en een architectuurschets | UX met het design system, architectuur per producttype. |
+| **Bouwen** | De eerste werkende versie. | Engineering | Beslist en legt uit | Een werkende eerste versie | Startpunt, stack en bouwstenen, hooks. |
+| **Testen** | Weten dat het werkt. | QA | Beslist en legt uit | Tests en een testresultaat | Testskill, controle bij committen. |
+| **Release** | Het bij gebruikers brengen. | Engineering | Beslist en legt uit | Een versie met changelog | Releaseregels per niveau, changelog, versienummer. |
+| **Beheer** | Het goed houden. | Engineering | Beslist en legt uit | Bijgewerkte afhankelijkheden | Updates, afhankelijkheden, monitoring. |
+| **Leren** | Werkt het voor gebruikers? | Product | Denkt mee | Feedback en leerpunten | Feedback ophalen, meten of het waarde levert, terug naar Idee. |
+
+Leren sluit de cirkel: wat je leert, wordt je volgende Idee.
+
+Wat CEDA OS per fase brengt, is een voorstel. De skills zelf bestaan nog niet. In de [matrix](#matrix) zie je wat er is.
+
+</Accordion>
+<Accordion title="Stabiliteit" id="stabiliteit">
+
+Een fase zegt wat je doet. Het niveau zegt hoe streng. Een prototype mag een snelle hack bevatten, iets waar anderen van afhangen niet. Het niveau bepaalt hoeveel CEDA OS afdwingt.
+
+| Niveau | Wie hangt ervan af | Wat gaat er mis als het faalt |
+| --- | --- | --- |
+| **Prototype** | Alleen jij | Niets, je gooit het weg. |
+| **Experimenteel** | Jij en je team | Je team loopt vertraging op, het is snel te herstellen. |
+| **Preview** | Een beperkte groep testgebruikers | Ze raken gehinderd, maar het is te herstellen. |
+| **Stabiel** | Gebruikers buiten het team | Echte schade, bijvoorbeeld beslissingen op verkeerde cijfers. |
+
+Een prototype gooi je weg. Een experimenteel product bouw je echt, maar het is nog vroeg. Een product kan een niveau overslaan, en een stap omhoog is jouw beslissing. CEDA OS controleert of de voorwaarden van het nieuwe niveau er zijn.
+
+Wat dat per niveau betekent, als voorstel:
+
+| | Prototype | Experimenteel | Preview | Stabiel |
+| --- | --- | --- | --- | --- |
+| **Tests** | Geen, of een rooktest | Tests op de kern | Tests en CI | Volledig, met regressietests |
+| **Controle bij committen** | Linter | Linter en tests | CI verplicht | CI en review verplicht |
+| **Documentatie** | Eén regel en een badge | README met installatie | Docs en changelog | Volledige docs, migratiegids |
+| **Breaking changes** | Vrij | Vrij, in de changelog | Aangekondigd | Vooraf aangekondigd, met afbouwperiode |
+| **Data** | Alleen synthetische data | Synthetisch of geanonimiseerd | Beperkt echte data, na controle | Echte data toegestaan |
+| **Eigenaar** | Niemand | Eén naam | Eigenaar en vervanger | Eigenaar, vervanger en supportafspraak |
+
+Een uitgefaseerd product is geen niveau. Je ziet het in de [Catalogus](/docs/catalogus/repos) als archief.
+
+</Accordion>
+<Accordion title="Versienummers" id="versienummers">
+
+Het niveau staat in een label: in de README, de Catalogus en bij apps in een banner. Het versienummer zegt niet hoe rijp iets is, maar wat er veranderd is.
+
+**Libraries** volgen SemVer, in elke taal (Python, TypeScript, R): *major* bij een breaking change, *minor* bij een nieuwe feature die compatibel is, *patch* bij een bugfix.
+
+| Situatie | Nieuw nummer | Voorbeeld |
+| --- | --- | --- |
+| Prototype | Geen release | |
+| Experimenteel of Preview: bugfix | Patch | `0.3.1` naar `0.3.2` |
+| Experimenteel of Preview: feature of breaking change | Minor | `0.3.2` naar `0.4.0` |
+| Naar Stabiel | `1.0.0` | `0.9.0` naar `1.0.0` |
+| Stabiel: bugfix | Patch | `1.0.0` naar `1.0.1` |
+| Stabiel: nieuwe feature | Minor | `1.0.1` naar `1.1.0` |
+| Stabiel: breaking change | Major, na een afbouwperiode | `1.4.0` met waarschuwing, dan `2.0.0` |
+
+- **`1.0.0` is een belofte.** Vanaf dan zeg je dat de API stabiel is. Tot dan mag een minor-stap breken.
+- **Het niveau staat in het label, niet in het nummer.** Een pre-release (`1.0.0a1`) werkt voor pip en npm, maar R kent geen opt-in pre-release. Daarom gebruikt Preview gewoon `0.y.z`.
+- **De publieke API is breed:** functies, CLI-opties, bestandsformaten en schema's.
+
+**Apps** krijgen een datum als versie (CalVer), bijvoorbeeld `2026.12.0`. Een app heeft geen pre-release. Het niveau zie je in het label. Breaking changes kondig je zelf aan, want het nummer doet dat niet.
+
+</Accordion>
+<Accordion title="Matrix" id="matrix">
+
+De matrix laat zien wat CEDA OS dekt: de rijen zijn de [fases](#fases), de kolommen de [niveaus](#stabiliteit). Elke cel heeft een bron of een status.
+
+| Waarde | Betekenis |
+| --- | --- |
+| **CEDA OS** | Een skill, hook, agent of MCP uit CEDA OS dekt dit. |
+| **Team** | Een [team skill](/docs/catalogus/team-skills) dekt dit, maar zit niet in CEDA OS. |
+| **Gepland** | In ontwikkeling. |
+| **Mist** | Er is niets voor, of het hoeft niet. |
+
+| Fase | Prototype | Experimenteel | Preview | Stabiel |
+| --- | --- | --- | --- | --- |
+| **Idee** | Mist | Mist | Mist | Mist |
+| **Ontwerp** | Mist | Mist | Mist | Mist |
+| **Bouwen** | Mist | Mist | Mist | Mist |
+| **Testen** | Mist | Mist | Mist | Mist |
+| **Release** | Mist | Mist | Mist | Mist |
+| **Beheer** | Mist | Mist | Mist | Mist |
+| **Leren** | Mist | Mist | Mist | Mist |
+
+Op dit moment is geen enkele cel gevuld. De plugin heeft alleen twee testskills. Zodra er skills zijn, zie je per cel waar dat stuk op rust.
+
+Waarom een matrix:
+
+- **Zichtbaar.** Iedereen ziet wat er is en wat nog komt.
+- **Eerlijk.** Je ziet ook wat mist, niet alleen wat er wel is.
+- **Eén proces.** Builders en engineers volgen dezelfde route.
+
+</Accordion>
+</Accordions>
