@@ -9,7 +9,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
 <Callout title="Work in progress">
-  De plugin bevat nog alleen twee testskills. Het adres van de marketplace kan nog veranderen.
+  De plugin is nog klein: `about`, `setup` en een eerste `init`. Het adres van de marketplace kan nog veranderen.
 </Callout>
 
 Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https://platform.claude.com/)-account (API).
@@ -127,6 +127,19 @@ Voer deze twee commando's na elkaar in Claude Code in:
 Het tweede commando opent een venster: kies Install. Controleer het met `/ceda-os:setup`, Claude toont dan een tabel met je gereedschappen.
 
 Werk je met een fork? Vervang `asewnandan/ceda-os` door het adres van je fork.
+
+</Step>
+<Step>
+
+### Zet auto-update aan
+
+Zonder auto-update krijg je geen nieuwe versies van de plugin.
+
+1. Typ `/plugin` in Claude Code.
+2. Open **Marketplaces** en kies `cedanl`.
+3. Zet auto-update aan.
+
+Liever handmatig? Draai `/plugin marketplace update cedanl` wanneer je een nieuwe versie wilt.
 
 </Step>
 </Steps>
