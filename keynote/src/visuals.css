@@ -1,0 +1,82 @@
+:root { --bg: #0e0f12; --ink: #e9e9ea; --dim: #9a9ca3; --line: #5b5d63; --acc: #7aa2ff; }
+
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: auto; }
+body.vz { margin: 0; color: var(--ink); background: var(--bg); font-family: "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, sans-serif; }
+
+nav { position: fixed; inset: 0 0 auto 0; z-index: 10; padding: 14px 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--dim); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+nav b { font-weight: 500; }
+nav a { color: #fff; margin-left: 22px; text-decoration: none; }
+
+.track { height: 520vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.cap { position: absolute; left: 4vw; top: 9vh; max-width: 36ch; font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; opacity: 0; z-index: 2; }
+.cap small { display: block; margin-top: .6rem; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--dim); }
+
+svg text { font-family: "Helvetica Neue", Helvetica, sans-serif; fill: var(--ink); font-size: 28px; font-weight: 600; }
+svg .sm { font-size: 18px; font-weight: 400; fill: var(--dim); }
+svg .tag { font-size: 16px; font-weight: 500; fill: var(--acc); letter-spacing: .02em; }
+
+/* A */
+.tile-in, .chip, .legend, .base, .blk { opacity: 0; }
+.tile-in rect, .blk rect, .base rect { fill: #17181c; stroke: var(--ink); stroke-width: 2; }
+.tile.ook rect { stroke: var(--line); stroke-dasharray: 8 8; }
+.tile.ook text { fill: var(--dim); }
+.chip.ex { fill: var(--ink); }
+.chip.ti { fill: var(--acc); fill-opacity: 0; stroke: var(--dim); stroke-width: 2; stroke-dasharray: 4 4; }
+.base rect { fill: var(--acc); stroke: none; }
+.base text { fill: #0e0f12; }
+.blk rect { stroke: var(--acc); }
+
+/* B */
+.plate path { fill: #1b1d22; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.lbl { opacity: 0; }
+.leader { stroke: var(--line); stroke-width: 1.5; }
+.abox { opacity: 0; }
+.abox rect { fill: #17181c; stroke: var(--ink); stroke-width: 2; }
+.abox.open rect { stroke: var(--line); stroke-dasharray: 8 8; }
+.abox.core rect { fill: #243764; stroke: var(--acc); }
+.aline { stroke: var(--line); stroke-width: 2; fill: none; }
+
+/* brein (particle agent) */
+.brain { position: absolute; inset: 0; margin: auto; width: 70vh; height: 70vh; z-index: 1; }
+.brain.big { width: 84vh; height: 84vh; }
+.pa { position: absolute; inset: 0; }
+.pa-host .relative { position: relative; }
+.pa-host .absolute { position: absolute; }
+.pa-host .inset-0 { inset: 0; }
+.pa-host .h-full { height: 100%; }
+.pa-host .w-full { width: 100%; }
+.pa-host .pointer-events-none { pointer-events: none; }
+.pa-host .grid { display: grid; }
+.pa-host .place-items-center { place-items: center; }
+.pa-host .overflow-hidden { overflow: hidden; }
+.pa-host .bg-black { background: transparent; }
+.pa-host .h-\[80\%\] { height: 80%; }
+.statebox { position: absolute; right: 5vw; bottom: 12vh; max-width: 26ch; z-index: 2; opacity: 0; }
+.statebox b { display: block; font-size: 1.6rem; letter-spacing: -.01em; }
+.statebox span { display: block; margin-top: .4rem; color: var(--dim); font-size: 1rem; line-height: 1.35; }
+
+/* split-scenes (B) */
+.cell, .bx { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.cell rect, .bx rect { fill: #17181c; stroke: var(--ink); stroke-width: 2; }
+.cell.dim rect { stroke: var(--line); }
+.cell.later rect, .cell.open rect { stroke: var(--line); stroke-dasharray: 6 6; }
+.cell.hi rect { fill: #2f4a8f; stroke: var(--acc); }
+.cell.ghost rect { fill: none; stroke: var(--line); stroke-dasharray: 3 7; }
+.glabel { opacity: 0; }
+.cell text, .bx text { font-size: 24px; }
+.cell.s text, .bx.s text { font-size: 20px; }
+
+/* C */
+#c .stage { background: #35507a; }
+#stars { position: absolute; inset: 0; opacity: 0; }
+#stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.earth { fill: #0f1622; stroke: #cfd6e4; stroke-width: 2; }
+.bar1 { fill: none; stroke: var(--ink); stroke-width: 3; }
+.bar2 { fill: var(--acc); }
+.lat { stroke: #fff; stroke-width: 2; stroke-dasharray: 10 10; opacity: .6; }
+.moon { fill: #d9dbe0; }
+.crater { fill: #b6b9c1; }
