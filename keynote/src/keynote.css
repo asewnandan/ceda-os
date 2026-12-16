@@ -68,7 +68,8 @@ body.dark .blackout { opacity: 1; }
 
 /* titel */
 .title-block { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; }
-.title { margin: 0; font-size: clamp(5rem, 15.5vw, 16rem); line-height: .9; letter-spacing: -.065em; font-weight: 680; }
+.pt { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.title { margin: 0; opacity: 0; font-size: clamp(5rem, 15.5vw, 16rem); line-height: .9; letter-spacing: -.065em; font-weight: 680; }
 .title-sub { margin: 2.2rem 0 0; color: var(--dim); font-size: 14px; opacity: 0; }
 .ring, .spin { transform-box: view-box; transform-origin: 800px 450px; }
 .tick { stroke: var(--line); stroke-width: 2; opacity: 0; }

@@ -11,7 +11,7 @@
 | Akte | Beat | Min | Boodschap | Visual | Status |
 |---|---|---|---|---|---|
 | **1. Niet alleen gereedschap** | 1 Opening | 2 | Tekenen is niet alleen potlood. Film is niet alleen camera. Software is niet alleen code. | Reeks die uitzoomt | idee |
-| | 2 Het hele vak | 2 | De beste producten komen van end-to-end verbonden teams (Apple, Linear). `[needs source]` | Stations schuiven naar elkaar | idee |
+| | 2 Het hele traject | 2 | De beste producten komen uit disciplines die van begin tot eind verbonden zijn (geen bedrijfsnamen, dus geen bron nodig). | Stations schuiven naar elkaar | idee |
 | **2. Het ideale team** | 3 **Het brein** | 1 | CEDA OS = het ideale team. | **Particle agent**, groot, in rust | studie A |
 | | 4 Elke afdeling is kennis | 2,5 | Product, design, engineering, QA (plus communicatie en data): kennis, explicit of tacit, vast te zetten op één basis. Het brein krimpt naar de hoek en luistert. | Tegels, chips, basis | studie A |
 | | 5 Vier onderdelen | 1,5 | Skills, MCP, hooks, agents. Daarna keert het brein terug: "Dit is CEDA OS." | Basis splitst in vier, brein groeit terug en spreekt | studie A |
@@ -44,4 +44,4 @@ Naam "Het ideale team" (de doos blijft het beeld; het brein is nu de particle ag
 2. De particle agent heeft geen licentiekop; voor intern gebruik prima, voor extern delen eerst de bron nagaan.
 3. Beat 7: welke toestand hoort bij welke fase? Voorstel: Idee = onderzoekt, Ontwerp = denkt, Bouwen = streamt, Testen = analyseert, Release = spreekt, Beheer = controleert, Leren = leest.
 4. Case: wanneer onthullen en wie schrijft hem? Installeren in de zaal eerst testen op een schone machine.
-5. Beat 2 (Apple/Linear): geen feiten claimen zonder bron.
+5. Beat 2: geen bedrijfsnamen meer, dus geen bron nodig (besloten 2026-12-17).

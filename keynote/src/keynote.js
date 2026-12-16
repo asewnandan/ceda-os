@@ -2,7 +2,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import './keynote.css';
 import Lenis from 'lenis';
-import { animate, createTimeline, splitText, stagger, svg } from 'animejs';
+import { animate, createTimeline, createTimer, stagger, svg } from 'animejs';
 import { mountBrain } from './brain.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -52,12 +52,215 @@ const poses = (...list) => {
   return list.map(([p, k]) => [p, (prev = { ...prev, ...k })]);
 };
 
+
+// ============================================================ deeltjestitel
+// De titel is een deeltjesveld: het zwermt, trekt samen tot letters, vloeit af en toe over in de vorm van het brein, reageert op
+// de muis en stuift weg als je doorgaat. Alles wat tijd nodig heeft loopt via Anime.js; de pointer-fysica leest de timer uit.
+function particleTitle(canvas, text) {
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MORPH = false; // wacht op keuze: geen silhouet, misschien een mesh-brein
+  const state = { assemble: reduced ? 1 : 0, morph: 0, scatter: 0, glint: -1, subShow: 0, onFrame: null };
+  const P = { n: 0 };
+  const ptr = { x: -9999, y: -9999, on: false };
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+  let box = [0, 0];
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
+
+  const sample = (c, step, jitter) => {
+    const img = c.getImageData(0, 0, W, H).data;
+    const pts = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (img[(y * W + x) * 4 + 3] > 140) pts.push([x + (rnd() - 0.5) * jitter, y + (rnd() - 0.5) * jitter]);
+    return pts;
+  };
+
+  async function build() {
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    await document.fonts.load('680 200px "Geist Variable"');
+    const off = document.createElement('canvas');
+    off.width = W;
+    off.height = H;
+    const c = off.getContext('2d', { willReadFrequently: true });
+
+    // letters
+    const fs = Math.min(W * 0.2, H * 0.5);
+    c.font = `680 ${fs}px "Geist Variable", system-ui, sans-serif`;
+    const sp = -0.065 * fs;
+    const adv = [...text].map((ch) => c.measureText(ch).width);
+    const total = adv.reduce((s, v) => s + v, 0) + sp * (text.length - 1);
+    let x = (W - total) / 2;
+    const base = H / 2 + fs * 0.25;
+    c.fillStyle = '#fff';
+    [...text].forEach((ch, i) => {
+      c.fillText(ch, x, base);
+      x += adv[i] + sp;
+    });
+    box = [(W - total) / 2, (W + total) / 2];
+    const step = Math.max(3, Math.round(Math.sqrt((total * fs * 0.62 * 0.55) / 13000)));
+    const letters = sample(c, step, 1.4);
+    const n = letters.length;
+
+    // brein-silhouet: ei-hoofd, hals en schouders
+    c.clearRect(0, 0, W, H);
+    const cx = W / 2;
+    const u = H;
+    c.beginPath();
+    c.ellipse(cx, u * 0.35, u * 0.105, u * 0.128, 0, 0, Math.PI * 2);
+    c.fill();
+    c.beginPath();
+    c.moveTo(cx - u * 0.038, u * 0.4);
+    c.lineTo(cx - u * 0.038, u * 0.5);
+    c.bezierCurveTo(cx - u * 0.038, u * 0.56, cx - u * 0.24, u * 0.56, cx - u * 0.24, u * 0.76);
+    c.lineTo(cx + u * 0.24, u * 0.76);
+    c.bezierCurveTo(cx + u * 0.24, u * 0.56, cx + u * 0.038, u * 0.56, cx + u * 0.038, u * 0.5);
+    c.lineTo(cx + u * 0.038, u * 0.4);
+    c.closePath();
+    c.fill();
+    const bustAll = sample(c, 2, 1.6);
+    const bust = [];
+    for (let i = 0; i < n; i++) bust.push(bustAll[Math.floor((i / n) * bustAll.length + rnd() * (bustAll.length / n))] || bustAll[i % bustAll.length]);
+
+    // zelfde volgorde links naar rechts, zodat het overvloeien als één stroom leest
+    letters.sort((a, b) => a[0] + a[1] * 0.25 - (b[0] + b[1] * 0.25));
+    bust.sort((a, b) => a[0] + a[1] * 0.25 - (b[0] + b[1] * 0.25));
+
+    const f32 = () => new Float32Array(n);
+    Object.assign(P, {
+      n, hx: f32(), hy: f32(), bx: f32(), by: f32(), ba: f32(), sx: f32(), sy: f32(), ox: f32(), oy: f32(), vx: f32(), vy: f32(),
+      d: f32(), e: f32(), ph: f32(), sw: f32(), tx: f32(), ty: f32(), c: new Uint8Array(n),
+    });
+    for (let i = 0; i < n; i++) {
+      P.hx[i] = letters[i][0];
+      P.hy[i] = letters[i][1];
+      P.bx[i] = bust[i][0];
+      P.by[i] = bust[i][1];
+      P.ba[i] = 1 - clamp((bust[i][1] - u * 0.6) / (u * 0.16)) * 0.95;
+      const a = rnd() * Math.PI * 2;
+      const r = Math.sqrt(rnd()) * Math.max(W, H) * 0.62;
+      P.sx[i] = W / 2 + Math.cos(a) * r;
+      P.sy[i] = H / 2 + Math.sin(a) * r * 0.7;
+      P.d[i] = clamp(rnd() * 0.75 + (Math.abs(P.hx[i] - W / 2) / W) * 0.5, 0, 1);
+      P.e[i] = rnd();
+      P.ph[i] = rnd() * Math.PI * 2;
+      P.sw[i] = (rnd() - 0.5) * 2;
+      const k = rnd();
+      P.c[i] = k < 0.07 ? 1 : k < 0.11 ? 2 : 0;
+      const b = rnd() * Math.PI * 2;
+      const far = 260 + rnd() * 900;
+      P.tx[i] = Math.cos(b) * far * 0.8;
+      P.ty[i] = -Math.abs(Math.sin(b)) * far - 140;
+    }
+  }
+
+  const SPAN = 0.58;
+  const R = 150;
+  const colors = ['#f3f1ed', '#4d77ff', '#ee8a5c'];
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const draw = () => {
+    if (!P.n || state.scatter >= 1) {
+      if (state.scatter >= 1) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const t = performance.now() * 0.001;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const band = box[0] + (box[1] - box[0]) * state.glint;
+    const m = state.morph;
+    state.onFrame?.(m);
+    for (let i = 0; i < P.n; i++) {
+      const L = clamp((state.assemble - P.d[i] * SPAN) / (1 - SPAN));
+      const eo = easeOutExpo(L);
+      const Lm = ease(clamp((m - P.e[i] * 0.35) / 0.65));
+      const hx = lerp(P.hx[i], P.bx[i], Lm);
+      const hy = lerp(P.hy[i], P.by[i], Lm);
+      const bow = Math.sin(Math.PI * Lm) * 70 * P.sw[i];
+      let x = lerp(P.sx[i], hx, eo) + Math.sin(Math.PI * L) * 90 * P.sw[i] + bow;
+      let y = lerp(P.sy[i], hy, eo) + Math.sin(Math.PI * L) * 40 * P.sw[i] + bow * 0.5;
+      if (L >= 1) {
+        const dx = x + P.ox[i] - ptr.x;
+        const dy = y + P.oy[i] - ptr.y;
+        const d2 = dx * dx + dy * dy;
+        if (ptr.on && d2 < R * R) {
+          const d = Math.sqrt(d2) || 1;
+          const f = (1 - d / R) ** 2 * 11;
+          P.vx[i] += (dx / d) * f;
+          P.vy[i] += (dy / d) * f;
+        }
+        P.vx[i] += -P.ox[i] * 0.075;
+        P.vy[i] += -P.oy[i] * 0.075;
+        P.vx[i] *= 0.84;
+        P.vy[i] *= 0.84;
+        P.ox[i] += P.vx[i];
+        P.oy[i] += P.vy[i];
+        x += P.ox[i] + Math.sin(t * 0.9 + P.ph[i]) * 0.9;
+        y += P.oy[i] + Math.cos(t * 0.8 + P.ph[i]) * 0.9;
+      }
+      let alpha = (0.4 + 0.6 * eo) * lerp(1, P.ba[i], Lm);
+      let size = 1.2 + eo * 0.6;
+      if (state.scatter > 0) {
+        const Ls = clamp((state.scatter - P.e[i] * 0.5) / 0.5);
+        const es = Ls * Ls * Ls;
+        x += P.tx[i] * es;
+        y += P.ty[i] * es;
+        alpha *= 1 - Ls;
+      }
+      let col = colors[P.c[i]];
+      if (m < 0.04 && L >= 1) {
+        const g = (1 - Math.min(1, Math.abs(P.hx[i] + (P.hy[i] - H / 2) * 0.35 - band) / 110)) ** 2;
+        if (g > 0.02) {
+          size += g * 0.9;
+          if (g > 0.45) col = '#ffffff';
+        }
+      }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = col;
+      ctx.fillRect(x - size / 2, y - size / 2, size, size);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    ptr.x = e.clientX - r.left;
+    ptr.y = e.clientY - r.top;
+    ptr.on = true;
+  });
+  document.addEventListener('pointerleave', () => (ptr.on = false));
+
+  build().then(() => {
+    if (!reduced) {
+      animate(state, { assemble: [0, 1], duration: 3200, delay: 350, ease: 'inOut(2)' });
+      animate(state, { glint: [-0.15, 1.15], duration: 2000, delay: 4300, loop: true, loopDelay: 8000, ease: 'inOutQuad' });
+      // Eerst lezen, dan af en toe even brein: letters → brein → letters.
+      if (MORPH) createTimeline({ loop: true, defaults: { composition: 'none' } })
+        .add(state, { morph: [0, 1], duration: 1800, ease: 'inOutCubic' }, 7600)
+        .add(state, { morph: [1, 0], duration: 1800, ease: 'inOutCubic' }, 7600 + 1800 + 2600)
+        .add({ duration: 1 }, 7600 + 1800 + 2600 + 1800 + 5200);
+    }
+    createTimer({ duration: 1000, loop: true, onUpdate: draw });
+  });
+  let rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(build, 200);
+  });
+  return { state };
+}
+
 // ============================================================ scènes
 const DEFS = {
   // ---------------------------------------------------------- titel
   titel: {
     vh: 170,
-    stops: [[0, 'Titel', 'Welkom. Wacht tot iedereen zit, klik dan.']],
+    stops: [[0, 'Titel', 'Welkom. Wacht tot iedereen zit, klik dan. Beweeg de muis over de letters: ze reageren.']],
     brain: poses([0, { ...SIDE, o: 0, state: 'asleep' }]),
     build(root) {
       const ticks = Array.from({ length: 120 }, (_, i) => {
@@ -67,16 +270,18 @@ const DEFS = {
         return `<line class="tick${long ? ' long' : ''}" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>`;
       }).join('');
       $('.art', root).innerHTML = `<g class="ring"><g class="spin">${ticks}<path class="guide" d="${circlePath(800, 450, 352)}"/></g></g>`;
+      const field = particleTitle($('.pt', root), 'CEDA OS');
+      const sub = $('.title-sub', root);
 
-      const { chars } = splitText($('.title', root), { chars: { wrap: 'clip' } });
-      animate(chars, { y: ['115%', '0%'], duration: 1300, delay: stagger(65, { start: 250 }), ease: 'outExpo' });
-      animate($$('.tick', root), { opacity: [0, 1], duration: 500, delay: stagger(6, { start: 150 }), ease: 'linear' });
-      animate($('.title-sub', root), { opacity: [0, 1], y: [14, 0], duration: 900, delay: 1200, ease: 'outCubic' });
+      animate($$('.tick', root), { opacity: [0, 1], duration: 600, delay: stagger(7, { start: 250 }), ease: 'linear' });
+      animate(field.state, { subShow: [0, 1], duration: 1000, delay: 2300, ease: 'outCubic' });
       animate($('.spin', root), { rotate: [0, 360], duration: 200000, loop: true, ease: 'linear' });
 
       const tl = timeline()
-        .add($('.title-block', root), { y: [0, -90], opacity: [1, 0], duration: 520, ease: 'inCubic' }, 220)
+        .add($('.title-block', root), { y: [0, -90], opacity: [1, 0], duration: 360, ease: 'inCubic' }, 100)
+        .add(field.state, { scatter: [0, 1], duration: 620, ease: 'linear' }, 90)
         .add($('.ring', root), { scale: [1, 1.8], opacity: [1, 0], duration: 650, ease: 'inCubic' }, 180);
+      field.state.onFrame = (m) => (sub.style.opacity = clamp(field.state.subShow * (1 - m * 1.4)));
       return done(tl);
     },
   },
@@ -87,8 +292,8 @@ const DEFS = {
     stops: [
       [0.2, 'Potlood', 'Een potlood maakt nog geen tekening. Kijken, compositie en oefening doen dat.'],
       [0.5, 'Camera', 'Een camera maakt nog geen film. Verhaal, licht en montage wel.'],
-      [0.76, 'Code', 'En software is niet alleen code. AI schrijft code steeds beter, het vak eromheen blijft.'],
-      [0.97, 'Het vak is de rest', 'Het gereedschap is het kleine bolletje. De ring eromheen is het vak.'],
+      [0.76, 'Code', 'En software is niet alleen code. AI schrijft code steeds beter, het traject eromheen blijft.'],
+      [0.97, 'Het traject is de rest', 'Het gereedschap is het kleine bolletje. De ring eromheen is het hele traject, van probleem tot onderhoud.'],
     ],
     brain: poses([0, { ...SIDE, o: 0, state: 'asleep' }]),
     build(root) {
@@ -161,8 +366,8 @@ const DEFS = {
   vak: {
     vh: 320,
     stops: [
-      [0.2, 'Losse vakken', 'Herkenbaar: elk vak werkt op een eigen eiland.'],
-      [0.8, 'Eén team', 'De beste productbedrijven zijn van begin tot eind verbonden. Apple en Linear als voorbeeld, eigen observatie.'],
+      [0.2, 'Losse disciplines', 'Herkenbaar: elke discipline werkt op een eigen eiland.'],
+      [0.8, 'Verbonden', 'De beste producten komen uit disciplines die van begin tot eind verbonden zijn. Geen bedrijfsnamen, geen bron nodig.'],
     ],
     brain: poses([0, { ...SIDE, o: 0, state: 'asleep' }]),
     build(root) {
@@ -215,8 +420,7 @@ const DEFS = {
   kennis: {
     vh: 700,
     stops: [
-      [0.16, 'Afdelingen', 'Wij beginnen bij het productteam. Communicatie en data kunnen later.'],
-      [0.33, 'Kennis', 'Een deel staat op papier (explicit), een groot deel zit in hoofden (tacit).'],
+      [0.3, 'Kennis', 'Afdelingen verschijnen: wij beginnen bij het productteam, communicatie en data kunnen later. Een deel kennis staat op papier (explicit), een groot deel zit in hoofden (tacit).'],
       [0.52, 'Vastzetten', 'Nieuw: ook tacit kennis kun je vastzetten. Het brein schrijft mee.'],
       [0.66, 'Eén basis', 'Alles op één gedeelde basis, geen eiland per afdeling.'],
       [0.82, 'Vier onderdelen', 'Skills, MCP, hooks en agents. Het AI-deel; het fundament eromheen telt even zwaar.'],
@@ -266,7 +470,7 @@ const DEFS = {
         .add(q('.blk'), { opacity: [0, 1], y: [40, 0], duration: 90, delay: stagger(26), ease: 'outCubic' }, 700)
         .add(q('.tile-in, .chip, .legend'), { opacity: [0.28, 0], duration: 50 }, 860)
         .add(q('.base, .blk'), { opacity: [1, 0], y: [0, 40], duration: 60 }, 870);
-      caps(tl, root, [[40, 200], [215, 370], [385, 540], [555, 680], [695, 860], [890, null]]);
+      caps(tl, root, [[40, 370], [385, 540], [555, 680], [695, 860], [890, null]]);
       return done(tl);
     },
   },
@@ -305,13 +509,13 @@ const DEFS = {
   // ---------------------------------------------------------- zeven fases
   fases: (() => {
     const F = [
-      ['Idee', 'Product', 'mee', 'Het probleem scherp, gebruikers en aannames gecheckt, de scope afgebakend.', 'research'],
-      ['Ontwerp', 'UX, design en engineering', 'gedeeld', 'Flows en schermen in het design system, plus een architectuurschets.', 'thinking'],
-      ['Bouwen', 'Engineering', 'beslist', 'Startpunt, stack en bouwstenen. Hooks bewaken de basis.', 'streaming'],
-      ['Testen', 'QA', 'beslist', 'Tests, en een controle bij elke commit die meldt wat nog mist.', 'analyse'],
-      ['Release', 'Engineering', 'beslist', 'Versienummer en changelog, volgens de regels van je niveau.', 'speaking'],
-      ['Beheer', 'Engineering', 'beslist', 'Updates en afhankelijkheden bijhouden.', 'review'],
-      ['Leren', 'Product', 'mee', 'Feedback ophalen en meten of het waarde levert.', 'listening'],
+      ['Idee', 'Product', 'mee', 'Het probleem scherp, gebruikers en aannames gecheckt, de scope afgebakend.', 'research', 'welk probleem het waard is'],
+      ['Ontwerp', 'UX, design en engineering', 'gedeeld', 'Flows en schermen in het design system, plus een architectuurschets.', 'thinking', 'welke richting het wordt'],
+      ['Bouwen', 'Engineering', 'beslist', 'Startpunt, stack en bouwstenen. Hooks bewaken de basis.', 'streaming', 'welke wijziging erin gaat'],
+      ['Testen', 'QA', 'beslist', 'Tests, en een controle bij elke commit die meldt wat nog mist.', 'analyse', 'wat goed genoeg is'],
+      ['Release', 'Engineering', 'beslist', 'Versienummer en changelog, volgens de regels van je niveau.', 'speaking', 'of het live gaat'],
+      ['Beheer', 'Engineering', 'beslist', 'Updates en afhankelijkheden bijhouden.', 'review', 'welke update erin gaat'],
+      ['Leren', 'Product', 'mee', 'Feedback ophalen en meten of het waarde levert.', 'listening', 'wat het volgende idee wordt'],
     ];
     const MODE = { mee: ['Denkt mee, jij beslist', 'or'], beslist: ['Beslist en legt uit', ''], gedeeld: ['Gedeeld: denkt mee en beslist', 'mix'] };
     const T = F.map((_, k) => 150 + k * 105);
@@ -375,12 +579,13 @@ const DEFS = {
           if (k === cur) return;
           cur = k;
           if (k < 0) return;
-          const [n, vak, m, body] = F[k];
+          const [n, vak, m, body, , jij] = F[k];
           $('.panel-step', panel).textContent = `fase ${k + 1} van 7`;
           $('.panel-title', panel).textContent = n;
           $('.panel-mode i', panel).className = MODE[m][1];
           $('.panel-mode span', panel).textContent = `${vak}. ${MODE[m][0]}`;
           $('.panel-body', panel).textContent = body;
+          $('.panel-body2', panel).innerHTML = `Jij beslist <b>${jij}</b>.`;
           swapIn(panel);
         };
         return done(tl, tick);
@@ -920,6 +1125,12 @@ function runDeck() {
   layout();
   update(scrollY);
   window.__keynote = { go, stops, scenes, lenis };
+  const jump = new URLSearchParams(location.search).get('stop');
+  if (jump !== null) {
+    const y = stops[clamp(Number(jump), 0, stops.length - 1)].y;
+    lenis.scrollTo(y, { immediate: true, force: true });
+    document.body.classList.add('started');
+  }
 }
 
 if (new URLSearchParams(location.search).has('presenter')) runPresenter();
