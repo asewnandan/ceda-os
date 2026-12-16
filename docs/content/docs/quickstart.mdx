@@ -14,42 +14,54 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
 Je hebt Claude Pro, Max, Team of Enterprise nodig, of een [Claude Console](https://platform.claude.com/)-account (API).
 
-<Steps>
-<Step>
+<Accordions>
+<Accordion title="Stap 0 (optioneel): Homebrew of Scoop installeren" id="stap-0">
 
-### Installeer de gereedschappen
-
-Voer in een terminal de twee blokken voor jouw systeem uit.
+Heb je Homebrew (macOS en Linux) of Scoop (Windows) al? Sla dit over.
 
 <Tabs groupId="os" items={["macOS en Linux", "Windows"]} persist>
   <Tab value="macOS en Linux">
-
-[Homebrew](https://brew.sh), sla over als je het al hebt:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Volg de "Next steps" van Homebrew en open een nieuwe terminal. Dan de rest:
-
-```bash
-brew install git gh node pnpm uv
-curl -fsSL https://claude.ai/install.sh | bash
-brew install --cask stablyai/orca/orca
-# Werkt dit niet (Linux)? Download Orca via https://orca.dev/docs/install
-```
+Volg de "Next steps" van Homebrew en open een nieuwe terminal.
 
   </Tab>
   <Tab value="Windows">
-
-[Scoop](https://scoop.sh), sla over als je het al hebt:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 ```
 
-Dan de rest:
+Open daarna een nieuwe terminal.
+
+  </Tab>
+</Tabs>
+
+</Accordion>
+</Accordions>
+
+<Steps>
+<Step>
+
+### Installeer de gereedschappen
+
+<Tabs groupId="os" items={["macOS en Linux", "Windows"]} persist>
+  <Tab value="macOS en Linux">
+
+```bash
+brew install git gh node pnpm uv
+curl -fsSL https://claude.ai/install.sh | bash
+brew install --cask stablyai/orca/orca
+```
+
+Lukt Orca niet (Linux)? Download het via [orca.dev](https://orca.dev/docs/install).
+
+  </Tab>
+  <Tab value="Windows">
 
 ```powershell
 scoop bucket add extras
@@ -77,21 +89,39 @@ Open een nieuwe terminal en check `claude --version`. Lukt het niet? Zie de [Cla
 </Step>
 <Step>
 
-### Log in en start Claude Code
+### Log in bij GitHub
 
 ```bash
 gh auth login
 ```
 
-Open je project in Orca, open een terminal en start `claude`. Log in via je browser.
+Volg de vragen in je terminal.
+
+</Step>
+<Step>
+
+### Start Claude Code
+
+Open je project in Orca, open een terminal en start `claude`:
+
+```bash
+claude
+```
+
+Log in met je Claude-account via je browser.
 
 </Step>
 <Step>
 
 ### Installeer de plugin
 
+Voer deze twee commando's na elkaar in Claude Code in:
+
 ```
 /plugin marketplace add asewnandan/ceda-os
+```
+
+```
 /plugin install ceda-os@cedanl
 ```
 
