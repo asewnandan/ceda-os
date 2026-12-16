@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mesh-brein · voorbeeld</title>
+  <style>
+    :root { --ground: #0f1013; --ink: #edebe7; --dim: #8d8e95; --line: #34353b; --blauw: #4d77ff; --oranje: #ee8a5c; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .head { position: fixed; left: 6vw; top: 8vh; z-index: 2; max-width: 30ch; }
+    .head h1 { margin: 0; font-size: clamp(1.8rem, 3vw, 3rem); letter-spacing: -.035em; font-weight: 620; line-height: 1.04; }
+    .head p { margin: .9rem 0 0; color: var(--dim); font-size: 1rem; line-height: 1.45; }
+    .modes { position: fixed; left: 6vw; bottom: 8vh; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; }
+    .modes button { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .25s, border-color .25s; }
+    .modes button:hover { border-color: var(--dim); }
+    .modes button[aria-pressed="true"] { background: var(--ink); color: #0f1013; border-color: var(--ink); }
+    .modes button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
+    .read { position: fixed; right: 6vw; bottom: 8vh; z-index: 2; text-align: right; font: 12px 'Geist Mono Variable', ui-monospace, monospace; color: var(--dim); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="head"><h1>Mesh-brein</h1><p>Los voorbeeld, nog niet in de keynote. Beweeg de muis om te kantelen.</p></div>
+  <div class="modes" role="group" aria-label="Toestand">
+    <button data-mode="rust" aria-pressed="true">Rust</button>
+    <button data-mode="denkt" aria-pressed="false">Denkt</button>
+    <button data-mode="leest" aria-pressed="false">Leest</button>
+    <button data-mode="samen" aria-pressed="false">Samen</button>
+  </div>
+  <div class="read" id="read"></div>
+  <script type="module" src="/src/brainmesh.js"></script>
+</body>
+</html>
