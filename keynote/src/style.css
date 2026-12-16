@@ -1,0 +1,50 @@
+:root {
+  --bg: #0b0d12;
+  --fg: #f4f5f7;
+  --muted: #9aa3b2;
+  --blue: #3D68EC;
+  --orange: #DD784B;
+  --green: #00AF81;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Geist, system-ui, sans-serif; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+.hero, .outro {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+h1 { font-size: clamp(4rem, 14vw, 12rem); letter-spacing: -0.05em; line-height: 1; margin: 0; }
+.lead { color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.6rem); margin-top: 1.5rem; opacity: 0; }
+.hint { position: absolute; bottom: 2rem; left: 0; right: 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+.stage { height: 100vh; position: relative; overflow: hidden; }
+.stage canvas { width: 100%; height: 100%; display: block; }
+.cap {
+  position: absolute; left: 6vw; bottom: 10vh; max-width: 26ch;
+  font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; opacity: 0;
+}
+.cap small { display: block; color: var(--muted); font-size: 1rem; letter-spacing: 0; margin-top: .75rem; }
+
+.props { padding: 20vh 6vw; }
+.props h2 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.03em; margin: 0 0 3rem; max-width: 18ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.card { border: 1px solid #232838; border-radius: 16px; padding: 1.75rem; background: #11141c; opacity: 0; }
+.card i { display: block; width: 12px; height: 12px; border-radius: 50%; margin-bottom: 1.25rem; }
+.card h3 { margin: 0 0 .5rem; font-size: 1.4rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.outro h2 { font-size: clamp(2.5rem, 7vw, 6rem); letter-spacing: -0.04em; margin: 0; }
+
+/* reveal.js overrides */
+.reveal { font-family: Geist, system-ui, sans-serif; }
+.reveal h1, .reveal h2 { text-transform: none; letter-spacing: -0.03em; }
+.reveal .lead { opacity: 1; }
+.reveal .box { background: #11141c; border: 1px solid #232838; border-radius: 16px; padding: 1.5rem 2rem; }
+.reveal canvas.converge { width: 1100px; height: 560px; }
