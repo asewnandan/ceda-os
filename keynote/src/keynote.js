@@ -6,6 +6,7 @@ import { animate, createTimeline, createTimer, stagger, svg } from 'animejs';
 import { mountBrain } from './brain.js';
 import { createMeshBrain } from './meshbrain.js';
 import { mountSpline } from './spline.js';
+import { mountRobot } from './robot.js';
 import smaakImg from './assets/smaak-stone-house.webp';
 
 // Publieke preview-bundle van het 21st.dev-component (dezelfde die de 21st-pagina zelf in een iframe laadt).
@@ -46,6 +47,31 @@ const drawable = (sel) => {
 };
 const swapIn = (el) => animate([...el.children], { opacity: [0, 1], y: [12, 0], duration: 420, delay: stagger(45), ease: 'outCubic' });
 
+// Haarlijnstijl van het mesh-brein in SVG: knopen, elk verbonden met zijn k dichtste buren.
+const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const blob = (cx, cy, r, n, seed, sy = 0.8) => {
+  const rnd = seeded(seed);
+  return Array.from({ length: n }, () => {
+    const a = rnd() * Math.PI * 2;
+    const d = Math.sqrt(rnd()) * r;
+    return [cx + Math.cos(a) * d, cy + Math.sin(a) * d * sy];
+  });
+};
+const hairlines = (pts, k = 3) => {
+  const seen = new Set();
+  let out = '';
+  pts.forEach(([x, y], i) => {
+    pts.map(([x2, y2], j) => [j, (x2 - x) ** 2 + (y2 - y) ** 2]).filter(([j]) => j !== i).sort((a, b) => a[1] - b[1]).slice(0, k).forEach(([j]) => {
+      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      out += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}"/>`;
+    });
+  });
+  return out;
+};
+const knots = (pts, cls = (i) => '') => pts.map(([x, y], i) => `<circle class="kd ${cls(i)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>`).join('');
+
 // Poses van het brein: x/y als fractie van het scherm vanaf het midden, s = schaal, o = zichtbaarheid.
 const SIDE = { x: 0.14, y: 0.02, s: 0.86 };
 const CORNER = { x: 0.4, y: -0.33, s: 0.26 };
@@ -58,6 +84,61 @@ const poses = (...list) => {
   return list.map(([p, k]) => [p, (prev = { ...prev, ...k })]);
 };
 
+
+// ============================================================ bomen (library, app)
+// Wortel → onderdelen → bouwblokken (namen uit de docs), daarna het hele aantal als haarlijnnet.
+// Een blok met '|open' is nog niet gekozen en krijgt een open rondje.
+function treeArt({ root, parts, total, grow, legend = false }) {
+  const RX = 190;
+  const RY = 560;
+  const PX = 520;
+  const LX = 840;
+  const leaves = parts.flatMap(([, ls], pi) => ls.map((l) => [pi, ...l.split('|')]));
+  const step = Math.min(64, 540 / Math.max(1, leaves.length - 1));
+  const top = 560 - (step * (leaves.length - 1)) / 2;
+  const ly = leaves.map((_, i) => top + i * step);
+  const py = parts.map(([, ls], pi) => {
+    const ys = ly.filter((_, i) => leaves[i][0] === pi);
+    return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0;
+  });
+  if (parts.some(([, ls]) => !ls.length)) parts.forEach((_, pi) => (py[pi] = 560 + (pi - (parts.length - 1) / 2) * 180));
+  const curve = (x1, y1, x2, y2) => `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+  const cl = blob(1340, 580, 150, total, 91, 1.5);
+  const extra = blob(1340, 580, 230, grow * 5, 57, 1.4).filter(([x, y]) => Math.hypot(x - 1340, (y - 580) / 1.5) > 165).slice(0, grow);
+  const named = leaves.length;
+  return `
+    <g class="tr-tree">
+      ${parts.map((_, pi) => `<path class="tr-e1 p${pi}" d="${curve(RX, RY, PX, py[pi])}"/>`).join('')}
+      ${leaves.map(([pi], i) => `<path class="tr-e2" d="${curve(PX, py[pi], LX, ly[i])}"/>`).join('')}
+      <g class="tr-root"><circle class="kd big" cx="${RX}" cy="${RY}" r="9"/><circle class="tr-ring" cx="${RX}" cy="${RY}" r="22"/><text x="${RX}" y="${RY - 40}" text-anchor="middle">${root}</text></g>
+      ${parts.map(([n], pi) => `<g class="tr-part p${pi}"><circle class="kd" cx="${PX}" cy="${py[pi]}" r="6"/><text class="tr-pl" x="${PX + 16}" y="${py[pi] - 12}">${n}</text></g>`).join('')}
+      ${leaves.map(([, n, st], i) => `<g class="tr-leaf${st ? ' open' : ''}"><circle class="kd" cx="${LX}" cy="${ly[i]}" r="4.5"/><text class="tr-ll" x="${LX + 16}" y="${ly[i] + 6}">${n}</text></g>`).join('')}
+      ${legend ? `<g class="tr-legend"><circle class="kd open-d" cx="${LX}" cy="${ly[0] - 52}" r="4.5"/><text class="mono" x="${LX + 16}" y="${ly[0] - 47}">nog te kiezen</text></g>` : ''}
+    </g>
+    <g class="tr-cl">
+      <g class="hl">${hairlines(cl)}</g>
+      ${knots(cl, (i) => (i < named ? 'hi' : 'dim'))}
+      <g class="hl tr-grow">${extra.map(([x, y]) => {
+        const [nx, ny] = cl.reduce((m, c) => ((c[0] - x) ** 2 + (c[1] - y) ** 2 < (m[0] - x) ** 2 + (m[1] - y) ** 2 ? c : m));
+        return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/>`;
+      }).join('')}</g>
+      ${knots(extra, () => 'or')}
+      <text class="mono tr-count" x="1340" y="300" text-anchor="middle">${total} bouwblokken</text>
+    </g>`;
+}
+
+function treeTimeline(q, [t1, t2, t3, t4]) {
+  return timeline()
+    .add(q('.tr-root'), { opacity: [0, 1], duration: 60 }, t1)
+    .add(drawable(q('.tr-e1')), { draw: ['0 0', '0 1'], duration: 80, delay: stagger(10), ease: 'outCubic' }, t2)
+    .add(q('.tr-part'), { opacity: [0, 1], duration: 50, delay: stagger(15) }, t2 + 50)
+    .add(drawable(q('.tr-e2')), { draw: ['0 0', '0 1'], duration: 90, delay: stagger(4), ease: 'outCubic' }, t3)
+    .add(q('.tr-leaf'), { opacity: [0, 1], duration: 50, delay: stagger(6) }, t3 + 40)
+    .add(q('.tr-tree'), { opacity: [1, 0.35], duration: 50 }, t4 - 10)
+    .add(q('.tr-cl .hl:not(.tr-grow), .tr-cl .kd:not(.or)'), { opacity: [0, 1], duration: 60, delay: stagger(0.8) }, t4)
+    .add(q('.tr-count'), { opacity: [0, 1], duration: 40 }, t4 + 40)
+    .add(q('.tr-cl .or, .tr-grow'), { opacity: [0, 1], scale: [0.3, 1], duration: 50, delay: stagger(10), ease: 'outBack' }, t4 + 90);
+}
 
 // ============================================================ scènes
 const DEFS = {
@@ -83,30 +164,52 @@ const DEFS = {
     vh: 460,
     stops: [
       [0.2, 'Smaak', 'Je ziet meteen wat goed, mooi of prettig is. Dat kon je altijd al. Voorbeeld: Stone House Scroll Hero van systra.tools, live in een iframe. Klik “Open scène” voor volledig scherm en scroll erdoorheen; Esc brengt je terug op deze slide. Zonder internet staat er een vaste afbeelding.'],
-      [0.5, 'De kloof', 'Taste-skill gap (Ira Glass): je smaak is er, je werk haalt hem nog niet. Het brein is ijl: lichtgevend is wat je nu kunt, de schim is wat je ziet dat het moet zijn.'],
-      [0.76, 'Kennis vastleggen', 'Mijn overtuiging, geen bewezen feit: explicit en tacit kennis vastleggen, plus AI, dicht de kloof sneller. AI alleen niet.'],
+      [0.45, 'De kloof', 'Taste-skill gap (Ira Glass): je smaak ligt hoog, wat je kunt groeit langzaam. De ruimte ertussen is de kloof.'],
+      [0.64, 'Kennis vastleggen', 'Mijn overtuiging, geen bewezen feit: met vastgelegde explicit en tacit kennis, plus AI, stijgt de lijn veel sneller. AI alleen niet.'],
+      [0.76, 'Het brein', 'Daar komt die kennis samen: in één brein.'],
       [0.97, 'Onder elk vak een ijsberg', 'Voor de beste versie van een onderdeel heb je de hele diepte nodig. Daarom is software niet alleen code.'],
     ],
     brain: poses(
-      [0, { ...SIDE, o: 0, state: 'asleep', d: 0.18 }],
-      [0.3, { o: 0 }],
-      [0.4, { o: 1, state: 'idle' }],
-      [0.55, { d: 0.18 }],
-      [0.74, { d: 1, state: 'thinking' }],
-      [0.86, { state: 'idle' }],
-      [0.89, { o: 0 }],
+      [0, { ...SIDE, o: 0, state: 'asleep', d: 0.25 }],
+      [0.7, { o: 0 }],
+      [0.745, { o: 1, d: 1, state: 'thinking' }],
+      [0.775, { o: 1, state: 'idle' }],
+      [0.795, { o: 0 }],
     ),
     build(root) {
       const q = (s) => `#gereedschap ${s}`;
+      // De kloof: smaak ligt vlak en hoog, kunnen stijgt langzaam; met vastgelegde kennis stijgt hij snel.
+      const X0 = 840;
+      const X1 = 1480;
+      const YS = 380;
+      const YB = 780;
+      const kunnen = (u) => YB - 200 * u ** 1.5;
+      const snel = (u) => YB - (YB - YS) * (1 - (1 - Math.min(1, u / 0.6)) ** 2);
+      const line = (f) => Array.from({ length: 49 }, (_, i) => `${i ? 'L' : 'M'}${(X0 + ((X1 - X0) * i) / 48).toFixed(1)} ${f(i / 48).toFixed(1)}`).join(' ');
+      let dots = '';
+      for (let x = X0 + 24; x < X1 - 6; x += 26) {
+        const u = (x - X0) / (X1 - X0);
+        for (let y = YS + 18; y < kunnen(u) - 12; y += 26) dots += `<circle class="gd${y > snel(u) + 6 ? ' gw' : ''}" cx="${x}" cy="${y}" r="2.2"/>`;
+      }
       $('.art', root).innerHTML = `
         <text class="mono g-card" x="760" y="136">smaak in de praktijk: Stone House Scroll Hero · systra.tools (via 21st.dev)</text>
-        <g class="g-legend">
-          <circle cx="840" cy="810" r="6" style="fill:var(--ink)"/><text class="sm" x="858" y="816">wat je nu kunt</text>
-          <circle cx="1100" cy="810" r="6" style="fill:var(--ink);opacity:.22"/><text class="sm" x="1118" y="816">wat je ziet dat het moet zijn</text>
+        <g class="g-chart">
+          <path class="g-axis" d="M${X0} ${YS - 50} V${YB} H${X1}"/>
+          <text class="mono g-ax" x="${X0 - 14}" y="${YS - 60}" text-anchor="end">niveau</text>
+          <text class="mono g-ax" x="${X1}" y="${YB + 32}" text-anchor="end">tijd</text>
+          <g class="g-dots">${dots}</g>
+          <path class="g-smaak" d="M${X0} ${YS} H${X1}"/>
+          <path class="g-kunnen" d="${line(kunnen)}"/>
+          <path class="g-snel" d="${line(snel)}"/>
+          <text class="g-l g-l1" x="${X0 + 10}" y="${YS - 16}">smaak</text>
+          <text class="g-l g-l2" x="${X1}" y="${kunnen(1) - 16}" text-anchor="end">wat je kunt</text>
+          <text class="mono g-l g-l3" x="${(X0 + X1) / 2 + 60}" y="${(YS + kunnen(0.6)) / 2 + 5}" text-anchor="middle">de kloof</text>
+          <text class="g-l g-l4" x="${X1}" y="${YS - 16}" text-anchor="end">met vastgelegde kennis</text>
         </g>
-        <text class="g-know" x="1010" y="760" text-anchor="middle">explicit en tacit kennis</text>
+        <text class="g-know" x="1024" y="760" text-anchor="middle">explicit en tacit kennis, in één brein</text>
         <text class="mono g-ice-lab" x="780" y="300" text-anchor="end">wat je ziet</text>
         <text class="mono g-ice-lab" x="780" y="345" text-anchor="end">wat eronder zit</text>`;
+      const [smaakL, kunnenL, snelL] = [drawable(q('.g-smaak')), drawable(q('.g-kunnen')), drawable(q('.g-snel'))];
       const ice = document.createElement('canvas');
       ice.className = 'ice';
       ice.setAttribute('aria-hidden', 'true');
@@ -138,50 +241,87 @@ const DEFS = {
         .add(spline, { opacity: [0, 1], y: [30, 0], duration: 70, ease: 'outCubic' }, 90)
         .add(q('.g-card'), { opacity: [0, 1], duration: 40 }, 150)
         .add([spline, q('.g-card')], { opacity: [1, 0], duration: 40 }, 250)
-        .add(q('.g-legend'), { opacity: [0, 1], duration: 40 }, 400)
-        .add(q('.g-legend'), { opacity: [1, 0], duration: 40 }, 540)
-        .add(q('.g-know'), { opacity: [0, 1], duration: 50 }, 600)
-        .add(q('.g-know'), { opacity: [1, 0], duration: 40 }, 770)
-        .add(ice, { opacity: [0, 1], duration: 50 }, 800)
-        .add(q('.g-ice-lab'), { opacity: [0, 1], duration: 40 }, 840);
-      caps(tl, root, [[20, 260], [290, 520], [550, 770], [800, null]]);
+        .add(q('.g-axis, .g-ax'), { opacity: [0, 1], duration: 40 }, 290)
+        .add(smaakL, { draw: ['0 0', '0 1'], duration: 70, ease: 'inOut(2)' }, 300)
+        .add(q('.g-l1'), { opacity: [0, 1], duration: 30 }, 340)
+        .add(kunnenL, { draw: ['0 0', '0 1'], duration: 90, ease: 'inOut(2)' }, 340)
+        .add(q('.g-l2'), { opacity: [0, 1], duration: 30 }, 410)
+        .add(q('.gd'), { opacity: [0, 0.55], duration: 40, delay: stagger(0.08) }, 410)
+        .add(q('.g-l3'), { opacity: [0, 1], duration: 30 }, 440)
+        .add(q('.g-l3'), { opacity: [1, 0], duration: 30 }, 550)
+        .add(q('.g-kunnen, .g-l2'), { opacity: [1, 0.3], duration: 50 }, 555)
+        .add(snelL, { draw: ['0 0', '0 1'], duration: 80, ease: 'inOut(2)' }, 555)
+        .add(q('.gw'), { opacity: [0.55, 0], duration: 30, delay: stagger(0.15) }, 560)
+        .add(q('.g-l4'), { opacity: [0, 1], duration: 30 }, 610)
+        .add(q('.g-chart'), { opacity: [1, 0], duration: 35 }, 690)
+        .add(q('.g-know'), { opacity: [0, 1], duration: 40 }, 735)
+        .add(q('.g-know'), { opacity: [1, 0], duration: 25 }, 775)
+        .add(ice, { opacity: [0, 1], duration: 50 }, 810)
+        .add(q('.g-ice-lab'), { opacity: [0, 1], duration: 40 }, 850);
+      caps(tl, root, [[20, 260], [290, 520], [550, 790], [810, null]]);
       return done(tl, (t) => (spline.style.pointerEvents = t > 150 && t < 250 ? 'auto' : 'none'));
     },
   },
 
   // ---------------------------------------------------------- het hele vak
-  vak: {
-    vh: 320,
-    stops: [
-      [0.2, 'Losse disciplines', 'Herkenbaar: elke discipline werkt op een eigen eiland.'],
-      [0.8, 'Verbonden', 'De beste producten komen uit disciplines die van begin tot eind verbonden zijn. Geen bedrijfsnamen, geen bron nodig.'],
-    ],
-    brain: poses([0, { ...SIDE, o: 0, state: 'asleep' }]),
-    build(root) {
-      const q = (s) => `#vak ${s}`;
-      const N = [['Product', 1000, 310, 560, 400], ['Design', 1230, 540, 1430, 300], ['Engineering', 1000, 770, 1400, 770], ['QA', 770, 540, 640, 740]];
-      $('.art', root).innerHTML = `
-        ${N.map(([, , , sx, sy]) => `<rect class="wall" x="${sx - 105}" y="${sy - 105}" width="210" height="210" rx="18"/>`).join('')}
-        <path class="loop" d="${circlePath(1000, 540, 230)}"/>
-        <g class="flow">${[0, 120, 240].map((a) => { const [x, y] = polar(1000, 540, 230, a - 90); return `<circle class="fd" cx="${x}" cy="${y}" r="7"/>`; }).join('')}</g>
-        ${N.map(([n, cx, cy, sx, sy]) => `<g class="node" data-dx="${sx - cx}" data-dy="${sy - cy}"><circle cx="${cx}" cy="${cy}" r="76"/><circle class="on" cx="${cx}" cy="${cy}" r="76"/><text x="${cx}" y="${cy + 8}" text-anchor="middle">${n}</text></g>`).join('')}`;
-      const loop = drawable(q('.loop'));
-      animate(q('.flow'), { rotate: [0, 360], duration: 9000, loop: true, ease: 'linear' });
-
-      const dx = (el) => +el.dataset.dx;
-      const dy = (el) => +el.dataset.dy;
-      const tl = timeline()
-        .add(q('.wall'), { opacity: [0, 1], duration: 80, delay: stagger(20) }, 20)
-        .add(q('.node'), { opacity: [0, 1], x: (el) => [dx(el), dx(el)], y: (el) => [dy(el), dy(el)], scale: [0.6, 1], duration: 90, delay: stagger(20), ease: 'outBack' }, 30)
-        .add(q('.wall'), { opacity: [1, 0], duration: 60 }, 380)
-        .add(q('.node'), { x: (el) => [dx(el), 0], y: (el) => [dy(el), 0], duration: 190, delay: stagger(12), ease: 'inOutCubic' }, 390)
-        .add(loop, { draw: ['0 0', '0 1'], duration: 160, ease: 'inOut(2)' }, 560)
-        .add(q('.node .on'), { opacity: [0, 1], duration: 60, delay: stagger(30) }, 600)
-        .add(q('.fd'), { opacity: [0, 1], duration: 50 }, 700);
-      caps(tl, root, [[20, 330], [390, null]]);
-      return done(tl);
-    },
-  },
+  vak: (() => {
+    // Middelpunt van het brein in deze scène (pose VAK), in viewBox-eenheden.
+    const VAK = { x: 0.22, y: 0.04, s: 0.8 };
+    const BX = 800 + VAK.x * 1600;
+    const BY = 450 + VAK.y * 900;
+    const DEPT = [['Product', 220, 500], ['Design', 500, 410], ['Engineering', 300, 720], ['QA', 620, 640]];
+    const PEOPLE = Array.from({ length: 10 }, (_, i) => {
+      const a = (i / 10) * Math.PI * 2 + 0.3;
+      return [BX + Math.cos(a) * 390, BY + Math.sin(a) * 330, BX + Math.cos(a) * 200, BY + Math.sin(a) * 135];
+    });
+    return {
+      vh: 380,
+      stops: [
+        [0.2, 'Elke afdeling', 'Elke afdeling heeft eigen kennis. De vier zijn een voorbeeld; communicatie of data kan net zo goed.'],
+        [0.55, 'Eén brein', 'Die kennis leggen we vast in één brein: wat op papier staat en wat in hoofden zit.'],
+        [0.85, 'Iedereen', 'Daarna gebruikt iedereen in het bedrijf het automatisch, in het werk dat ze al doen.'],
+      ],
+      brain: poses(
+        [0, { ...VAK, o: 0, state: 'asleep', d: 0.2 }],
+        [0.36, { o: 0 }],
+        [0.44, { o: 1, state: 'listening' }],
+        [0.47, { d: 0.2 }],
+        [0.6, { d: 1, state: 'thinking' }],
+        [0.66, { state: 'speaking' }],
+        [0.9, { ...VAK }],
+        [1, { ...SIDE, state: 'idle' }],
+      ),
+      build(root) {
+        const q = (s) => `#vak ${s}`;
+        $('.art', root).innerHTML = `
+          ${DEPT.map(([n, x, y], i) => {
+            const pts = blob(x, y, 96, 34, 31 + i * 17);
+            return `<g class="dept" data-dx="${BX - x}" data-dy="${BY - y}"><g class="hl">${hairlines(pts)}</g>${knots(pts, (k) => (k === 3 ? 'bl' : k === 7 ? 'or' : ''))}<text class="dept-l" x="${x}" y="${y + 112}" text-anchor="middle">${n}</text></g>`;
+          }).join('')}
+          <g class="people">
+            ${PEOPLE.map(([x, y, ex, ey]) => `<path class="pl" d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}
+            ${PEOPLE.map(([x, y]) => `<g class="pp"><circle class="pp-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><circle class="kd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/></g>`).join('')}
+          </g>`;
+        const links = drawable(q('.pl'));
+        const tl = timeline()
+          .add(q('.dept'), { opacity: [0, 1], scale: [0.7, 1], duration: 80, delay: stagger(25), ease: 'outCubic' }, 30)
+          .add(q('.dept'), {
+            x: (el) => [0, +el.dataset.dx],
+            y: (el) => [0, +el.dataset.dy],
+            scale: [1, 0.25],
+            opacity: [1, 0],
+            duration: 170,
+            delay: stagger(30),
+            ease: 'inOutCubic',
+          }, 400)
+          .add(links, { draw: ['0 0', '0 1'], duration: 90, delay: stagger(8), ease: 'outCubic' }, 670)
+          .add(q('.pp'), { opacity: [0, 1], scale: [0.4, 1], duration: 50, delay: stagger(8), ease: 'outBack' }, 720)
+          .add(q('.people'), { opacity: [1, 0], duration: 40 }, 895);
+        caps(tl, root, [[20, 330], [380, 630], [660, null]]);
+        return done(tl);
+      },
+    };
+  })(),
 
   // ---------------------------------------------------------- het brein
   brein: {
@@ -191,10 +331,8 @@ const DEFS = {
       [0.78, 'Het ideale team', 'Het wordt wakker zodra je begint. Product, design, engineering en QA, altijd bij de hand.'],
     ],
     brain: poses(
-      [0, { ...SIDE, o: 0, state: 'asleep' }],
-      [0.14, { o: 0.75 }],
-      [0.46, { o: 1 }],
-      [0.5, { state: 'idle' }],
+      [0, { ...SIDE, o: 1, state: 'idle' }],
+      [0.5, { state: 'listening' }],
     ),
     build(root) {
       const tl = timeline();
@@ -482,40 +620,26 @@ const DEFS = {
     vh: 460,
     stops: [
       [0.1, 'Een library', 'Een library is logica zonder scherm, los van elk framework.'],
-      [0.4, 'Vijf onderdelen', 'Bouwen en kwaliteit, API-ontwerp, data en veiligheid, uitbrengen, documentatie.'],
-      [0.82, '56 bouwblokken', 'Uit de docs, in drie golven. Concept: volgorde en indeling zijn nog niet besloten.'],
-      [0.98, 'Groeit mee', 'Elke les wordt een nieuw blok. Daarom wordt de plugin geüpdatet.'],
+      [0.4, 'Vijf onderdelen', 'Bouwen en kwaliteit, ontwerp van de API, data en veiligheid, uitbrengen, documentatie.'],
+      [0.75, 'Bouwblokken', 'Per onderdeel de blokken uit de docs, elk met een keuze en een reden.'],
+      [0.98, '56 en groeit mee', 'In totaal 56 blokken. Elke les wordt een nieuw blok (oranje). Daarom wordt de plugin geüpdatet.'],
     ],
     brain: poses([0, { ...CORNER, o: 1, state: 'asleep' }], [0.06, { state: 'reading' }]),
     build(root) {
       const q = (s) => `#library ${s}`;
-      const cell = (cls, x, y, w, h, inner = '') =>
-        `<g class="cell ${cls}" data-cx="${x + w / 2}" data-cy="${y + h / 2}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${inner}</g>`;
-      const LAYERS = [['Bouwen en', 'kwaliteit'], ['API-ontwerp'], ['Data en', 'veiligheid'], ['Uitbrengen'], ['Documentatie']];
-      const WAVES = [['Eerst', 22, 11, 60, 'eerst'], ['Daarna', 24, 12, 650, 'dim'], ['Later', 10, 5, 1290, 'later']];
-      let small = '';
-      WAVES.forEach(([, n, per, x0, cls]) => {
-        for (let i = 0; i < n; i++) small += cell(`l3 ${cls}`, x0 + (i % per) * 50, 440 + Math.floor(i / per) * 50, 40, 40);
+      root.querySelector('.art').innerHTML = treeArt({
+        root: 'Library',
+        parts: [
+          ['Bouwen en kwaliteit', ['Omgeving', 'Lint en format', 'Typechecker', 'Tests', 'Controle', 'Structuur']],
+          ['Ontwerp van de API', ['Logica', 'Publiek oppervlak', 'Fouten', 'Config en secrets']],
+          ['Data en veiligheid', ['Data', 'Testdata']],
+          ['Uitbrengen', ['Versies', 'Changelog']],
+          ['Documentatie', ['README', 'Docstrings']],
+        ],
+        total: 56,
+        grow: 7,
       });
-      $('.art', root).innerHTML = `
-        ${cell('l1', 600, 340, 400, 210, '<text x="800" y="456" text-anchor="middle" style="font-size:40px;letter-spacing:-.03em">Library</text>')}
-        ${LAYERS.map((l, i) => cell('l2 s', 65 + i * 300, 380, 270, 150, l.map((ln, j) => `<text x="${200 + i * 300}" y="${(l.length === 1 ? 463 : 448) + j * 30}" text-anchor="middle">${ln}</text>`).join(''))).join('')}
-        ${small}
-        ${WAVES.map(([n, k, , x0]) => `<text class="glabel" x="${x0}" y="414">${n}<tspan class="mono" dx="12">${k}</tspan></text>`).join('')}
-        <text class="glabel2 sm" x="60" y="636">En wat we nog leren:</text>
-        ${Array.from({ length: 14 }, (_, i) => cell('lg ghost', 60 + i * 50, 656, 40, 40)).join('')}`;
-      const from = (ox, oy) => ({ x: (el) => [ox - +el.dataset.cx, 0], y: (el) => [oy - +el.dataset.cy, 0] });
-      const tl = timeline()
-        .add(q('.l1'), { opacity: [0, 1], scale: [0.92, 1], duration: 80, ease: 'outCubic' }, 20)
-        .add(q('.l1'), { scale: [1, 1.06], duration: 40, ease: 'inQuad' }, 200)
-        .add(q('.l1'), { opacity: [1, 0], scale: [1.06, 0.6], duration: 40, ease: 'inQuad' }, 240)
-        .add(q('.l2'), { opacity: [0, 1], ...from(800, 455), scale: [0.3, 1], duration: 150, delay: stagger(14, { from: 'center' }), ease: 'outExpo' }, 245)
-        .add(q('.l2'), { scale: [1, 1.04], duration: 40, ease: 'inQuad' }, 530)
-        .add(q('.l2'), { opacity: [1, 0], scale: [1.04, 0.5], duration: 40, ease: 'inQuad' }, 570)
-        .add(q('.l3'), { opacity: [0, 1], ...from(800, 455), scale: [0.2, 1], duration: 110, delay: stagger(2), ease: 'outExpo' }, 575)
-        .add(q('.glabel'), { opacity: [0, 1], duration: 60, delay: stagger(20) }, 700)
-        .add(q('.glabel2'), { opacity: [0, 1], duration: 50 }, 845)
-        .add(q('.lg'), { opacity: [0, 1], scale: [0.5, 1], duration: 70, delay: stagger(5), ease: 'outBack' }, 850);
+      const tl = treeTimeline(q, [20, 250, 585, 845]);
       caps(tl, root, [[20, 220], [250, 560], [585, 830], [845, null]]);
       return done(tl);
     },
@@ -526,38 +650,36 @@ const DEFS = {
     vh: 460,
     stops: [
       [0.12, 'Drie kanten', 'Front-end, back-end en data. De logica is dezelfde als in een library.'],
-      [0.45, 'Front-end', 'Acht onderdelen. Gestippeld: nog te kiezen.'],
+      [0.45, 'Front-end', 'Acht onderdelen uit de docs. Open rondjes kiezen we nog.'],
       [0.9, 'Vijftig blokken', 'Van scherm tot levering. Ook deze lijst groeit mee.'],
     ],
     brain: poses([0, { ...CORNER, o: 1, state: 'reading' }], [0.06, { state: 'analyse' }]),
     build(root) {
       const q = (s) => `#app ${s}`;
-      const cell = (cls, x, y, w, h, inner = '') =>
-        `<g class="cell ${cls}" data-cx="${x + w / 2}" data-cy="${y + h / 2}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${inner}</g>`;
-      const SIDES = [['Front-end', 'scherm, ontwerp en gebruik'], ['Back-end', 'endpoint en logica'], ['Data', 'sleutels, privacy en testdata']];
-      const FRONT = [['Scherm', ''], ['Gereedschap', 'open'], ['Design system', 'open'], ['Patronen', 'open'], ['Contract', 'open'], ['Toegankelijkheid', ''], ['Levering', ''], ['Desktop-schil', 'open']];
-      const fpos = FRONT.map((_, i) => [100 + (i % 4) * 355, 330 + Math.floor(i / 4) * 140]);
-      $('.art', root).innerHTML = `
-        ${SIDES.map(([n, s], i) => cell('a1', 80 + i * 500, 340, 440, 210, `<text x="${106 + i * 500}" y="426" style="font-size:38px;letter-spacing:-.03em">${n}</text><text class="sm" x="${106 + i * 500}" y="466">${s}</text>`)).join('')}
-        ${FRONT.map(([n, st], i) => cell(`a2 s ${st}`, fpos[i][0], fpos[i][1], 330, 110, `<text x="${fpos[i][0] + 165}" y="${fpos[i][1] + 63}" text-anchor="middle">${n}</text>`)).join('')}
-        ${Array.from({ length: 50 }, (_, i) => cell(`a3 ${i < 8 ? 'hi' : ''}`, 137 + (i % 10) * 134, 300 + Math.floor(i / 10) * 72, 120, 58)).join('')}`;
-      const a2c = fpos.map(([x, y]) => [x + 165, y + 55]);
+      root.querySelector('.art').innerHTML = treeArt({
+        root: 'App',
+        parts: [
+          ['Front-end', ['Scherm', 'Gereedschap|open', 'Design system|open', 'Patronen|open', 'Contract|open', 'Toegankelijkheid', 'Levering', 'Desktop-schil|open']],
+          ['Back-end', []],
+          ['Data', []],
+        ],
+        total: 50,
+        grow: 5,
+        legend: true,
+      });
       const tl = timeline()
-        .add(q('.a1'), { opacity: [0, 1], y: [30, 0], duration: 90, delay: stagger(30), ease: 'outCubic' }, 20)
-        .add($$('.a1', root).slice(1), { opacity: [1, 0], duration: 50 }, 220)
-        .add($$('.a1', root)[0], { scale: [1, 1.05], duration: 40, ease: 'inQuad' }, 220)
-        .add($$('.a1', root)[0], { opacity: [1, 0], scale: [1.05, 0.6], duration: 40, ease: 'inQuad' }, 260)
-        .add(q('.a2'), { opacity: [0, 1], x: (el) => [300 - +el.dataset.cx, 0], y: (el) => [445 - +el.dataset.cy, 0], scale: [0.3, 1], duration: 150, delay: stagger(14), ease: 'outExpo' }, 265)
-        .add(q('.a2'), { opacity: [1, 0], scale: [1, 0.4], duration: 50, ease: 'inQuad' }, 600)
-        .add(q('.a3'), {
-          opacity: [0, 1],
-          x: (el, i) => [(i < 8 ? a2c[i][0] : 800) - +el.dataset.cx, 0],
-          y: (el, i) => [(i < 8 ? a2c[i][1] : 470) - +el.dataset.cy, 0],
-          scale: [0.25, 1],
-          duration: 140,
-          delay: stagger(2),
-          ease: 'outExpo',
-        }, 610);
+        .add(q('.tr-root'), { opacity: [0, 1], duration: 40 }, 10)
+        .add(drawable(q('.tr-e1')), { draw: ['0 0', '0 1'], duration: 50, delay: stagger(8), ease: 'outCubic' }, 25)
+        .add(q('.tr-part'), { opacity: [0, 1], duration: 30, delay: stagger(8) }, 50)
+        .add(q('.tr-part:not(.p0), .tr-e1:not(.p0)'), { opacity: [1, 0.25], duration: 40 }, 265)
+        .add(drawable(q('.tr-e2')), { draw: ['0 0', '0 1'], duration: 80, delay: stagger(5), ease: 'outCubic' }, 280)
+        .add(q('.tr-leaf'), { opacity: [0, 1], duration: 50, delay: stagger(8) }, 320)
+        .add(q('.tr-legend'), { opacity: [0, 1], duration: 40 }, 420)
+        .add(q('.tr-legend'), { opacity: [1, 0], duration: 30 }, 600)
+        .add(q('.tr-tree'), { opacity: [1, 0.35], duration: 50 }, 620)
+        .add(q('.tr-cl .hl, .tr-cl .kd:not(.or)'), { opacity: [0, 1], duration: 70, delay: stagger(1) }, 640)
+        .add(q('.tr-count'), { opacity: [0, 1], duration: 40 }, 700)
+        .add(q('.tr-cl .or, .tr-grow'), { opacity: [0, 1], scale: [0.3, 1], duration: 50, delay: stagger(12), ease: 'outBack' }, 780);
       caps(tl, root, [[20, 230], [265, 600], [620, null]]);
       return done(tl);
     },
@@ -587,8 +709,9 @@ const DEFS = {
       brain: poses(
         [0, { ...CORNER, o: 1, state: 'analyse' }],
         [0.08, { ...CENTER, state: 'idle' }],
-        ...S.map(([st], k) => [(T[k] - 8) / 1000, { state: st }]),
-        [0.82, { state: 'idle' }],
+        [0.27, { state: 'thinking' }],
+        [0.3, { o: 1 }],
+        [0.34, { o: 0, s: 1.15 }],
       ),
       build(root) {
         const q = (s) => `#samen ${s}`;
@@ -604,6 +727,11 @@ const DEFS = {
           return `<rect class="bit" x="${x - 7}" y="${y - 7}" width="14" height="14" rx="3" data-cx="${x}" data-cy="${y}"/>`;
         }).join('');
         $('.art', root).innerHTML = bits;
+        // Het brein gaat over in de robot (Particle Agent, met ogen); die loopt de toestanden door.
+        const robotEl = document.createElement('div');
+        robotEl.className = 'robot';
+        $('.stage', root).append(robotEl);
+        let robot = null;
         const tl = timeline()
           .add(q('.bit'), { opacity: [0, 0.85], scale: [0.2, 1], duration: 50, delay: stagger(1.2, { from: 'random' }), ease: 'outBack' }, 20)
           .add(q('.bit'), {
@@ -615,17 +743,21 @@ const DEFS = {
             delay: stagger(0.4, { from: 'random' }),
             ease: 'inCubic',
           }, 150)
+          .add(robotEl, { opacity: [0, 1], scale: [0.85, 1], duration: 50, ease: 'outCubic' }, 305)
           .add(q('.readout'), { opacity: [0, 1], duration: 40 }, T[0] - 10)
-          .add(q('.readout'), { opacity: [1, 0], duration: 40 }, 800);
+          .add(q('.readout'), { opacity: [1, 0], duration: 40 }, 800)
+          .add(robotEl, { opacity: [1, 0], duration: 40 }, 950);
         caps(tl, root, [[20, 290], [315, 800], [830, null]]);
 
         const box = $('.readout', root);
         let cur = -2;
         const tick = (t) => {
+          if (!robot && t > 250) robot = mountRobot(robotEl);
           let k = -1;
           T.forEach((tk, i) => { if (t >= tk - 8) k = i; });
           if (k === cur) return;
           cur = k;
+          robot?.set(k < 0 || t > 820 ? 'idle' : S[k][0]);
           if (k < 0) return;
           $('b', box).textContent = S[k][1];
           $('p', box).textContent = S[k][2];
@@ -648,45 +780,58 @@ const DEFS = {
         [0.45, 'Het hele team', 'Met het hele team erbij gaat de lat omhoog…'],
         [0.96, 'De maan', '…tot op de maan. Dat is het doel, niet het startpunt.'],
       ],
-      brain: poses([0, { ...CENTER, o: 1, state: 'idle' }], [0.09, { ...PERSON, o: 0 }]),
+      brain: poses([0, { ...CENTER, o: 0, state: 'idle' }]),
       build(root) {
         const q = (s) => `#lat ${s}`;
-        $('.stars', root).innerHTML = Array.from({ length: 140 }, () =>
-          `<i style="left:${Math.random() * 100}%;top:${Math.random() * 80}%;opacity:${(0.3 + Math.random() * 0.7).toFixed(2)}"></i>`).join('');
+        const rnd = seeded(5);
+        $('.stars', root).innerHTML = Array.from({ length: 160 }, () =>
+          `<i style="left:${rnd() * 100}%;top:${rnd() * 82}%;opacity:${(0.2 + rnd() * 0.6).toFixed(2)}"></i>`).join('');
+        // Maan als draadmodel: rand, breedte- en lengtecirkels en knopen op de snijpunten.
+        const MX = 105;
+        const MY = -H1 - 170;
+        const MR = 170;
+        const lat = [-0.6, -0.2, 0.2, 0.6].map((f) => `<ellipse cx="${MX}" cy="${MY + f * MR}" rx="${MR * Math.sqrt(1 - f * f)}" ry="${MR * 0.16 * Math.sqrt(1 - f * f)}"/>`).join('');
+        const lon = [0.25, 0.6, 0.9].map((f) => `<ellipse cx="${MX}" cy="${MY}" rx="${MR * f}" ry="${MR}"/>`).join('');
+        const mk = blob(MX, MY, MR * 0.92, 40, 13, 1);
         $('.art', root).innerHTML = `
           <g id="world" transform="translate(800 840)">
             <circle class="earth" cx="0" cy="${R}" r="${R}" vector-effect="non-scaling-stroke"/>
-            <line class="lat0 w-in" x1="-440" y1="${-H0}" x2="300" y2="${-H0}" vector-effect="non-scaling-stroke"/>
+            <line class="lat0" x1="-440" y1="${-H0}" x2="300" y2="${-H0}" vector-effect="non-scaling-stroke"/>
             <g class="person">
-              <rect class="bar1" x="-300" y="${-H0}" width="90" height="${H0}" rx="8" vector-effect="non-scaling-stroke"/>
-              <circle cx="-255" cy="${-H0 - 30}" r="20" fill="none" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+              <line class="col" x1="-255" y1="0" x2="-255" y2="${-H0 + 6}"/>
+              <line class="col-d" x1="-255" y1="-6" x2="-255" y2="${-H0 + 6}"/>
+              <circle class="head" cx="-255" cy="${-H0 - 26}" r="16" vector-effect="non-scaling-stroke"/>
+              <circle class="kd" cx="-255" cy="${-H0 - 26}" r="4"/>
             </g>
-            <rect id="bar2" class="bar2" x="60" y="${-H0}" width="90" height="${H0}" rx="8" opacity="0"/>
+            <g id="bar2" opacity="0">
+              <line class="col b" id="b2l" x1="105" y1="0" x2="105" y2="${-H0}"/>
+              <line class="col-d b" id="b2d" x1="105" y1="-6" x2="105" y2="${-H0}"/>
+            </g>
             <line id="lat1" class="lat1" x1="-440" y1="${-H0}" x2="300" y2="${-H0}" opacity="0" vector-effect="non-scaling-stroke"/>
-            <g id="moon" opacity="0"><circle class="moon" cx="105" cy="${-H1 - 170}" r="170"/>
-              <circle class="crater" cx="50" cy="${-H1 - 220}" r="32"/><circle class="crater" cx="160" cy="${-H1 - 120}" r="22"/><circle class="crater" cx="130" cy="${-H1 - 250}" r="16"/></g>
+            <g id="moon" opacity="0">
+              <circle class="moon" cx="${MX}" cy="${MY}" r="${MR}" vector-effect="non-scaling-stroke"/>
+              <g class="moon-w">${lat}${lon}</g>
+              <g class="hl">${hairlines(mk)}</g>
+              ${knots(mk, (i) => (i % 9 === 0 ? 'bl' : ''))}
+            </g>
           </g>`;
-        const stage = $('.stage', root);
         const tl = timeline()
-          .add(stage, { backgroundColor: ['#0f1013', '#1a2337'], duration: 80 }, 0)
           .add(q('.person'), { opacity: [0, 1], duration: 50 }, 60)
           .add(q('.lat0'), { opacity: [0, 1], duration: 50 }, 90)
           .add('#bar2', { opacity: [0, 1], duration: 40 }, 270)
           .add('#lat1', { opacity: [0, 1], duration: 40 }, 290)
-          .add(stage, { backgroundColor: ['#1a2337', '#04050a'], duration: 380 }, 360)
           .add(q('.stars'), { opacity: [0, 1], duration: 240 }, 480)
           .add('#moon', { opacity: [0, 1], duration: 80 }, 820);
         caps(tl, root, [[70, 300], [320, 860], [880, null]]);
 
         const world = $('#world', root);
-        const bar2 = $('#bar2', root);
+        const bars = [$('#b2l', root), $('#b2d', root)];
         const lat1 = $('#lat1', root);
         const tick = (t) => {
           const p = easeIO(clamp((t - 300) / 600));
           const h = H0 + (H1 - H0) * p * p;
           world.setAttribute('transform', `translate(800 840) scale(${1 - 0.765 * p})`);
-          bar2.setAttribute('y', -h);
-          bar2.setAttribute('height', h);
+          bars.forEach((b) => b.setAttribute('y2', -h));
           lat1.setAttribute('y1', -h);
           lat1.setAttribute('y2', -h);
         };

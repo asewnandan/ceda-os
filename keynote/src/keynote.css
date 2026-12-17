@@ -46,17 +46,17 @@ body.dark .blackout { opacity: 1; }
 /* ---------- brein ---------- */
 .brain { position: fixed; left: 50%; top: 50%; width: 80vh; height: 80vh; margin: -40vh 0 0 -40vh; z-index: 2; pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .pa { position: absolute; inset: 0; width: 100%; height: 100%; }
-.brain .relative { position: relative; }
-.brain .absolute { position: absolute; }
-.brain .inset-0 { inset: 0; }
-.brain .h-full { height: 100%; }
-.brain .w-full { width: 100%; }
-.brain .pointer-events-none { pointer-events: none; }
-.brain .grid { display: grid; }
-.brain .place-items-center { place-items: center; }
-.brain .overflow-hidden { overflow: hidden; }
-.brain .bg-black { background: transparent; }
-.brain .h-\[80\%\] { height: 80%; }
+.robot .relative { position: relative; }
+.robot .absolute { position: absolute; }
+.robot .inset-0 { inset: 0; }
+.robot .h-full { height: 100%; }
+.robot .w-full { width: 100%; }
+.robot .pointer-events-none { pointer-events: none; }
+.robot .grid { display: grid; }
+.robot .place-items-center { place-items: center; }
+.robot .overflow-hidden { overflow: hidden; }
+.robot .bg-black { background: transparent; }
+.robot .h-\[80\%\] { height: 80%; }
 
 /* ---------- svg-lijnwerk ---------- */
 .art text { font-family: var(--sans); fill: var(--ink); font-size: 26px; font-weight: 560; letter-spacing: -.01em; }
@@ -161,13 +161,6 @@ body.dark .blackout { opacity: 1; }
 #lat .stage { background: var(--ground); }
 .stars { position: absolute; inset: 0; opacity: 0; z-index: 0; }
 .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
-.earth { fill: #0b0f18; stroke: #9aa6bd; stroke-width: 2; }
-.bar1 { fill: none; stroke: var(--ink); stroke-width: 3; }
-.bar2 { fill: var(--blauw); }
-.lat0 { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 10 10; }
-.lat1 { stroke: var(--geel); stroke-width: 3; stroke-dasharray: 14 10; }
-.moon { fill: #d9dbe0; }
-.crater { fill: #b4b7bf; }
 .person, .w-in { opacity: 0; }
 
 /* zelf doen */
@@ -199,7 +192,7 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 }
 
 /* gereedschap: kaart, legenda */
-.g-card, .g-legend, .g-know { opacity: 0; }
+.g-card, .g-know { opacity: 0; }
 .g-card rect { fill: var(--panel); stroke: var(--line); }
 .art .g-big { font-size: 38px; font-weight: 600; letter-spacing: -.025em; }
 .art .g-know { font-size: 18px; fill: var(--blauw-tekst); }
@@ -218,3 +211,54 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 .spline-hint { display: none; position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2; padding: 7px 14px; border-radius: 999px; background: rgba(15,16,19,.72); color: var(--ink); font-size: 12px; pointer-events: none; animation: hint-fade 5s forwards; }
 .spline:fullscreen .spline-hint { display: block; }
 @keyframes hint-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* haarlijnstijl in svg (zelfde taal als het mesh-brein) */
+.hl line { stroke: var(--ink); stroke-opacity: .2; stroke-width: 1; }
+.kd { fill: var(--ink); }
+.kd.bl, .kd.hi { fill: var(--blauw-tekst); }
+.kd.or { fill: var(--oranje); }
+.kd.dim { fill: var(--dim); fill-opacity: .55; }
+
+/* kloof */
+.g-axis { fill: none; stroke: var(--line); stroke-width: 1.5; opacity: 0; }
+.art .g-ax { opacity: 0; }
+.g-smaak { fill: none; stroke: var(--ink); stroke-width: 2; }
+.g-kunnen { fill: none; stroke: var(--dim); stroke-width: 2; }
+.g-snel { fill: none; stroke: var(--blauw); stroke-width: 2.5; }
+.gd { fill: var(--ink); opacity: 0; }
+.art .g-l { opacity: 0; font-size: 19px; font-weight: 500; }
+.art .g-l.mono { font-size: 15px; }
+.art .g-l4 { fill: var(--blauw-tekst); }
+
+/* kennis delen */
+.dept, .pp { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.art .dept-l { font-size: 20px; font-weight: 500; }
+.pl { fill: none; stroke: var(--blauw); stroke-opacity: .55; stroke-width: 1.2; }
+.pp-r { fill: none; stroke: var(--line); stroke-width: 1.2; }
+
+/* bomen: library en app */
+.tr-e1, .tr-e2 { fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 1.2; }
+.tr-root, .tr-part, .tr-leaf, .tr-legend, .tr-count, .tr-cl .hl, .tr-cl .kd { opacity: 0; }
+.tr-ring { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.art .tr-pl { font-size: 20px; font-weight: 540; }
+.art .tr-ll { font-size: 17px; font-weight: 400; fill: var(--dim); }
+.tr-leaf.open .kd, .kd.open-d { fill: var(--ground); stroke: var(--dim); stroke-width: 1.5; }
+.tr-grow, .tr-cl .or { transform-box: fill-box; transform-origin: center; }
+.tr-grow line { stroke: var(--oranje); stroke-opacity: .5; }
+
+/* robot in "Samen" */
+.robot { position: absolute; left: 50%; top: 50%; width: 80vh; height: 80vh; margin: -38vh 0 0 -40vh; z-index: 2; opacity: 0; pointer-events: none; }
+
+/* de lat */
+.earth { fill: var(--ground); stroke: var(--line); stroke-width: 1.5; }
+.col { stroke: var(--ink); stroke-opacity: .35; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.col-d { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 22; }
+.col.b { stroke: var(--blauw); stroke-opacity: .8; }
+.col-d.b { stroke: var(--blauw-tekst); }
+.head { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.lat0 { stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 8 10; }
+.lat1 { stroke: var(--oranje); stroke-width: 2; stroke-dasharray: 10 10; }
+.moon { fill: var(--ground); stroke: var(--ink); stroke-width: 1.5; }
+.moon-w ellipse { fill: none; stroke: var(--ink); stroke-opacity: .22; stroke-width: 4; }
+#moon .kd { r: 7px; }
+#moon .hl line { vector-effect: non-scaling-stroke; stroke-opacity: .35; }
