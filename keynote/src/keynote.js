@@ -4,6 +4,9 @@ import './keynote.css';
 import Lenis from 'lenis';
 import { animate, createTimeline, createTimer, stagger, svg } from 'animejs';
 import { mountBrain } from './brain.js';
+import { createMeshBrain } from './meshbrain.js';
+import { mountSpline } from './spline.js';
+import cabinImg from './assets/cabin-to-sky.webp';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -290,74 +293,56 @@ const DEFS = {
   gereedschap: {
     vh: 460,
     stops: [
-      [0.2, 'Potlood', 'Een potlood maakt nog geen tekening. Kijken, compositie en oefening doen dat.'],
-      [0.5, 'Camera', 'Een camera maakt nog geen film. Verhaal, licht en montage wel.'],
-      [0.76, 'Code', 'En software is niet alleen code. AI schrijft code steeds beter, het traject eromheen blijft.'],
-      [0.97, 'Het traject is de rest', 'Het gereedschap is het kleine bolletje. De ring eromheen is het hele traject, van probleem tot onderhoud.'],
+      [0.2, 'Smaak', 'Je ziet meteen wat goed, mooi of prettig is. Dat kon je altijd al. Voorbeeld: Cabin To Sky Film Hero van systra.tools (jouw 21st.dev-bookmark), als vaste afbeelding.'],
+      [0.5, 'De kloof', 'Taste-skill gap (Ira Glass): je smaak is er, je werk haalt hem nog niet. Het brein is ijl: lichtgevend is wat je nu kunt, de schim is wat je ziet dat het moet zijn.'],
+      [0.76, 'Kennis vastleggen', 'Mijn overtuiging, geen bewezen feit: explicit en tacit kennis vastleggen, plus AI, dicht de kloof sneller. AI alleen niet.'],
+      [0.97, 'Onder elk vak een ijsberg', 'Voor de beste versie van een onderdeel heb je de hele diepte nodig. Daarom is software niet alleen code.'],
     ],
-    brain: poses([0, { ...SIDE, o: 0, state: 'asleep' }]),
+    brain: poses(
+      [0, { ...SIDE, o: 0, state: 'asleep', d: 0.18 }],
+      [0.3, { o: 0 }],
+      [0.4, { o: 1, state: 'idle' }],
+      [0.55, { d: 0.18 }],
+      [0.74, { d: 1, state: 'thinking' }],
+      [0.86, { state: 'idle' }],
+      [0.89, { o: 0 }],
+    ),
     build(root) {
       const q = (s) => `#gereedschap ${s}`;
-      const code = [
-        [430, 890, 1010, 'bl'], [430, 1030, 1150, 'ink'], [462, 920, 1100, ''], [494, 920, 980, 'or'], [494, 1000, 1210, ''],
-        [526, 950, 1130, 'ink'], [558, 950, 1060, 'bl'], [590, 920, 1040, ''], [622, 890, 930, 'bl'],
-      ];
-      const words = ['probleem', 'gebruikers', 'ontwerp', 'architectuur', 'testen', 'release', 'onderhoud', 'uitleg'];
       $('.art', root).innerHTML = `
-        <g class="dr d1">
-          <path class="st" d="M860 640 L1420 640"/>
-          <path class="st" d="M880 640 L1010 470 L1090 560 L1220 380 L1400 640"/>
-          <path class="st" d="${circlePath(1300, 330, 46)}"/>
-          <path class="st" style="stroke:var(--oranje)" d="M1330 712 L1440 602 L1462 624 L1352 734 Z M1330 712 L1320 744 L1352 734"/>
+        <text class="mono g-card" x="760" y="136">smaak in de praktijk: Cabin To Sky Film Hero · systra.tools (via 21st.dev)</text>
+        <g class="g-legend">
+          <circle cx="840" cy="810" r="6" style="fill:var(--ink)"/><text class="sm" x="858" y="816">wat je nu kunt</text>
+          <circle cx="1100" cy="810" r="6" style="fill:var(--ink);opacity:.22"/><text class="sm" x="1118" y="816">wat je ziet dat het moet zijn</text>
         </g>
-        <g class="dr d2">
-          <rect class="st o" x="860" y="400" width="560" height="220" rx="8"/>
-          ${[890, 1075, 1260].map((x) => `<rect class="st o" x="${x}" y="440" width="160" height="140" rx="4"/>`).join('')}
-          ${Array.from({ length: 13 }, (_, i) => `<rect class="sp" x="${876 + i * 41}" y="410" width="22" height="14" rx="3"/><rect class="sp" x="${876 + i * 41}" y="596" width="22" height="14" rx="3"/>`).join('')}
-          <circle class="ball" cx="970" cy="476" r="15"/><circle class="ball" cx="1155" cy="548" r="15"/><circle class="ball" cx="1340" cy="476" r="15"/>
-        </g>
-        <g class="dr d3">
-          <rect class="st o" x="860" y="360" width="560" height="300" rx="12"/>
-          <path class="st o" d="M860 396 L1420 396"/>
-          <circle class="dot" cx="884" cy="378" r="6"/><circle class="dot" cx="904" cy="378" r="6"/><circle class="dot" cx="924" cy="378" r="6"/>
-          ${code.map(([y, x1, x2, c]) => `<line class="code ${c}" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`).join('')}
-          <rect class="cursor" x="944" y="612" width="10" height="20" rx="2"/>
-        </g>
-        <path class="craft-ring" d="${circlePath(1060, 500, 280)}"/>
-        <path class="tool-ring" d="${circlePath(1060, 500, 104)}"/>
-        <text class="mono word" x="1060" y="636" text-anchor="middle">gereedschap</text>
-        ${words.map((w, i) => {
-          const a = -90 + i * 45;
-          const [x, y] = polar(1060, 500, 322, a);
-          const c = Math.cos((a * Math.PI) / 180);
-          return `<text class="word sm" x="${x}" y="${y + 6}" text-anchor="${Math.abs(c) < 0.2 ? 'middle' : c > 0 ? 'start' : 'end'}">${w}</text>`;
-        }).join('')}`;
-
-      const d1 = drawable(q('.d1 path'));
-      const d2 = drawable(q('.d2 .o'));
-      const d3 = drawable(q('.d3 .o'));
-      const d3c = drawable(q('.d3 .code'));
-      const craft = drawable(q('.craft-ring'));
-      
+        <text class="g-know" x="1010" y="760" text-anchor="middle">explicit en tacit kennis</text>
+        <text class="mono g-ice-lab" x="780" y="300" text-anchor="end">wat je ziet</text>
+        <text class="mono g-ice-lab" x="780" y="345" text-anchor="end">wat eronder zit</text>`;
+      const ice = document.createElement('canvas');
+      ice.className = 'ice';
+      ice.setAttribute('aria-hidden', 'true');
+      $('.stage', root).append(ice);
+      createMeshBrain(ice, {
+        shape: 'ijsberg', sway: true, buildOnShow: true,
+        layout: (W, H) => ({ scale: Math.min(W * 0.95, H * 1.8), ox: W * 0.66, oy: H * 0.34 }),
+        isVisible: () => Number(ice.style.opacity || 0) > 0.01,
+      });
+      const spline = document.createElement('img');
+      spline.className = 'spline';
+      spline.src = cabinImg;
+      spline.alt = 'Cabin To Sky Film Hero van systra.tools: de cabine van een privéjet met ronde ramen';
+      $('.stage', root).append(spline);
       const tl = timeline()
-        .add(d1, { draw: ['0 0', '0 1'], duration: 170, delay: stagger(28), ease: 'inOut(2)' }, 30)
-        .add(q('.d1'), { opacity: [1, 0], scale: [1, 0.94], duration: 50 }, 250)
-        .add(d2, { draw: ['0 0', '0 1'], duration: 120, delay: stagger(18), ease: 'inOut(2)' }, 300)
-        .add(q('.d2 .sp'), { opacity: [0, 1], duration: 50, delay: stagger(2) }, 360)
-        .add(q('.d2 .ball'), { opacity: [0, 1], scale: [0.3, 1], duration: 50, delay: stagger(25), ease: 'outBack' }, 400)
-        .add(q('.d2'), { opacity: [1, 0], scale: [1, 0.94], duration: 50 }, 530)
-        .add(d3, { draw: ['0 0', '0 1'], duration: 90, delay: stagger(20), ease: 'inOut(2)' }, 560)
-        .add(q('.d3 .dot'), { opacity: [0, 1], duration: 30, delay: stagger(10) }, 600)
-        .add(d3c, { draw: ['0 0', '0 1'], duration: 45, delay: stagger(12), ease: 'outQuad' }, 620)
-        .add(q('.d3 .cursor'), { opacity: [0, 1], duration: 20 }, 740)
-        .add(q('.d3'), { opacity: [1, 0], scale: [1, 0.94], duration: 50 }, 790);
-      [['.d1', 1161, 514, 1000, 528], ['.d2', 1140, 510, 1120, 528], ['.d3', 1140, 510, 1060, 448]].forEach(([s, cx, cy, tx, ty], i) =>
-        tl.add(q(s), { opacity: [0, 1], x: [0, tx - cx], y: [0, ty - cy], scale: [0.94, 0.19], duration: 110, ease: 'inOutCubic' }, 820 + i * 12),
-      );
-      tl.add(craft, { draw: ['0 0', '0 1'], duration: 120, ease: 'inOut(2)' }, 850)
-        .add(q('.tool-ring'), { opacity: [0, 1], duration: 60 }, 860)
-        .add(q('.word'), { opacity: [0, 1], duration: 40, delay: stagger(10) }, 880);
-      caps(tl, root, [[20, 240], [290, 520], [550, 780], [815, null]]);
+        .add(spline, { opacity: [0, 1], y: [30, 0], duration: 70, ease: 'outCubic' }, 90)
+        .add(q('.g-card'), { opacity: [0, 1], duration: 40 }, 150)
+        .add([spline, q('.g-card')], { opacity: [1, 0], duration: 40 }, 250)
+        .add(q('.g-legend'), { opacity: [0, 1], duration: 40 }, 400)
+        .add(q('.g-legend'), { opacity: [1, 0], duration: 40 }, 540)
+        .add(q('.g-know'), { opacity: [0, 1], duration: 50 }, 600)
+        .add(q('.g-know'), { opacity: [1, 0], duration: 40 }, 770)
+        .add(ice, { opacity: [0, 1], duration: 50 }, 800)
+        .add(q('.g-ice-lab'), { opacity: [0, 1], duration: 40 }, 840);
+      caps(tl, root, [[20, 260], [290, 520], [550, 770], [800, null]]);
       return done(tl);
     },
   },
@@ -953,10 +938,15 @@ const DEFS = {
   // ---------------------------------------------------------- slot
   slot: {
     vh: 220,
-    stops: [[0.6, 'Tot zo', 'Bedankt. Tot na de lunch.']],
-    brain: poses([0, { ...RIGHT, o: 1, state: 'speaking' }], [0.3, { ...CENTER, x: 0.12, state: 'idle', follow: true }]),
+    stops: [[0.6, 'Tot zo', 'Bedankt. Tot na de lunch. Het brein groeit uit tot de robot: de laatste evolutie (Spline, live geladen, internet nodig).']],
+    brain: poses([0, { ...RIGHT, o: 1, state: 'speaking' }], [0.3, { ...CENTER, x: 0.12, state: 'idle', follow: true }], [0.42, { o: 0 }]),
     build(root) {
-      const tl = timeline();
+      // laatste evolutie: na het brein verschijnt de robot (Spline, live geladen)
+      const robot = document.createElement('div');
+      robot.className = 'spline';
+      $('.stage', root).append(robot);
+      mountSpline(robot, 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode');
+      const tl = timeline().add(robot, { opacity: [0, 1], y: [30, 0], duration: 80, ease: 'outCubic' }, 330);
       caps(tl, root, [[250, null]]);
       return done(tl);
     },
@@ -1046,7 +1036,7 @@ function runDeck() {
         const [p1, b] = ks[i + 1];
         if (p <= p1) {
           const t = easeIO(clamp((p - p0) / (p1 - p0)));
-          return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), o: lerp(a.o, b.o, t), state: a.state, follow: a.follow };
+          return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), o: lerp(a.o, b.o, t), d: lerp(a.d ?? 1, b.d ?? 1, t), state: a.state, follow: a.follow };
         }
       }
       return ks[ks.length - 1][1];
@@ -1054,7 +1044,7 @@ function runDeck() {
     brainEl.style.transform = `translate(${pose.x * innerWidth}px, ${pose.y * innerHeight}px) scale(${pose.s})`;
     brainEl.style.opacity = pose.o;
     brainEl.style.visibility = pose.o < 0.01 ? 'hidden' : 'visible';
-    brain.set(pose.state, pose.follow);
+    brain.set(pose.state, pose.follow, pose.d);
 
     if (cur !== lastScene) {
       lastScene = cur;

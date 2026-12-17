@@ -1,18 +1,11 @@
-import { createElement } from 'react';
-import { createRoot } from 'react-dom/client';
-import { ParticleAgent, PARTICLE_AGENT_STATES } from './particle-agent.tsx';
+import { createMeshBrain } from './meshbrain.js';
 
-export const STATES = PARTICLE_AGENT_STATES;
-
+// De vaste brein-laag van de keynote: een canvas in #brain; poses (positie, schaal, zichtbaarheid) regelt keynote.js.
 export function mountBrain(el, { state = 'idle', followCursor = false } = {}) {
-  const root = createRoot(el);
-  let key = '';
-  const set = (next, follow = false) => {
-    const k = `${next}:${follow}`;
-    if (k === key) return;
-    key = k;
-    root.render(createElement(ParticleAgent, { state: next, followCursor: follow, className: 'pa' }));
-  };
-  set(state, followCursor);
-  return { set };
+  const canvas = document.createElement('canvas');
+  canvas.className = 'pa';
+  el.append(canvas);
+  const brain = createMeshBrain(canvas, { isVisible: () => el.style.visibility !== 'hidden' });
+  brain.set(state, followCursor);
+  return { set: brain.set };
 }
