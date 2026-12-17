@@ -67,14 +67,10 @@ body.dark .blackout { opacity: 1; }
 .fade { opacity: 0; }
 
 /* titel */
-.title-block { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; }
-.pt { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-.title { margin: 0; opacity: 0; font-size: clamp(5rem, 15.5vw, 16rem); line-height: .9; letter-spacing: -.065em; font-weight: 680; }
-.title-sub { margin: 2.2rem 0 0; color: var(--dim); font-size: 14px; line-height: 1.6; opacity: 0; }
+.title-block { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center start; padding-left: 6.5vw; text-align: left; pointer-events: none; }
+.title { margin: 0; opacity: 0; font-size: clamp(4rem, 8.6vw, 9rem); line-height: .9; letter-spacing: -.065em; font-weight: 680; }
+.title-sub { margin: 1.8rem 0 0; color: var(--dim); font-size: 14px; line-height: 1.6; opacity: 0; }
 .title-sub small { display: block; margin-top: .6rem; font-size: 12px; opacity: .6; }
-.ring, .spin { transform-box: view-box; transform-origin: 800px 450px; }
-.tick { stroke: var(--line); stroke-width: 2; opacity: 0; }
-.tick.long { stroke: var(--dim); }
 
 /* gereedschap */
 .dr, .tool { transform-box: fill-box; transform-origin: center; }
@@ -213,4 +209,12 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 
 .spline { position: absolute; left: 47vw; top: 20vh; width: 46vw; height: 60vh; z-index: 2; opacity: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); pointer-events: auto; }
 .spline-msg { margin: 0; height: 100%; display: grid; place-items: center; color: var(--dim); font-size: 15px; }
-.img.spline, img.spline { object-fit: cover; }
+.spline > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spline > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--panel); pointer-events: none; }
+.spline:fullscreen > iframe { pointer-events: auto; }
+.spline-fs { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,16,19,.72); color: var(--ink); font-size: 12px; cursor: pointer; backdrop-filter: blur(8px); }
+.spline-fs:hover { border-color: var(--dim); }
+.spline:fullscreen .spline-fs { display: none; }
+.spline-hint { display: none; position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2; padding: 7px 14px; border-radius: 999px; background: rgba(15,16,19,.72); color: var(--ink); font-size: 12px; pointer-events: none; animation: hint-fade 5s forwards; }
+.spline:fullscreen .spline-hint { display: block; }
+@keyframes hint-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
