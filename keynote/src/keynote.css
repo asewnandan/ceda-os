@@ -126,15 +126,15 @@ body.dark .blackout { opacity: 1; }
 .ph-node .rim { fill: var(--ground); stroke-width: 2.5; }
 .ph-node .core { opacity: 0; }
 .ph-label { opacity: 0; }
-.ph-arc { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.ph-arc { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
 .meter { margin-top: 1.6rem; display: flex; align-items: center; gap: 6px; }
-.meter i { width: 34px; height: 8px; border-radius: 4px; background: var(--faint); transition: background .35s; }
+.meter i { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); transition: background .35s; }
 .meter span { margin-left: 10px; font-size: 12px; color: var(--dim); }
-.zone { fill: none; stroke-width: 16; stroke-linecap: butt; opacity: 0; }
-.gtick { stroke: var(--line); stroke-width: 2; opacity: 0; }
+.zone { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 15; opacity: 0; }
+.gtick { stroke: var(--line); stroke-width: 1.2; opacity: 0; }
 .gtick.long { stroke: var(--dim); }
-.needle { transform-box: view-box; transform-origin: 1000px 650px; opacity: 0; }
-.needle line { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.needle { transform-box: view-box; transform-origin: 1040px 650px; opacity: 0; }
+.needle line { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
 .needle circle { fill: var(--ink); }
 .zlabel { opacity: 0; }
 
@@ -236,16 +236,6 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 .pl { fill: none; stroke: var(--blauw); stroke-opacity: .55; stroke-width: 1.2; }
 .pp-r { fill: none; stroke: var(--line); stroke-width: 1.2; }
 
-/* bomen: library en app */
-.tr-e1, .tr-e2 { fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 1.2; }
-.tr-root, .tr-part, .tr-leaf, .tr-legend, .tr-count, .tr-cl .hl, .tr-cl .kd { opacity: 0; }
-.tr-ring { fill: none; stroke: var(--line); stroke-width: 1.2; }
-.art .tr-pl { font-size: 20px; font-weight: 540; }
-.art .tr-ll { font-size: 17px; font-weight: 400; fill: var(--dim); }
-.tr-leaf.open .kd, .kd.open-d { fill: var(--ground); stroke: var(--dim); stroke-width: 1.5; }
-.tr-grow, .tr-cl .or { transform-box: fill-box; transform-origin: center; }
-.tr-grow line { stroke: var(--oranje); stroke-opacity: .5; }
-
 /* robot in "Samen" */
 .robot { position: absolute; left: 50%; top: 50%; width: 80vh; height: 80vh; margin: -38vh 0 0 -40vh; z-index: 2; opacity: 0; pointer-events: none; }
 
@@ -262,3 +252,30 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 .moon-w ellipse { fill: none; stroke: var(--ink); stroke-opacity: .22; stroke-width: 4; }
 #moon .kd { r: 7px; }
 #moon .hl line { vector-effect: non-scaling-stroke; stroke-opacity: .35; }
+
+/* dit is ceda os */
+.ko { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.art .ko-n { font-size: 22px; font-weight: 560; }
+
+/* wat je maakt: knopen op de lijntekeningen */
+.mk .st { stroke-width: 1.2; stroke-opacity: .5; }
+.mk-dots { opacity: 0; }
+
+/* drie lagen */
+.band, .lk, .fe-tag, .fe2-tag, .brk, .basis, .grow { opacity: 0; }
+.art .band-n { font-size: 22px; font-weight: 560; }
+.brk path { fill: none; stroke: var(--dim); stroke-width: 1.2; }
+.grow .kd { transform-box: fill-box; transform-origin: center; }
+.grow line { stroke: var(--oranje); stroke-opacity: .5; }
+
+/* de case */
+.plate, .src, .car, .car-t { opacity: 0; }
+.art .plate-k { font-family: var(--mono); font-size: 34px; font-weight: 500; letter-spacing: .06em; }
+.art .src-n { font-size: 21px; font-weight: 540; }
+.wheel { fill: none; stroke: var(--ink); stroke-opacity: .3; stroke-width: 1; }
+
+/* zelf doen en spiekbrief */
+.q { opacity: 0; }
+.q-line { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.art .q-h { font-size: 26px; font-weight: 560; }
+.art .cmd { font-family: var(--mono); font-size: 28px; font-weight: 500; fill: var(--blauw-tekst); }

@@ -85,61 +85,6 @@ const poses = (...list) => {
 };
 
 
-// ============================================================ bomen (library, app)
-// Wortel → onderdelen → bouwblokken (namen uit de docs), daarna het hele aantal als haarlijnnet.
-// Een blok met '|open' is nog niet gekozen en krijgt een open rondje.
-function treeArt({ root, parts, total, grow, legend = false }) {
-  const RX = 190;
-  const RY = 560;
-  const PX = 520;
-  const LX = 840;
-  const leaves = parts.flatMap(([, ls], pi) => ls.map((l) => [pi, ...l.split('|')]));
-  const step = Math.min(64, 540 / Math.max(1, leaves.length - 1));
-  const top = 560 - (step * (leaves.length - 1)) / 2;
-  const ly = leaves.map((_, i) => top + i * step);
-  const py = parts.map(([, ls], pi) => {
-    const ys = ly.filter((_, i) => leaves[i][0] === pi);
-    return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0;
-  });
-  if (parts.some(([, ls]) => !ls.length)) parts.forEach((_, pi) => (py[pi] = 560 + (pi - (parts.length - 1) / 2) * 180));
-  const curve = (x1, y1, x2, y2) => `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
-  const cl = blob(1340, 580, 150, total, 91, 1.5);
-  const extra = blob(1340, 580, 230, grow * 5, 57, 1.4).filter(([x, y]) => Math.hypot(x - 1340, (y - 580) / 1.5) > 165).slice(0, grow);
-  const named = leaves.length;
-  return `
-    <g class="tr-tree">
-      ${parts.map((_, pi) => `<path class="tr-e1 p${pi}" d="${curve(RX, RY, PX, py[pi])}"/>`).join('')}
-      ${leaves.map(([pi], i) => `<path class="tr-e2" d="${curve(PX, py[pi], LX, ly[i])}"/>`).join('')}
-      <g class="tr-root"><circle class="kd big" cx="${RX}" cy="${RY}" r="9"/><circle class="tr-ring" cx="${RX}" cy="${RY}" r="22"/><text x="${RX}" y="${RY - 40}" text-anchor="middle">${root}</text></g>
-      ${parts.map(([n], pi) => `<g class="tr-part p${pi}"><circle class="kd" cx="${PX}" cy="${py[pi]}" r="6"/><text class="tr-pl" x="${PX + 16}" y="${py[pi] - 12}">${n}</text></g>`).join('')}
-      ${leaves.map(([, n, st], i) => `<g class="tr-leaf${st ? ' open' : ''}"><circle class="kd" cx="${LX}" cy="${ly[i]}" r="4.5"/><text class="tr-ll" x="${LX + 16}" y="${ly[i] + 6}">${n}</text></g>`).join('')}
-      ${legend ? `<g class="tr-legend"><circle class="kd open-d" cx="${LX}" cy="${ly[0] - 52}" r="4.5"/><text class="mono" x="${LX + 16}" y="${ly[0] - 47}">nog te kiezen</text></g>` : ''}
-    </g>
-    <g class="tr-cl">
-      <g class="hl">${hairlines(cl)}</g>
-      ${knots(cl, (i) => (i < named ? 'hi' : 'dim'))}
-      <g class="hl tr-grow">${extra.map(([x, y]) => {
-        const [nx, ny] = cl.reduce((m, c) => ((c[0] - x) ** 2 + (c[1] - y) ** 2 < (m[0] - x) ** 2 + (m[1] - y) ** 2 ? c : m));
-        return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/>`;
-      }).join('')}</g>
-      ${knots(extra, () => 'or')}
-      <text class="mono tr-count" x="1340" y="300" text-anchor="middle">${total} bouwblokken</text>
-    </g>`;
-}
-
-function treeTimeline(q, [t1, t2, t3, t4]) {
-  return timeline()
-    .add(q('.tr-root'), { opacity: [0, 1], duration: 60 }, t1)
-    .add(drawable(q('.tr-e1')), { draw: ['0 0', '0 1'], duration: 80, delay: stagger(10), ease: 'outCubic' }, t2)
-    .add(q('.tr-part'), { opacity: [0, 1], duration: 50, delay: stagger(15) }, t2 + 50)
-    .add(drawable(q('.tr-e2')), { draw: ['0 0', '0 1'], duration: 90, delay: stagger(4), ease: 'outCubic' }, t3)
-    .add(q('.tr-leaf'), { opacity: [0, 1], duration: 50, delay: stagger(6) }, t3 + 40)
-    .add(q('.tr-tree'), { opacity: [1, 0.35], duration: 50 }, t4 - 10)
-    .add(q('.tr-cl .hl:not(.tr-grow), .tr-cl .kd:not(.or)'), { opacity: [0, 1], duration: 60, delay: stagger(0.8) }, t4)
-    .add(q('.tr-count'), { opacity: [0, 1], duration: 40 }, t4 + 40)
-    .add(q('.tr-cl .or, .tr-grow'), { opacity: [0, 1], scale: [0.3, 1], duration: 50, delay: stagger(10), ease: 'outBack' }, t4 + 90);
-}
-
 // ============================================================ scènes
 const DEFS = {
   // ---------------------------------------------------------- titel
@@ -296,13 +241,15 @@ const DEFS = {
         $('.art', root).innerHTML = `
           ${DEPT.map(([n, x, y], i) => {
             const pts = blob(x, y, 96, 34, 31 + i * 17);
-            return `<g class="dept" data-dx="${BX - x}" data-dy="${BY - y}"><g class="hl">${hairlines(pts)}</g>${knots(pts, (k) => (k === 3 ? 'bl' : k === 7 ? 'or' : ''))}<text class="dept-l" x="${x}" y="${y + 112}" text-anchor="middle">${n}</text></g>`;
+            return `<g class="dept" data-dx="${BX - x}" data-dy="${BY - y}"><g class="dept-in"><g class="hl">${hairlines(pts)}</g>${knots(pts, (k) => (k === 3 ? 'bl' : k === 7 ? 'or' : ''))}<text class="dept-l" x="${x}" y="${y + 112}" text-anchor="middle">${n}</text></g></g>`;
           }).join('')}
           <g class="people">
             ${PEOPLE.map(([x, y, ex, ey]) => `<path class="pl" d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}
             ${PEOPLE.map(([x, y]) => `<g class="pp"><circle class="pp-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><circle class="kd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/></g>`).join('')}
           </g>`;
         const links = drawable(q('.pl'));
+        animate(q('.dept-in'), { y: [-7, 7], duration: 2600, delay: stagger(420), loop: true, alternate: true, ease: 'inOutSine' });
+        animate(q('.dept .kd'), { opacity: [1, 0.3], duration: 900, delay: stagger(45, { from: 'random' }), loop: true, alternate: true, ease: 'inOutSine' });
         const tl = timeline()
           .add(q('.dept'), { opacity: [0, 1], scale: [0.7, 1], duration: 80, delay: stagger(25), ease: 'outCubic' }, 30)
           .add(q('.dept'), {
@@ -341,64 +288,43 @@ const DEFS = {
     },
   },
 
-  // ---------------------------------------------------------- kennis
-  kennis: {
-    vh: 700,
-    stops: [
-      [0.3, 'Kennis', 'Afdelingen verschijnen: wij beginnen bij het productteam, communicatie en data kunnen later. Een deel kennis staat op papier (explicit), een groot deel zit in hoofden (tacit).'],
-      [0.52, 'Vastzetten', 'Nieuw: ook tacit kennis kun je vastzetten. Het brein schrijft mee.'],
-      [0.66, 'Eén basis', 'Alles op één gedeelde basis, geen eiland per afdeling.'],
-      [0.82, 'Vier onderdelen', 'Skills, MCP, hooks en agents. Het AI-deel; het fundament eromheen telt even zwaar.'],
-      [0.97, 'Dit is CEDA OS', 'Eerlijk: nu twee testskills. De rest is het plan, en dat bouwen we samen.'],
-    ],
-    brain: poses(
-      [0, { ...SIDE, o: 1, state: 'idle' }],
-      [0.08, { ...CORNER, state: 'listening' }],
-      [0.38, { state: 'review' }],
-      [0.55, { state: 'thinking' }],
-      [0.86, { ...CORNER }],
-      [0.93, { ...SIDE, state: 'speaking' }],
-    ),
-    build(root) {
-      const q = (s) => `#kennis ${s}`;
-      const DEPT = [['Product', 1], ['Design', 1], ['Engineering', 1], ['QA', 1], ['Communicatie', 0], ['Data', 0]];
-      const PART = [['Skills', 'Kennis die laadt wanneer nodig'], ['MCP', 'Verbinding met tools en data'], ['Hooks', 'Controles die altijd draaien'], ['Agents', 'Rollen die een taak oppakken']];
-      $('.art', root).innerHTML = `
-        ${DEPT.map(([n, core], i) => `
-          <g class="tile${core ? '' : ' ook'}"><g class="tile-in">
-            <rect x="${40 + i * 260}" y="300" width="220" height="120" rx="16"/>
-            <text x="${150 + i * 260}" y="${core ? 368 : 358}" text-anchor="middle">${n}</text>
-            ${core ? '' : `<text class="sm" x="${150 + i * 260}" y="390" text-anchor="middle">ook mogelijk</text>`}
-          </g></g>`).join('')}
-        ${DEPT.map((_, i) => {
-          const x = 93 + i * 260;
-          return `<rect class="chip ex" x="${x}" y="446" width="26" height="26" rx="5"/><rect class="chip ex" x="${x + 44}" y="446" width="26" height="26" rx="5"/><rect class="chip ti" x="${x + 88}" y="446" width="26" height="26" rx="13"/>`;
-        }).join('')}
-        <g class="legend">
-          <rect x="40" y="506" width="16" height="16" rx="3" fill="var(--ink)"/><text class="sm" x="66" y="520">Op papier (explicit)</text>
-          <rect x="290" y="506" width="16" height="16" rx="8" fill="none" stroke="var(--oranje)" stroke-width="2" stroke-dasharray="4 4"/><text class="sm" x="316" y="520">In hoofden (tacit)</text>
-        </g>
-        <g class="legend leg3"><rect x="520" y="506" width="16" height="16" rx="3" fill="var(--blauw)"/><text class="sm" x="546" y="520">Vastgezet</text></g>
-        <g class="base"><rect x="40" y="580" width="1520" height="76" rx="16"/><text x="800" y="628" text-anchor="middle">Eén gedeelde basis</text></g>
-        ${PART.map(([h, s], i) => `
-          <g class="blk"><rect x="${40 + i * 386.7}" y="700" width="360" height="140" rx="16"/>
-          <text x="${66 + i * 386.7}" y="758">${h}</text><text class="sm" x="${66 + i * 386.7}" y="794">${s}</text></g>`).join('')}`;
-
-      const tl = timeline()
-        .add(q('.tile-in'), { opacity: [0, 1], y: [30, 0], duration: 90, delay: stagger(18), ease: 'outCubic' }, 40)
-        .add(q('.chip'), { opacity: [0, 1], scale: [0.4, 1], duration: 50, delay: stagger(3), ease: 'outBack' }, 205)
-        .add(q('.legend:not(.leg3)'), { opacity: [0, 1], duration: 60 }, 250)
-        .add(q('.chip.ti'), { rx: [13, 5], fillOpacity: [0, 1], strokeOpacity: [1, 0], duration: 110, delay: stagger(16) }, 390)
-        .add(q('.leg3'), { opacity: [0, 1], duration: 60 }, 470)
-        .add(q('.base'), { opacity: [0, 1], y: [70, 0], duration: 90, ease: 'outCubic' }, 560)
-        .add(q('.tile-in, .chip, .legend'), { opacity: [1, 0.28], duration: 60 }, 690)
-        .add(q('.blk'), { opacity: [0, 1], y: [40, 0], duration: 90, delay: stagger(26), ease: 'outCubic' }, 700)
-        .add(q('.tile-in, .chip, .legend'), { opacity: [0.28, 0], duration: 50 }, 860)
-        .add(q('.base, .blk'), { opacity: [1, 0], y: [0, 40], duration: 60 }, 870);
-      caps(tl, root, [[40, 370], [385, 540], [555, 680], [695, 860], [890, null]]);
-      return done(tl);
-    },
-  },
+  // ---------------------------------------------------------- dit is ceda os
+  kennis: (() => {
+    const BX = 800 + SIDE.x * 1600;
+    const BY = 450 + SIDE.y * 900;
+    const PART = [
+      ['Skills', 'kennis die laadt wanneer nodig', 1390, 240],
+      ['MCP', 'verbinding met tools en data', 1450, 560],
+      ['Hooks', 'controles die altijd draaien', 1210, 730],
+      ['Agents', 'rollen die een taak oppakken', 760, 680],
+    ];
+    return {
+      vh: 300,
+      stops: [
+        [0.4, 'Vier onderdelen', 'Skills, MCP, hooks en agents. Het AI-deel; het fundament eromheen telt even zwaar.'],
+        [0.92, 'Dit is CEDA OS', 'Eerlijk: nu twee testskills. De rest is het plan, en dat bouwen we samen.'],
+      ],
+      brain: poses([0, { ...SIDE, o: 1, state: 'idle' }], [0.3, { state: 'thinking' }], [0.75, { state: 'speaking' }]),
+      build(root) {
+        const q = (s) => `#kennis ${s}`;
+        $('.art', root).innerHTML = PART.map(([n, d, x, y], i) => {
+          const pts = blob(x, y, 46, 14, 71 + i * 13);
+          const a = Math.atan2(y - BY, x - BX);
+          return `<path class="pl ko-l" d="M${(BX + Math.cos(a) * 200).toFixed(1)} ${(BY + Math.sin(a) * 135).toFixed(1)} L${(x - Math.cos(a) * 52).toFixed(1)} ${(y - Math.sin(a) * 42).toFixed(1)}"/>
+            <g class="ko"><g class="hl">${hairlines(pts)}</g>${knots(pts, (k) => (k % 4 === 0 ? 'bl' : ''))}
+            <text class="ko-n" x="${x}" y="${y + 74}" text-anchor="middle">${n}</text><text class="sm" x="${x}" y="${y + 100}" text-anchor="middle">${d}</text></g>`;
+        }).join('');
+        const links = drawable(q('.ko-l'));
+        const tl = timeline()
+          .add(links, { draw: ['0 0', '0 1'], duration: 90, delay: stagger(40), ease: 'outCubic' }, 80)
+          .add(q('.ko'), { opacity: [0, 1], scale: [0.6, 1], duration: 70, delay: stagger(40), ease: 'outBack' }, 120)
+          .add(q('.ko .kd.bl'), { fill: ['#8ea8ff', '#dd784b'], duration: 60, delay: stagger(6) }, 700);
+        animate(q('.ko .kd'), { opacity: [1, 0.35], duration: 1100, delay: stagger(70, { from: 'random' }), loop: true, alternate: true, ease: 'inOutSine' });
+        caps(tl, root, [[40, 640], [680, null]]);
+        return done(tl);
+      },
+    };
+  })(),
 
   // ---------------------------------------------------------- wat je maakt
   maken: {
@@ -422,10 +348,24 @@ const DEFS = {
         </g>
         ${[['Library', 'Logica zonder scherm', 400], ['App', 'Een scherm voor gebruikers', 800], ['Developer-tool', 'Gereedschap voor andere bouwers', 1200]]
           .map(([n, d, x]) => `<g class="mk-label"><text x="${x}" y="668" text-anchor="middle">${n}</text><text class="sm" x="${x}" y="702" text-anchor="middle">${d}</text></g>`).join('')}`;
+      // knopen op elk hoekpunt: dezelfde taal als het brein
+      $$('.mk', root).forEach((g) => {
+        let dots = '';
+        $$('path', g).forEach((el) => {
+          const n = el.getAttribute('d').match(/-?\d+(\.\d+)?/g).map(Number);
+          for (let i = 0; i + 1 < n.length; i += 2) dots += `<circle class="kd" cx="${n[i]}" cy="${n[i + 1]}" r="3.4"/>`;
+        });
+        $$('rect', g).forEach((el) => {
+          const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => +el.getAttribute(k));
+          dots += [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([cx, cy]) => `<circle class="kd" cx="${cx}" cy="${cy}" r="3.4"/>`).join('');
+        });
+        g.insertAdjacentHTML('beforeend', `<g class="mk-dots">${dots}</g>`);
+      });
       const parts = [1, 2, 3].map((i) => drawable(q(`.mk${i} .st`)));
       const tl = timeline();
       parts.forEach((p, i) => tl.add(p, { draw: ['0 0', '0 1'], duration: 150, delay: stagger(14), ease: 'inOut(2)' }, 120 + i * 70));
-      tl.add(q('.mk-label'), { opacity: [0, 1], y: [16, 0], duration: 80, delay: stagger(40), ease: 'outCubic' }, 330);
+      tl.add(q('.mk-dots'), { opacity: [0, 1], duration: 60, delay: stagger(70) }, 200)
+        .add(q('.mk-label'), { opacity: [0, 1], y: [16, 0], duration: 80, delay: stagger(40), ease: 'outCubic' }, 330);
       caps(tl, root, [[40, null]]);
       return done(tl);
     },
@@ -615,75 +555,84 @@ const DEFS = {
     };
   })(),
 
-  // ---------------------------------------------------------- library
-  library: {
-    vh: 460,
-    stops: [
-      [0.1, 'Een library', 'Een library is logica zonder scherm, los van elk framework.'],
-      [0.4, 'Vijf onderdelen', 'Bouwen en kwaliteit, ontwerp van de API, data en veiligheid, uitbrengen, documentatie.'],
-      [0.75, 'Bouwblokken', 'Per onderdeel de blokken uit de docs, elk met een keuze en een reden.'],
-      [0.98, '56 en groeit mee', 'In totaal 56 blokken. Elke les wordt een nieuw blok (oranje). Daarom wordt de plugin geüpdatet.'],
-    ],
-    brain: poses([0, { ...CORNER, o: 1, state: 'asleep' }], [0.06, { state: 'reading' }]),
-    build(root) {
-      const q = (s) => `#library ${s}`;
-      root.querySelector('.art').innerHTML = treeArt({
-        root: 'Library',
-        parts: [
-          ['Bouwen en kwaliteit', ['Omgeving', 'Lint en format', 'Typechecker', 'Tests', 'Controle', 'Structuur']],
-          ['Ontwerp van de API', ['Logica', 'Publiek oppervlak', 'Fouten', 'Config en secrets']],
-          ['Data en veiligheid', ['Data', 'Testdata']],
-          ['Uitbrengen', ['Versies', 'Changelog']],
-          ['Documentatie', ['README', 'Docstrings']],
-        ],
-        total: 56,
-        grow: 7,
-      });
-      const tl = treeTimeline(q, [20, 250, 585, 845]);
-      caps(tl, root, [[20, 220], [250, 560], [585, 830], [845, null]]);
-      return done(tl);
-    },
-  },
-
-  // ---------------------------------------------------------- app
-  app: {
-    vh: 460,
-    stops: [
-      [0.12, 'Drie kanten', 'Front-end, back-end en data. De logica is dezelfde als in een library.'],
-      [0.45, 'Front-end', 'Acht onderdelen uit de docs. Open rondjes kiezen we nog.'],
-      [0.9, 'Vijftig blokken', 'Van scherm tot levering. Ook deze lijst groeit mee.'],
-    ],
-    brain: poses([0, { ...CORNER, o: 1, state: 'reading' }], [0.06, { state: 'analyse' }]),
-    build(root) {
-      const q = (s) => `#app ${s}`;
-      root.querySelector('.art').innerHTML = treeArt({
-        root: 'App',
-        parts: [
-          ['Front-end', ['Scherm', 'Gereedschap|open', 'Design system|open', 'Patronen|open', 'Contract|open', 'Toegankelijkheid', 'Levering', 'Desktop-schil|open']],
-          ['Back-end', []],
-          ['Data', []],
-        ],
-        total: 50,
-        grow: 5,
-        legend: true,
-      });
-      const tl = timeline()
-        .add(q('.tr-root'), { opacity: [0, 1], duration: 40 }, 10)
-        .add(drawable(q('.tr-e1')), { draw: ['0 0', '0 1'], duration: 50, delay: stagger(8), ease: 'outCubic' }, 25)
-        .add(q('.tr-part'), { opacity: [0, 1], duration: 30, delay: stagger(8) }, 50)
-        .add(q('.tr-part:not(.p0), .tr-e1:not(.p0)'), { opacity: [1, 0.25], duration: 40 }, 265)
-        .add(drawable(q('.tr-e2')), { draw: ['0 0', '0 1'], duration: 80, delay: stagger(5), ease: 'outCubic' }, 280)
-        .add(q('.tr-leaf'), { opacity: [0, 1], duration: 50, delay: stagger(8) }, 320)
-        .add(q('.tr-legend'), { opacity: [0, 1], duration: 40 }, 420)
-        .add(q('.tr-legend'), { opacity: [1, 0], duration: 30 }, 600)
-        .add(q('.tr-tree'), { opacity: [1, 0.35], duration: 50 }, 620)
-        .add(q('.tr-cl .hl, .tr-cl .kd:not(.or)'), { opacity: [0, 1], duration: 70, delay: stagger(1) }, 640)
-        .add(q('.tr-count'), { opacity: [0, 1], duration: 40 }, 700)
-        .add(q('.tr-cl .or, .tr-grow'), { opacity: [0, 1], scale: [0.3, 1], duration: 50, delay: stagger(12), ease: 'outBack' }, 780);
-      caps(tl, root, [[20, 230], [265, 600], [620, null]]);
-      return done(tl);
-    },
-  },
+  // ---------------------------------------------------------- drie lagen
+  lagen: (() => {
+    const X0 = 780;
+    const X1 = 1400;
+    const BAND = [['fe', 'Front-end', 'toont alleen', 390], ['be', 'Back-end', 'de logica', 520], ['da', 'Data', 'bewaart', 650]];
+    const row = (y, n, seed, jit = 10) => {
+      const rnd = seeded(seed);
+      return Array.from({ length: n }, (_, i) => [X0 + ((X1 - X0) * i) / (n - 1) + (rnd() - 0.5) * jit, y + (rnd() - 0.5) * jit * 2.2]);
+    };
+    const chain = (pts) => pts.slice(1).map(([x, y], i) => `<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('')
+      + pts.slice(2).filter((_, i) => i % 2 === 0).map(([x, y], i) => `<line x1="${pts[i * 2][0].toFixed(1)}" y1="${pts[i * 2][1].toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('');
+    const band = (cls, y, seed, label, sub) => {
+      const pts = row(y, 15, seed);
+      return `<g class="band ${cls}"><g class="hl">${chain(pts)}</g>${knots(pts, (i) => (i % 5 === 2 ? 'bl' : ''))}
+        <text class="band-n" x="${X0 - 34}" y="${y - 2}" text-anchor="end">${label}</text><text class="sm" x="${X0 - 34}" y="${y + 24}" text-anchor="end">${sub}</text></g>`;
+    };
+    const links = (y0, y1, seed) => {
+      const a = row(y0, 15, seed);
+      const b = row(y1, 15, seed + 1);
+      return [1, 4, 7, 10, 13].map((i) => `<line x1="${a[i][0].toFixed(1)}" y1="${a[i][1].toFixed(1)}" x2="${b[i][0].toFixed(1)}" y2="${b[i][1].toFixed(1)}"/>`).join('');
+    };
+    const basis = (() => {
+      const rnd = seeded(23);
+      return Array.from({ length: 56 }, (_, i) => [X0 + ((X1 - X0) * (i % 19)) / 18 + (rnd() - 0.5) * 18, 740 + Math.floor(i / 19) * 26 + (rnd() - 0.5) * 12]);
+    })();
+    const grow = [[X1 + 40, 750], [X1 + 62, 780], [X1 + 34, 806], [X1 + 80, 756]];
+    return {
+      vh: 560,
+      stops: [
+        [0.1, 'Drie lagen', 'Elk product heeft dezelfde drie lagen: front-end, back-end (de logica) en data.'],
+        [0.27, 'Library', 'Een library is logica en data, zonder scherm.'],
+        [0.43, 'App', 'Een app zet er een front-end op. De logica is dezelfde als in een library.'],
+        [0.61, 'Front-end wisselen', 'Separation of concerns: de front-end toont alleen. Wissel web voor desktop en de logica blijft staan. Makkelijk te wisselen en te onderhouden.'],
+        [0.79, 'Eén basis', 'Daaronder de bouwblokken uit de docs: 56 voor een library, 50 voor een app. Elk met een keuze en een reden.'],
+        [0.97, 'Groeit mee', 'Elke les wordt een nieuw blok (oranje). Daarom wordt de plugin geüpdatet.'],
+      ],
+      brain: poses([0, { ...CORNER, o: 1, state: 'reading' }], [0.5, { state: 'analyse' }], [0.75, { state: 'review' }]),
+      build(root) {
+        const q = (s) => `#lagen ${s}`;
+        $('.art', root).innerHTML = `
+          <g class="hl lk lk1">${links(390, 520, 3)}</g>
+          <g class="hl lk lk2">${links(520, 650, 5)}</g>
+          ${band('fe', 390, 3, 'Front-end', 'toont alleen')}
+          ${band('fe2', 390, 9, 'Front-end', 'toont alleen')}
+          ${band('be', 520, 5, 'Back-end', 'de logica')}
+          ${band('da', 650, 7, 'Data', 'bewaart')}
+          <text class="mono fe-tag" x="${X1}" y="358" text-anchor="end">web</text>
+          <text class="mono fe2-tag" x="${X1}" y="358" text-anchor="end">desktop</text>
+          <g class="brk brk-lib"><path d="M${X1 + 50} 500 h12 V670 h-12"/><text class="sm" x="${X1 + 76}" y="592">library</text></g>
+          <g class="brk brk-app"><path d="M${X1 + 50} 370 h12 V670 h-12"/><text class="sm" x="${X1 + 76}" y="526">app</text></g>
+          <g class="basis"><g class="hl">${hairlines(basis)}</g>${knots(basis, (i) => (i % 7 === 3 ? 'bl' : 'dim'))}
+            <text class="band-n" x="${X0 - 34}" y="762" text-anchor="end">Basis</text><text class="sm" x="${X0 - 34}" y="788" text-anchor="end">bouwblokken</text></g>
+          <g class="grow"><g class="hl">${grow.map(([x, y], i) => `<line x1="${x}" y1="${y}" x2="${basis[18 + 19 * (i % 2)][0]}" y2="${basis[18 + 19 * (i % 2)][1]}"/>`).join('')}</g>${knots(grow, () => 'or')}</g>`;
+        const tl = timeline()
+          .add(q('.da'), { opacity: [0, 1], x: [-20, 0], duration: 60, ease: 'outCubic' }, 20)
+          .add(q('.be'), { opacity: [0, 1], x: [-20, 0], duration: 60, ease: 'outCubic' }, 50)
+          .add(q('.fe'), { opacity: [0, 1], x: [-20, 0], duration: 60, ease: 'outCubic' }, 80)
+          .add(q('.lk'), { opacity: [0, 1], duration: 60 }, 110)
+          .add(q('.fe-tag'), { opacity: [0, 1], duration: 40 }, 120)
+          .add(q('.fe, .lk1, .fe-tag'), { opacity: [1, 0.12], duration: 50 }, 225)
+          .add(q('.brk-lib'), { opacity: [0, 1], duration: 40 }, 240)
+          .add(q('.brk-lib'), { opacity: [1, 0], duration: 30 }, 380)
+          .add(q('.fe, .lk1, .fe-tag'), { opacity: [0.12, 1], duration: 50 }, 385)
+          .add(q('.brk-app'), { opacity: [0, 1], duration: 40 }, 400)
+          .add(q('.brk-app'), { opacity: [1, 0], duration: 30 }, 540)
+          .add(q('.fe, .fe-tag'), { opacity: [1, 0], x: [0, 120], duration: 60, ease: 'inCubic' }, 550)
+          .add(q('.fe2, .fe2-tag'), { opacity: [0, 1], x: [-120, 0], duration: 60, ease: 'outCubic' }, 590)
+          .add(q('.be .kd'), { fill: ['#edebe7', '#8ea8ff'], duration: 40, delay: stagger(3) }, 555)
+          .add(q('.be .kd'), { fill: ['#8ea8ff', '#edebe7'], duration: 40, delay: stagger(3) }, 640)
+          .add(q('.basis'), { opacity: [0, 1], y: [30, 0], duration: 70, ease: 'outCubic' }, 710)
+          .add(q('.grow'), { opacity: [0, 1], duration: 50 }, 890)
+          .add(q('.grow .kd'), { scale: [0.2, 1], duration: 50, delay: stagger(12), ease: 'outBack' }, 890);
+        animate(q('.band .kd, .basis .kd'), { opacity: [1, 0.4], duration: 1300, delay: stagger(40, { from: 'random' }), loop: true, alternate: true, ease: 'inOutSine' });
+        caps(tl, root, [[20, 200], [220, 360], [380, 520], [545, 690], [705, 870], [885, null]]);
+        return done(tl);
+      },
+    };
+  })(),
 
   // ---------------------------------------------------------- samen
   samen: (() => {
@@ -842,42 +791,32 @@ const DEFS = {
 
   // ---------------------------------------------------------- zelf doen
   zelf: (() => {
-    const LINES = [
-      ['pr', '/plugin marketplace add asewnandan/ceda-os'],
-      ['pr', '/plugin install ceda-os@cedanl'],
-      ['cm', '# en dan: de case'],
+    const Q = [
+      ['Is de basis makkelijk te snappen?', 'Zonder uitleg van mij.'],
+      ['Klopt hij voor nieuw én bestaand werk?', 'Greenfield, brownfield en wat we nog missen.'],
+      ['Is de fundering makkelijk uit te breiden?', 'Een nieuw blok, skill of producttype erbij.'],
+      ['Hoe werken jullie?', 'Die werkwijze nemen we mee.'],
     ];
-    const total = LINES.reduce((n, [, s]) => n + s.length, 0);
     return {
-      vh: 330,
+      vh: 340,
       stops: [
-        [0.22, 'Geen demo', 'De verrassing: vanmiddag doen jullie het zelf.'],
-        [0.9, 'Installeren', 'Twee commando\'s in Claude Code. De case delen we na de lunch.'],
+        [0.2, 'Geen demo', 'De verrassing: vanmiddag doen jullie het zelf.'],
+        [0.55, 'De laatste test', 'Dit is de laatste test voor de eerste echte release en docs, eind december.'],
+        [0.92, 'Waar we op letten', 'Vier vragen. Schrijf op waar je vastloopt en hoe jij het zou doen.'],
       ],
-      brain: poses(
-        [0, { ...PERSON, o: 0, state: 'idle' }],
-        [0.12, { ...RIGHT, o: 1 }],
-        [0.46, { state: 'reading' }],
-        [0.86, { state: 'speaking' }],
-      ),
+      brain: poses([0, { ...PERSON, o: 0, state: 'idle' }], [0.15, { ...RIGHT, o: 1 }], [0.45, { state: 'speaking' }], [0.75, { state: 'listening' }]),
       build(root) {
-        const tl = timeline().add($('.term', root), { opacity: [0, 1], y: [30, 0], duration: 70, ease: 'outCubic' }, 440);
-        caps(tl, root, [[40, 420], [440, null]]);
-        const body = $('.term-body', root);
-        let shown = -1;
-        const tick = (t) => {
-          const n = Math.round(clamp((t - 480) / 360) * total);
-          if (n === shown) return;
-          shown = n;
-          let left = n;
-          body.innerHTML = LINES.map(([cls, s]) => {
-            const part = s.slice(0, Math.max(0, left));
-            left -= s.length;
-            if (!part) return '';
-            return cls === 'pr' ? `<span class="pmt">&gt;</span> ${part}` : `<span class="cm">${part}</span>`;
-          }).filter(Boolean).join('\n') + '<span class="caret"></span>';
-        };
-        return done(tl, tick);
+        const q = (s) => `#zelf ${s}`;
+        const Y0 = 440;
+        $('.art', root).innerHTML = `
+          <path class="q-line" d="M118 ${Y0} V${Y0 + 96 * (Q.length - 1)}"/>
+          ${Q.map(([h, d], i) => `<g class="q"><circle class="kd${i === Q.length - 1 ? ' or' : ' bl'}" cx="118" cy="${Y0 + i * 96}" r="7"/>
+            <text class="q-h" x="146" y="${Y0 + i * 96 + 8}">${h}</text><text class="sm" x="146" y="${Y0 + i * 96 + 38}">${d}</text></g>`).join('')}`;
+        const tl = timeline()
+          .add(drawable(q('.q-line')), { draw: ['0 0', '0 1'], duration: 120, ease: 'inOut(2)' }, 700)
+          .add(q('.q'), { opacity: [0, 1], x: [-14, 0], duration: 50, delay: stagger(35), ease: 'outCubic' }, 710);
+        caps(tl, root, [[40, 330], [360, 660], [690, null]]);
+        return done(tl);
       },
     };
   })(),
@@ -898,6 +837,117 @@ const DEFS = {
       return done(tl);
     },
   },
+
+  // ---------------------------------------------------------- installeren (na de lunch)
+  installeren: (() => {
+    const LINES = [
+      ['pr', '/plugin marketplace add cedanl/ceda-os'],
+      ['pr', '/plugin install ceda-os@cedanl'],
+      ['cm', '# klaar: CEDA OS staat in Claude Code'],
+    ];
+    const total = LINES.reduce((n, [, str]) => n + str.length, 0);
+    return {
+      vh: 220,
+      stops: [[0.6, 'Installeren', 'Na de lunch. Twee commando\'s in Claude Code. De repo cedanl/ceda-os is privé: iedereen moet lid zijn van de cedanl-org en ingelogd met gh auth login.']],
+      brain: poses([0, { ...RIGHT, o: 0, state: 'reading' }], [0.2, { o: 1 }]),
+      build(root) {
+        const tl = timeline().add($('.term', root), { opacity: [0, 1], y: [30, 0], duration: 70, ease: 'outCubic' }, 120);
+        caps(tl, root, [[40, null]]);
+        const body = $('.term-body', root);
+        let shown = -1;
+        const tick = (t) => {
+          const n = Math.round(clamp((t - 160) / 420) * total);
+          if (n === shown) return;
+          shown = n;
+          let left = n;
+          body.innerHTML = LINES.map(([cls, str]) => {
+            const part = str.slice(0, Math.max(0, left));
+            left -= str.length;
+            if (!part) return '';
+            return cls === 'pr' ? `<span class="pmt">&gt;</span> ${part}` : `<span class="cm">${part}</span>`;
+          }).filter(Boolean).join('\n') + '<span class="caret"></span>';
+        };
+        return done(tl, tick);
+      },
+    };
+  })(),
+
+  // ---------------------------------------------------------- spiekbrief
+  spiek: (() => {
+    const C = [
+      ['/ceda-os:setup', 'Controleert git, gh, node, pnpm en uv. Installeert niets.'],
+      ['/ceda-os:init', 'Zet een nieuw product op: type en startpunt, stack, CEDA OS-laag, thema, skills. Bouwt en checkt.'],
+      ['/ceda-os:about', 'Wat CEDA OS is en welke skills erin zitten.'],
+    ];
+    return {
+      vh: 200,
+      stops: [[0.5, 'Spiekbrief', 'Begin met setup, dan init. Nu beschikbaar: App, greenfield. Library, developer-tool en brownfield volgen.']],
+      brain: poses([0, { ...RIGHT, o: 1, state: 'reading' }], [0.6, { o: 0 }]),
+      build(root) {
+        const q = (s) => `#spiek ${s}`;
+        $('.art', root).innerHTML = `
+          <path class="q-line" d="M118 380 V${380 + 130 * (C.length - 1)}"/>
+          ${C.map(([c, d], i) => `<g class="q"><circle class="kd bl" cx="118" cy="${380 + i * 130}" r="7"/>
+            <text class="cmd" x="146" y="${380 + i * 130 + 9}">${c}</text><text class="sm" x="146" y="${380 + i * 130 + 44}">${d}</text></g>`).join('')}
+          <g class="q"><text class="mono" x="146" y="790">nu: App, greenfield  ·  straks: Library, Developer-tool, brownfield</text></g>`;
+        const tl = timeline()
+          .add(drawable(q('.q-line')), { draw: ['0 0', '0 1'], duration: 100, ease: 'inOut(2)' }, 60)
+          .add(q('.q'), { opacity: [0, 1], x: [-14, 0], duration: 50, delay: stagger(40), ease: 'outCubic' }, 80);
+        caps(tl, root, [[30, null]]);
+        return done(tl);
+      },
+    };
+  })(),
+
+  // ---------------------------------------------------------- de case
+  case: (() => {
+    // Draadmodel van een auto: twee zijaanzichten met een verschuiving, verbonden tot een 3D-gevoel.
+    const SIDE_P = [[0, 60], [4, 40], [44, 32], [98, 4], [206, 2], [262, 30], [328, 38], [340, 60], [298, 60], [270, 40], [242, 60], [104, 60], [76, 40], [48, 60]];
+    const car = (ox, oy, k) => SIDE_P.map(([x, y]) => [ox + x * k, oy + y * k * 1.4]);
+    const A = car(880, 400, 1.55);
+    const B = A.map(([x, y]) => [x + 70, y - 40]);
+    const WHEELS = [[76, 60], [270, 60]].flatMap(([x, y]) => [[880 + x * 1.55, 400 + y * 1.55 * 1.4], [950 + x * 1.55, 360 + y * 1.55 * 1.4]]);
+    const edge = (P) => P.map(([x, y], i) => { const [x2, y2] = P[(i + 1) % P.length]; return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
+    const across = A.map(([x, y], i) => `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${B[i][0].toFixed(1)}" y2="${B[i][1].toFixed(1)}"/>`).join('');
+    const SRC = [['RDW: voertuigen', 'merk, kleur, APK', 620, 400], ['RDW: brandstof', 'brandstof en CO₂', 620, 560], ['jouw idee', 'nog een bron', 620, 720]];
+    return {
+      vh: 300,
+      stops: [
+        [0.3, 'De case', 'Bouw een web app op open data van de RDW (opendata.rdw.nl, geen sleutel nodig). Kenteken in: merk, kleur en APK-datum eruit. Dataset m9d7-ebf2.'],
+        [0.9, 'Maak het creatief', 'Bijvoorbeeld een 3D-auto in de echte kleur (zelf bouwen, bijv. three.js), gekoppeld aan een tweede bron: brandstof en CO₂ (dataset 8ys7-d773) of iets eigens.'],
+      ],
+      brain: poses([0, { ...RIGHT, o: 0, state: 'idle' }]),
+      build(root) {
+        const q = (s) => `#case ${s}`;
+        const carMid = [1170, 470];
+        $('.art', root).innerHTML = `
+          <g class="plate"><text class="mono plate-t" x="200" y="566">kenteken</text><text class="plate-k" x="200" y="612">27-LZH-3</text></g>
+          ${SRC.map(([n, d, x, y], i) => `<path class="pl src-l s${i}" d="M370 590 C${x - 120} 590 ${x - 160} ${y} ${x - 14} ${y}"/>
+            <path class="pl src-r s${i}" d="M${x + 14} ${y} C${x + 160} ${y} ${carMid[0] - 260} ${carMid[1] + 40} ${carMid[0] - 220} ${carMid[1] + 40}"/>
+            <g class="src s${i}"><circle class="kd${i === 2 ? ' or' : ' bl'}" cx="${x}" cy="${y}" r="7"/><text class="src-n" x="${x + 20}" y="${y - 14}">${n}</text><text class="sm" x="${x + 20}" y="${y + 30}">${d}</text></g>`).join('')}
+          <g class="car">
+            <g class="hl">${edge(B)}${across}${edge(A)}</g>
+            ${WHEELS.map(([x, y]) => `<circle class="wheel" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="27"/>`).join('')}
+            ${knots([...A, ...B], (i) => (i % 5 === 0 ? 'bl' : ''))}
+          </g>
+          <text class="mono car-t" x="${carMid[0]}" y="610" text-anchor="middle">web app · 3D in de echte kleur</text>`;
+        const tl = timeline()
+          .add(q('.plate'), { opacity: [0, 1], duration: 50 }, 40)
+          .add(drawable(q('.src-l.s0')), { draw: ['0 0', '0 1'], duration: 70, ease: 'outCubic' }, 80)
+          .add(q('.src.s0'), { opacity: [0, 1], duration: 40 }, 120)
+          .add(drawable(q('.src-r.s0')), { draw: ['0 0', '0 1'], duration: 70, ease: 'outCubic' }, 160)
+          .add(q('.car'), { opacity: [0, 1], duration: 70 }, 200)
+          .add(q('.car-t'), { opacity: [0, 1], duration: 40 }, 240)
+          .add(drawable(q('.src-l.s1, .src-l.s2')), { draw: ['0 0', '0 1'], duration: 70, delay: stagger(40), ease: 'outCubic' }, 560)
+          .add(q('.src.s1, .src.s2'), { opacity: [0, 1], duration: 40, delay: stagger(40) }, 600)
+          .add(drawable(q('.src-r.s1, .src-r.s2')), { draw: ['0 0', '0 1'], duration: 70, delay: stagger(40), ease: 'outCubic' }, 640)
+          .add(q('.car .kd'), { fill: ['#edebe7', '#dd784b'], duration: 80, delay: stagger(2) }, 700);
+        animate(q('.car'), { x: [-6, 6], y: [-4, 4], duration: 3200, loop: true, alternate: true, ease: 'inOutSine' });
+        caps(tl, root, [[30, 520], [545, null]]);
+        return done(tl);
+      },
+    };
+  })(),
 };
 
 // ============================================================ sprekersnotities (?presenter)
