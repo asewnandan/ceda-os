@@ -219,30 +219,48 @@ const DEFS = {
       const a = (i / 10) * Math.PI * 2 + 0.3;
       return [BX + Math.cos(a) * 390, BY + Math.sin(a) * 330, BX + Math.cos(a) * 200, BY + Math.sin(a) * 135];
     });
+    // Samen: de clusters schuiven halverwege naar hun gezamenlijke midden en raken verbonden.
+    const MX = DEPT.reduce((t, d) => t + d[1], 0) / DEPT.length;
+    const MY = DEPT.reduce((t, d) => t + d[2], 0) / DEPT.length;
+    const PULL = 0.42;
+    const PTS = DEPT.map(([, x, y], i) => blob(x, y, 96, 34, 31 + i * 17));
+    const CROSS = (() => {
+      const moved = PTS.map((pts, i) => pts.map(([x, y]) => [x + (MX - DEPT[i][1]) * PULL, y + (MY - DEPT[i][2]) * PULL]));
+      let out = '';
+      for (let i = 0; i < moved.length; i++) for (let j = i + 1; j < moved.length; j++) {
+        const pairs = [];
+        moved[i].forEach((a, ai) => moved[j].forEach((b, bi) => pairs.push([(a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, ai, bi])));
+        pairs.sort((u, v) => u[0] - v[0]).slice(0, 3).forEach(([, ai, bi]) => {
+          const [x1, y1] = moved[i][ai];
+          const [x2, y2] = moved[j][bi];
+          out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+        });
+      }
+      return out;
+    })();
     return {
-      vh: 380,
+      vh: 460,
       stops: [
-        [0.2, 'Elke afdeling', 'Elke afdeling heeft eigen kennis. De vier zijn een voorbeeld; communicatie of data kan net zo goed.'],
-        [0.55, 'Eén brein', 'Die kennis leggen we vast in één brein: wat op papier staat en wat in hoofden zit.'],
-        [0.85, 'Iedereen', 'Daarna gebruikt iedereen in het bedrijf het automatisch, in het werk dat ze al doen.'],
+        [0.15, 'Elke afdeling', 'Elke afdeling heeft eigen kennis. De vier zijn een voorbeeld; communicatie of data kan net zo goed.'],
+        [0.38, 'Samen', 'Samen maakt al die kennis het beste product. Maar niemand onthoudt alles, en niemand doet het elke keer volgens de standaard.'],
+        [0.7, 'Het brein onthoudt', 'Daarom leggen we het vast in één brein. Dat onthoudt het voor je en past het automatisch toe, elke keer.'],
+        [0.88, 'Iedereen', 'Daarna gebruikt iedereen in het bedrijf het automatisch, in het werk dat ze al doen.'],
       ],
       brain: poses(
         [0, { ...VAK, o: 0, state: 'asleep', d: 0.2 }],
-        [0.36, { o: 0 }],
-        [0.44, { o: 1, state: 'listening' }],
-        [0.47, { d: 0.2 }],
-        [0.6, { d: 1, state: 'thinking' }],
-        [0.66, { state: 'speaking' }],
-        [0.9, { ...VAK }],
+        [0.5, { o: 0 }],
+        [0.56, { o: 1, state: 'listening' }],
+        [0.58, { d: 0.2 }],
+        [0.68, { d: 1, state: 'thinking' }],
+        [0.74, { state: 'speaking' }],
+        [0.93, { ...VAK }],
         [1, { ...SIDE, state: 'idle' }],
       ),
       build(root) {
         const q = (s) => `#vak ${s}`;
         $('.art', root).innerHTML = `
-          ${DEPT.map(([n, x, y], i) => {
-            const pts = blob(x, y, 96, 34, 31 + i * 17);
-            return `<g class="dept" data-dx="${BX - x}" data-dy="${BY - y}"><g class="dept-in"><g class="hl">${hairlines(pts)}</g>${knots(pts, (k) => (k === 3 ? 'bl' : k === 7 ? 'or' : ''))}<text class="dept-l" x="${x}" y="${y + 112}" text-anchor="middle">${n}</text></g></g>`;
-          }).join('')}
+          <g class="hl cross">${CROSS}</g>
+          ${DEPT.map(([n, x, y], i) => `<g class="dept" data-px="${(MX - x) * PULL}" data-py="${(MY - y) * PULL}" data-dx="${BX - x}" data-dy="${BY - y}"><g class="dept-in"><g class="hl">${hairlines(PTS[i])}</g>${knots(PTS[i], (k) => (k === 3 ? 'bl' : k === 7 ? 'or' : ''))}<text class="dept-l" x="${x}" y="${y + 112}" text-anchor="middle">${n}</text></g></g>`).join('')}
           <g class="people">
             ${PEOPLE.map(([x, y, ex, ey]) => `<path class="pl" d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}"/>`).join('')}
             ${PEOPLE.map(([x, y]) => `<g class="pp"><circle class="pp-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><circle class="kd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/></g>`).join('')}
@@ -250,21 +268,25 @@ const DEFS = {
         const links = drawable(q('.pl'));
         animate(q('.dept-in'), { y: [-7, 7], duration: 2600, delay: stagger(420), loop: true, alternate: true, ease: 'inOutSine' });
         animate(q('.dept .kd'), { opacity: [1, 0.3], duration: 900, delay: stagger(45, { from: 'random' }), loop: true, alternate: true, ease: 'inOutSine' });
+        const n = (el, k) => +el.dataset[k];
         const tl = timeline()
           .add(q('.dept'), { opacity: [0, 1], scale: [0.7, 1], duration: 80, delay: stagger(25), ease: 'outCubic' }, 30)
+          .add(q('.dept'), { x: (el) => [0, n(el, 'px')], y: (el) => [0, n(el, 'py')], duration: 90, ease: 'inOutCubic' }, 280)
+          .add(q('.cross'), { opacity: [0, 1], duration: 50 }, 350)
+          .add(q('.cross'), { opacity: [1, 0], duration: 40 }, 500)
           .add(q('.dept'), {
-            x: (el) => [0, +el.dataset.dx],
-            y: (el) => [0, +el.dataset.dy],
+            x: (el) => [n(el, 'px'), n(el, 'dx')],
+            y: (el) => [n(el, 'py'), n(el, 'dy')],
             scale: [1, 0.25],
             opacity: [1, 0],
-            duration: 170,
-            delay: stagger(30),
+            duration: 110,
+            delay: stagger(15),
             ease: 'inOutCubic',
-          }, 400)
-          .add(links, { draw: ['0 0', '0 1'], duration: 90, delay: stagger(8), ease: 'outCubic' }, 670)
-          .add(q('.pp'), { opacity: [0, 1], scale: [0.4, 1], duration: 50, delay: stagger(8), ease: 'outBack' }, 720)
-          .add(q('.people'), { opacity: [1, 0], duration: 40 }, 895);
-        caps(tl, root, [[20, 330], [380, 630], [660, null]]);
+          }, 505)
+          .add(links, { draw: ['0 0', '0 1'], duration: 90, delay: stagger(8), ease: 'outCubic' }, 760)
+          .add(q('.pp'), { opacity: [0, 1], scale: [0.4, 1], duration: 50, delay: stagger(8), ease: 'outBack' }, 800)
+          .add(q('.people'), { opacity: [1, 0], duration: 40 }, 935);
+        caps(tl, root, [[20, 250], [280, 480], [505, 730], [755, null]]);
         return done(tl);
       },
     };
@@ -829,7 +851,7 @@ const DEFS = {
     build(root) {
       // laatste evolutie: na het brein verschijnt de robot (Spline, live geladen)
       const robot = document.createElement('div');
-      robot.className = 'spline';
+      robot.className = 'spline bare';
       $('.stage', root).append(robot);
       mountSpline(robot, 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode');
       const tl = timeline().add(robot, { opacity: [0, 1], y: [30, 0], duration: 80, ease: 'outCubic' }, 330);
@@ -876,12 +898,12 @@ const DEFS = {
   spiek: (() => {
     const C = [
       ['/ceda-os:setup', 'Controleert git, gh, node, pnpm en uv. Installeert niets.'],
-      ['/ceda-os:init', 'Zet een nieuw product op: type en startpunt, stack, CEDA OS-laag, thema, skills. Bouwt en checkt.'],
+      ['/ceda-os:init', 'Zet een nieuw product op, met stack, CEDA OS-laag, thema en skills. Kies: App + greenfield.'],
       ['/ceda-os:about', 'Wat CEDA OS is en welke skills erin zitten.'],
     ];
     return {
       vh: 200,
-      stops: [[0.5, 'Spiekbrief', 'Begin met setup, dan init. Nu beschikbaar: App, greenfield. Library, developer-tool en brownfield volgen.']],
+      stops: [[0.5, 'Spiekbrief', 'Begin met setup, dan init. Kies bij init App en greenfield: Library, Developer-tool en brownfield zijn nog TBA en stoppen netjes.']],
       brain: poses([0, { ...RIGHT, o: 1, state: 'reading' }], [0.6, { o: 0 }]),
       build(root) {
         const q = (s) => `#spiek ${s}`;
@@ -889,7 +911,7 @@ const DEFS = {
           <path class="q-line" d="M118 380 V${380 + 130 * (C.length - 1)}"/>
           ${C.map(([c, d], i) => `<g class="q"><circle class="kd bl" cx="118" cy="${380 + i * 130}" r="7"/>
             <text class="cmd" x="146" y="${380 + i * 130 + 9}">${c}</text><text class="sm" x="146" y="${380 + i * 130 + 44}">${d}</text></g>`).join('')}
-          <g class="q"><text class="mono" x="146" y="790">nu: App, greenfield  ·  straks: Library, Developer-tool, brownfield</text></g>`;
+          <g class="q"><text class="mono" x="146" y="790"><tspan class="tba-ok">werkt nu: App, greenfield</tspan><tspan dx="28" class="tba">TBA: Library, Developer-tool, brownfield</tspan></text></g>`;
         const tl = timeline()
           .add(drawable(q('.q-line')), { draw: ['0 0', '0 1'], duration: 100, ease: 'inOut(2)' }, 60)
           .add(q('.q'), { opacity: [0, 1], x: [-14, 0], duration: 50, delay: stagger(40), ease: 'outCubic' }, 80);

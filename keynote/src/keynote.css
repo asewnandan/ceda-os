@@ -279,3 +279,11 @@ body.presenter { margin: 0; background: #0b0b0d; color: var(--ink); font-family:
 .q-line { fill: none; stroke: var(--line); stroke-width: 1.2; }
 .art .q-h { font-size: 26px; font-weight: 560; }
 .art .cmd { font-family: var(--mono); font-size: 28px; font-weight: 500; fill: var(--blauw-tekst); }
+
+/* slot: robot groot en zonder kader, randen lopen over in de achtergrond */
+.spline.bare { left: 34vw; top: 2vh; width: 64vw; height: 96vh; border: 0; border-radius: 0; background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
+.art .tba-ok { fill: var(--ink); }
+.art .tba { fill: var(--oranje); }
+.cross { opacity: 0; }
+.cross line { stroke: var(--blauw); stroke-opacity: .5; }
